@@ -1,10 +1,59 @@
-{
-  "name": "moja-prva-stranica",
-  "version": "1.0.0",
-  "main": "server.js",
-  "scripts": {
-    "start": "node server.js"
-  },
-  "dependencies": {
-    "express": "^4.18.2"
-    
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moja prva stranica</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#">Moja stranica</a>
+    <nav>
+      <a href="#o-meni">O meni</a>
+      <a href="#sadrzaj">Sadržaj</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Dobrodošli na moju stranicu</h1>
+      <p>Ovdje ide kratki opis onoga čime se bavite.</p>
+      <a class="gumb" href="#kontakt">Javite se</a>
+    </section>
+
+    <section id="o-meni" class="blok">
+      <h2>O meni</h2>
+      <p>Napišite nekoliko rečenica o sebi ili projektu.</p>
+    </section>
+
+    <section id="sadrzaj" class="blok">
+      <h2>Sadržaj</h2>
+      <div class="kartice">
+        <article class="kartica">
+          <h3>Prva stavka</h3>
+          <p>Kratki opis prve stavke.</p>
+        </article>
+        <article class="kartica">
+          <h3>Druga stavka</h3>
+          <p>Kratki opis druge stavke.</p>
+        </article>
+        <article class="kartica">
+          <h3>Treća stavka</h3>
+          <p>Kratki opis treće stavke.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="kontakt" class="blok">
+      <h2>Kontakt</h2>
+      <p>email@primjer.hr</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Moja stranica</p>
+  </footer>
+</body>
+</html>
