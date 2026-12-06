@@ -1,4 +1,4 @@
-// 1) Otvori temu kad se klikne poveznica na nju (npr. iz uvodnih gumba)
+// 1) Otvori temu kad se klikne poveznica na nju (kartice, reference među temama)
 function otvoriIzHasha() {
   var id = window.location.hash.replace('#', '');
   if (!id) return;
@@ -11,37 +11,142 @@ function otvoriIzHasha() {
 window.addEventListener('hashchange', otvoriIzHasha);
 window.addEventListener('DOMContentLoaded', otvoriIzHasha);
 
-// 2) Kopiranje predloška prigovora
-var gumbKopiraj = document.getElementById('kopiraj');
-if (gumbKopiraj) {
-  gumbKopiraj.addEventListener('click', function () {
-    var tekst = document.getElementById('predlozak').innerText;
-    var poruka = document.getElementById('kopirano');
-    function gotovo(ok) {
-      poruka.textContent = ok ? 'Kopirano.' : 'Kopiranje nije uspjelo, označite tekst i kopirajte ga ručno.';
-      setTimeout(function () { poruka.textContent = ''; }, 3000);
-    }
+// 2) Generator prigovora (sve se događa u pregledniku)
+var PRAVILNIK = 'Pravilnika o općim uvjetima za korištenje mreže i opskrbu električnom energijom';
+
+var RAZLOZI = {
+  visok: {
+    tekst: 'iznos je znatno veći od uobičajenog',
+    zahtjevi: [
+      'pregled očitanja i procjena obračunatih u navedenom razdoblju',
+      'obrazloženje načina obračuna spornog iznosa'
+    ]
+  },
+  procjena: {
+    tekst: 'račun je obračunat po procjeni, a ne po stvarnom očitanju',
+    zahtjevi: [
+      'pregled očitanja i procjena obračunatih u navedenom razdoblju',
+      'obrazloženje na kojoj se osnovi procjena temelji',
+      'podatak kada je brojilo zadnji put očitano'
+    ]
+  },
+  zamjena: {
+    tekst: 'nakon zamjene brojila nemam potvrdu o završnom stanju starog i početnom stanju novog brojila',
+    zahtjevi: [
+      'potvrdu o izvršenim radovima, plombama, završnom očitanju starog i početnom očitanju novog brojila (čl. 88. ' + PRAVILNIK + ')',
+      'datum zamjene brojila'
+    ]
+  },
+  brojilo: {
+    tekst: 'sumnjam u ispravnost brojila',
+    zahtjevi: [
+      'organiziranje provjere ispravnosti (funkcionalnosti i točnosti) brojila (čl. 92. ' + PRAVILNIK + ')',
+      'pisanu obavijest o troškovima provjere'
+    ]
+  },
+  naknadni: {
+    tekst: 'obračunat mi je neočekivani naknadni iznos (doplata)',
+    zahtjevi: [
+      'obrazloženje iznosa i razdoblja na koje se odnosi',
+      'pregled očitanja i procjena za to razdoblje'
+    ]
+  },
+  tarifa: {
+    tekst: 'sumnjam da su količine za višu i nižu tarifu pogrešno obračunate',
+    zahtjevi: [
+      'pregled količina po višoj i nižoj tarifi za sporno razdoblje',
+      'provjeru ispravnosti brojila i upravljanja tarifama'
+    ]
+  }
+};
+
+function v(id) {
+  var el = document.getElementById(id);
+  return el ? el.value.trim() : '';
+}
+function ili(vrijednost, oznaka) { return vrijednost || '[' + oznaka + ']'; }
+function datum(iso) {
+  if (!iso) return '';
+  var d = iso.split('-');
+  return d[2] + '. ' + d[1] + '. ' + d[0] + '.';
+}
+
+function sastavi() {
+  var r = RAZLOZI[v('g-razlog')] || RAZLOZI.visok;
+  var zahtjevi = r.zahtjevi.map(function (z, i) { return (i + 1) + '. ' + z; }).join('\n');
+  var opis = v('g-opis');
+
+  var tekst =
+    'Primatelj: ' + ili(v('g-primatelj'), 'opskrbljivač ili operator sustava') + '\n\n' +
+    'Predmet: Prigovor na račun br. ' + ili(v('g-racun'), 'broj računa') +
+    ' od ' + ili(datum(v('g-datum')), 'datum računa') + '\n\n' +
+    'Poštovani,\n\n' +
+    'podnosim prigovor na račun br. ' + ili(v('g-racun'), 'broj računa') +
+    ', izdan ' + ili(datum(v('g-datum')), 'datum računa') +
+    ', za obračunsko mjesto br. ' + ili(v('g-mjesto'), 'broj obračunskog mjesta') +
+    ', za razdoblje od ' + ili(datum(v('g-od')), 'datum') + ' do ' + ili(datum(v('g-do')), 'datum') +
+    ', jer ' + r.tekst + '.' +
+    (opis ? '\n\n' + opis : '') + '\n\n' +
+    'Molim vas da mi dostavite:\n' + zahtjevi + '\n\n' +
+    'Nesporni dio računa platit ću do dospijeća.\n\n' +
+    'Molim pisanu odluku o prigovoru u roku od 15 dana od primitka urednog prigovora (čl. 127. st. 5. ' + PRAVILNIK + ').\n\n' +
+    'S poštovanjem,\n' +
+    ili(v('g-ime'), 'ime i prezime') + '\n' +
+    ili(v('g-adresa'), 'adresa') + '\n' +
+    ili(v('g-kontakt'), 'kontakt telefon ili e-pošta');
+
+  document.getElementById('g-izlaz').textContent = tekst;
+  document.getElementById('ispis').textContent = tekst;
+}
+
+var obrazacGen = document.getElementById('gen-obrazac');
+if (obrazacGen) {
+  obrazacGen.addEventListener('input', sastavi);
+  obrazacGen.addEventListener('change', sastavi);
+  sastavi();
+}
+
+function poruka(tekst) {
+  var el = document.getElementById('g-kopirano');
+  el.textContent = tekst;
+  setTimeout(function () { el.textContent = ''; }, 3000);
+}
+
+var gKopiraj = document.getElementById('g-kopiraj');
+if (gKopiraj) {
+  gKopiraj.addEventListener('click', function () {
+    var tekst = document.getElementById('g-izlaz').textContent;
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(tekst).then(function () { gotovo(true); }, function () { gotovo(false); });
+      navigator.clipboard.writeText(tekst).then(
+        function () { poruka('Kopirano.'); },
+        function () { poruka('Kopiranje nije uspjelo, označite tekst i kopirajte ga ručno.'); }
+      );
     } else {
-      gotovo(false);
+      poruka('Kopiranje nije uspjelo, označite tekst i kopirajte ga ručno.');
     }
   });
 }
 
-// 3) Slanje obrasca (Formspree), bez napuštanja stranice
+var gIspis = document.getElementById('g-ispis');
+if (gIspis) {
+  gIspis.addEventListener('click', function () {
+    sastavi();
+    window.print(); // u dijalogu odaberite "Spremi kao PDF"
+  });
+}
+
+// 3) Slanje kontaktnog obrasca (Formspree), bez napuštanja stranice
 var obrazac = document.getElementById('obrazac');
 if (obrazac) {
   obrazac.addEventListener('submit', function (e) {
     var status = document.getElementById('status');
+    e.preventDefault();
     // dok adresa obrasca nije postavljena, ne šalji
     if (obrazac.action.indexOf('VAS_ID') !== -1) {
-      e.preventDefault();
       status.className = 'status greska';
-      status.textContent = 'Obrazac još nije povezan s e-poštom (vidi upute).';
+      status.textContent = 'Obrazac još nije povezan s e-poštom.';
       return;
     }
-    e.preventDefault();
     status.className = 'status';
     status.textContent = 'Šaljem...';
     fetch(obrazac.action, {
@@ -52,7 +157,7 @@ if (obrazac) {
       if (odgovor.ok) {
         obrazac.reset();
         status.className = 'status uspjeh';
-        status.textContent = 'Hvala, poruka je poslana. Odgovorit ću vam na navedenu e-poštu.';
+        status.textContent = 'Hvala, poruka je poslana. Odgovorit će vam na navedenu e-poštu.';
       } else {
         throw new Error('greska');
       }
