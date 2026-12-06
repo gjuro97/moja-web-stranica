@@ -3,57 +3,376 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Moja prva stranica</title>
+  <title>Račun za struju veći nego što očekujete? Vodič za građane</title>
+  <meta name="description" content="Što učiniti kad račun za struju naglo poraste, nakon zamjene brojila, kod procjena potrošnje i naknadnih računa. Provjerene činjenice, izvori i koraci za prigovor.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
   <header class="header">
-    <a class="logo" href="#">Moja stranica</a>
-    <nav>
+    <a class="logo" href="#top">Vodič za račune za struju</a>
+    <nav class="nav" aria-label="Glavni izbornik">
+      <a href="#teme">Teme</a>
       <a href="#o-meni">O meni</a>
-      <a href="#sadrzaj">Sadržaj</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
   </header>
 
-  <main>
+  <main id="top">
+
+    <!-- UVOD -->
     <section class="hero">
-      <h1>Dobrodošli na moju stranicu</h1>
-      <p>Ovdje ide kratki opis onoga čime se bavite.</p>
-      <a class="gumb" href="#kontakt">Javite se</a>
-    </section>
+      <div class="omot">
+        <h1>Račun za struju veći nego što očekujete? Niste sami.</h1>
+        <p class="uvod">
+          Ova stranica nastala je kao odgovor na frustracije brojnih građana:
+          neočekivano visoki računi, procjene umjesto stvarnih očitanja, nejasni obračuni nakon zamjene
+          brojila i teško dobivanje odgovora od operatora i opskrbljivača.
+        </p>
+        <p class="uvod">
+          Ovdje na jednostavan način možete saznati što se najčešće događa, što propisi kažu
+          i što možete učiniti: koje podatke zatražiti, kako podnijeti prigovor i kome se obratiti.
+        </p>
 
-    <section id="o-meni" class="blok">
-      <h2>O meni</h2>
-      <p>Napišite nekoliko rečenica o sebi ili projektu.</p>
-    </section>
-
-    <section id="sadrzaj" class="blok">
-      <h2>Sadržaj</h2>
-      <div class="kartice">
-        <article class="kartica">
-          <h3>Prva stavka</h3>
-          <p>Kratki opis prve stavke.</p>
-        </article>
-        <article class="kartica">
-          <h3>Druga stavka</h3>
-          <p>Kratki opis druge stavke.</p>
-        </article>
-        <article class="kartica">
-          <h3>Treća stavka</h3>
-          <p>Kratki opis treće stavke.</p>
-        </article>
+        <p class="pitanje">Što vas najviše muči?</p>
+        <div class="izbor">
+          <a class="izbor-gumb" href="#t-racun">Račun mi je naglo porastao</a>
+          <a class="izbor-gumb" href="#t-zamjena">Zamijenili su mi brojilo</a>
+          <a class="izbor-gumb" href="#t-procjene">Računi stižu po procjeni</a>
+          <a class="izbor-gumb" href="#t-prigovor">Želim podnijeti prigovor</a>
+        </div>
       </div>
     </section>
 
-    <section id="kontakt" class="blok">
-      <h2>Kontakt</h2>
-      <p>email@primjer.hr</p>
+    <!-- TEME -->
+    <section id="teme" class="blok">
+      <div class="omot">
+        <h2>Pronađite svoj problem</h2>
+        <p class="podnaslov">Kliknite na temu da se otvori objašnjenje. Pod svakom temom piše što se može događati, što propisi kažu i što možete učiniti.</p>
+
+        <!-- 1 -->
+        <details class="tema" id="t-racun">
+          <summary>Račun mi je naglo porastao nakon zamjene brojila</summary>
+          <div class="sadrzaj">
+            <p>Nagli skok računa često izaziva sumnju da brojilo ne radi ispravno. Prije bilo kakvog zaključka korisno je utvrditi što se zapravo dogodilo.</p>
+
+            <h4>Što se može događati</h4>
+            <ul>
+              <li><strong>Obračun razlike.</strong> Račun za obračunsko razdoblje pokazuje razliku između stvarno ostvarene potrošnje i potrošnje koja je bila predviđena, odnosno zbroja mjesečnih iznosa <a class="iz" href="#iz4">[4]</a>. Ako su raniji iznosi bili procijenjeni, a očitanje pokaže veću stvarnu potrošnju, razlika se pojavi odjednom.</li>
+              <li><strong>Ponovni obračun zbog pogreške.</strong> Kad se utvrdi pogreška u mjernim podacima, operator ponovno obračunava razdoblja na koja se ona odnosi, a ispravljeni računi se izdaju <a class="iz" href="#iz1">[1]</a>, čl. 85.</li>
+              <li><strong>Neispravno brojilo.</strong> To je moguće i može se provjeriti (vidi temu <a href="#t-brojilo" class="ref">Sumnjam da brojilo ne mjeri ispravno</a>).</li>
+            </ul>
+
+            <h4>Što možete učiniti</h4>
+            <ol>
+              <li>Zatražite potvrdu o zamjeni brojila (vidi temu <a href="#t-zamjena" class="ref">Zamijenili su mi brojilo</a>).</li>
+              <li>Usporedite stanje koje vidite na brojilu sa stanjem na računu.</li>
+              <li>Provjerite je li račun obračunat po očitanju ili po procjeni (vidi temu <a href="#t-racun-citanje" class="ref">Kako čitati račun</a>).</li>
+              <li>Ako sumnja ostane, podnesite pisani prigovor (vidi temu <a href="#t-prigovor" class="ref">Kako podnijeti prigovor</a>).</li>
+            </ol>
+          </div>
+        </details>
+
+        <!-- 2 -->
+        <details class="tema" id="t-zamjena">
+          <summary>Zamijenili su mi brojilo, a nemam nikakav dokaz o stanju</summary>
+          <div class="sadrzaj">
+            <p>Najveća briga ljudi je da nitko nije zabilježio završno stanje starog brojila. Propis na to odgovara.</p>
+
+            <h4>Što propisi kažu</h4>
+            <p>Pri zamjeni brojila operator izdaje korisniku potvrdu o izvršenim radovima, plombama, završnom očitanju starog brojila i početnom očitanju novog brojila. Rok je <strong>15 dana od dana zamjene</strong> <a class="iz" href="#iz1">[1]</a>, čl. 88.</p>
+
+            <h4>Što zatražiti</h4>
+            <ul class="kvacice">
+              <li>potvrdu o izvršenim radovima</li>
+              <li>završno očitanje starog brojila</li>
+              <li>početno očitanje novog brojila</li>
+              <li>podatke o plombama</li>
+              <li>datum zamjene</li>
+            </ul>
+
+            <h4>Što možete učiniti</h4>
+            <ol>
+              <li>Ako potvrdu niste dobili u roku od 15 dana, pisanim putem je zatražite od operatora distribucijskog sustava (HEP ODS).</li>
+              <li>Potvrdu sačuvajte. Uz nju lakše dokazujete koja je potrošnja pripadala starom, a koja novom brojilu.</li>
+              <li>Sami zapišite stanje na novom brojilu i datum, kako biste imali vlastitu usporedbu.</li>
+            </ol>
+          </div>
+        </details>
+
+        <!-- 3 -->
+        <details class="tema" id="t-procjene">
+          <summary>Računi stalno stižu po procjeni</summary>
+          <div class="sadrzaj">
+            <p>Osjećaj da nemate kontrolu nad obračunom je razumljiv. Evo što propis dopušta, a što se od koga traži.</p>
+
+            <h4>Što propisi kažu</h4>
+            <ul>
+              <li><strong>Kad operator smije procijeniti potrošnju:</strong> kad se brojilo ne može očitati i kad kupac koji koristi samoočitanje ne dostavi očitanje u roku i na propisani način <a class="iz" href="#iz1">[1]</a>, čl. 66. st. 1.</li>
+              <li><strong>Na čemu se procjena temelji:</strong> kod mjesečnog obračuna na potrošnji u prethodnom mjesecu, a kod samoočitanja na zadnjem dostavljenom očitanju <a class="iz" href="#iz1">[1]</a>, čl. 66.</li>
+              <li><strong>Ako operator ne može doći do brojila,</strong> mora vas o tome pisanim putem obavijestiti, a vi dostavljate očitanje u roku iz obavijesti. Ako ga ne dostavite, slijedi procjena <a class="iz" href="#iz1">[1]</a>, čl. 64. st. 2. i 3.</li>
+              <li><strong>Ako operator dva puta uzastopno ne može očitati brojilo,</strong> mora o svom trošku ugraditi napredno brojilo ili izmjestiti obračunsko mjerno mjesto. Vi to morate omogućiti <a class="iz" href="#iz1">[1]</a>, čl. 64. st. 4. i 5.</li>
+              <li><strong>Samoočitanje:</strong> kućanstvo može zatražiti redovitu mjesečnu dostavu očitanja, i to na zadnji dan mjeseca uz dopušteno odstupanje <a class="iz" href="#iz1">[1]</a>, čl. 65. Ako tri uzastopna mjeseca ne dostavite očitanje u roku i formatu, nakon pisane obavijesti privremeno gubite to pravo.</li>
+            </ul>
+
+            <h4>Što možete učiniti</h4>
+            <ol>
+              <li>Pogledajte na računu piše li da je obračun po procjeni (vidi temu <a href="#t-racun-citanje" class="ref">Kako čitati račun</a>).</li>
+              <li>Ako šaljete stanje, a račun je opet po procjeni, provjerite jeste li ga poslali <strong>u roku i na propisani način</strong>, jer o tome ovisi uvažavanje. Sačuvajte dokaz o slanju.</li>
+              <li>Ako brojilo nitko godinama nije očitao, zatražite pisano obrazloženje zašto, i kada će biti očitano.</li>
+              <li>Ako se problem ponavlja, podnesite prigovor.</li>
+            </ol>
+          </div>
+        </details>
+
+        <!-- 4 -->
+        <details class="tema" id="t-naknadni">
+          <summary>Stigao je veliki naknadni račun ili doplata</summary>
+          <div class="sadrzaj">
+            <p>Veliki jednokratni iznos najviše uznemiruje. Važno je razumjeti odakle dolazi i ne propustiti rok za prigovor.</p>
+
+            <h4>Što se može događati</h4>
+            <ul>
+              <li><strong>Razlika između procjene i stvarne potrošnje.</strong> Račun pokazuje razliku između stvarno ostvarene potrošnje i predviđene, odnosno zbroja mjesečnih iznosa <a class="iz" href="#iz4">[4]</a>.</li>
+              <li><strong>Ispravak zbog pogreške.</strong> Kad se utvrdi pogreška, operator ponovno obračunava razdoblja na koja se ona odnosi, najdulje do roka zastare, računajući od dana utvrđene pogreške. Korisnici mjernih podataka obavještavaju se u roku od osam radnih dana, a nakon toga se izdaju ispravljeni računi <a class="iz" href="#iz1">[1]</a>, čl. 85. st. 1.</li>
+            </ul>
+
+            <h4>Rokovi koje je važno znati</h4>
+            <ul>
+              <li>Prigovor na račun podnosi se u roku od <strong>20 dana od izdavanja računa</strong> <a class="iz" href="#iz1">[1]</a>, čl. 127. st. 1.</li>
+              <li>Nesporni dio računa treba platiti do dospijeća <a class="iz" href="#iz1">[1]</a>, čl. 127. st. 4.</li>
+              <li>Račun za mjesečno ili polugodišnje obračunsko razdoblje mora imati dospijeće najmanje 15 dana od izdavanja <a class="iz" href="#iz1">[1]</a>, čl. 72. st. 3.</li>
+            </ul>
+
+            <h4>Što možete učiniti</h4>
+            <ol>
+              <li>Odmah pogledajte datum izdavanja računa i izračunajte rok.</li>
+              <li>Zatražite pisani pregled očitanja i procjena za razdoblje na koje se doplata odnosi.</li>
+              <li>Podnesite pisani prigovor i platite nesporni dio (vidi temu <a href="#t-prigovor" class="ref">Kako podnijeti prigovor</a>).</li>
+            </ol>
+          </div>
+        </details>
+
+        <!-- 5 -->
+        <details class="tema" id="t-brojilo">
+          <summary>Sumnjam da brojilo ne mjeri ispravno ili da su tarife pogrešne</summary>
+          <div class="sadrzaj">
+            <p>Sumnju možete provjeriti. Postoje dva puta: provjera preko operatora i izvanredno ispitivanje kod ovlaštenog mjeritelja.</p>
+
+            <h4>Provjera ispravnosti preko operatora</h4>
+            <ul>
+              <li>Na vaš <strong>pisani zahtjev</strong> operator organizira provjeru ispravnosti, funkcionalnosti i točnosti brojila i mjerne opreme <a class="iz" href="#iz1">[1]</a>, čl. 92. st. 1.</li>
+              <li>Operator vas mora pisano upozoriti da <strong>troškove snosite vi ako se brojilo pokaže ispravnim</strong> <a class="iz" href="#iz1">[1]</a>, čl. 92. st. 2.</li>
+              <li>Ako se utvrdi neispravnost, operator o svom trošku zamjenjuje brojilo ili dijelove mjerne opreme i snosi troškove provjere <a class="iz" href="#iz1">[1]</a>, čl. 92. st. 3.</li>
+            </ul>
+
+            <h4>Izvanredno ispitivanje kod ovlaštenog mjeritelja</h4>
+            <ul>
+              <li>Ispitivanje obavlja ovlašteni mjeritelj Državnog zavoda za mjeriteljstvo, i to na zahtjev vlasnika mjerila nakon pisane predstavke korisnika koji sumnja u ispravnost <a class="iz" href="#iz2">[2]</a>, čl. 2.</li>
+              <li>Ovjerna i zaštitna oznaka (plomba) mora biti <strong>netaknuta</strong> <a class="iz" href="#iz2">[2]</a>, čl. 3. Zato nemojte dirati plombu.</li>
+              <li>Uz zahtjev se prilaže zapisnik o izuzimanju mjerila iz mreže, s očitanim stanjem i stanjem plombe <a class="iz" href="#iz2">[2]</a>, čl. 2.</li>
+              <li>Naknada se plaća po započetom radnom satu, a iznos određuje poseban propis <a class="iz" href="#iz2">[2]</a>, čl. 6.</li>
+            </ul>
+
+            <h4>Ako sumnjate na pogrešne tarife (viša i niža)</h4>
+            <p>Kad se utvrdi neispravno upravljanje tarifama, količine za višu i nižu dnevnu tarifu određuju se prema omjeru iz prvog prethodnog ispravnog razdoblja <a class="iz" href="#iz1">[1]</a>, čl. 85. st. 3.</p>
+
+            <h4>Što možete učiniti</h4>
+            <ol>
+              <li>Pisano zatražite provjeru brojila od operatora i sačuvajte kopiju zahtjeva.</li>
+              <li>Prije toga procijenite trošak. Ako se brojilo pokaže ispravnim, plaćate vi.</li>
+              <li>Ne dirajte plombu i ne skidajte brojilo sami.</li>
+            </ol>
+          </div>
+        </details>
+
+        <!-- 6 -->
+        <details class="tema" id="t-prigovor">
+          <summary>Kako ispravno podnijeti prigovor</summary>
+          <div class="sadrzaj">
+            <p>Dobro napisan i pravodoban prigovor je najvažniji korak. Evo redoslijeda.</p>
+
+            <ol class="koraci">
+              <li>
+                <strong>Pazite na rok.</strong>
+                Prigovor na račun podnosi se u roku od 20 dana od izdavanja računa <a class="iz" href="#iz1">[1]</a>, čl. 127. st. 1.
+                Mjesečne novčane obveze (akontacije) možete osporavati u roku od 15 dana od izdavanja, a prigovor na rad opskrbljivača podnosi se u roku od 30 dana od nastanka razloga <a class="iz" href="#iz3">[3]</a>.
+                Ako niste sigurni koji rok vrijedi, podnesite prigovor što prije.
+              </li>
+              <li>
+                <strong>Pošaljite ga pravoj strani.</strong>
+                Kod jedinstvenog računa prigovor ide opskrbljivaču. Kod odvojenih računa prigovor na račun za opskrbu ide opskrbljivaču, a prigovor na račun za mrežu operatoru sustava <a class="iz" href="#iz1">[1]</a>, čl. 127. st. 2. i 3.
+              </li>
+              <li>
+                <strong>Podnesite ga pisano.</strong>
+                Upute o načinu podnošenja pisanog prigovora potražite na računu ili na stranici opskrbljivača, odnosno operatora. Sačuvajte kopiju i dokaz o slanju.
+              </li>
+              <li>
+                <strong>Platite nesporni dio računa do dospijeća.</strong>
+                Prigovor se ne odnosi na dio koji ne osporavate <a class="iz" href="#iz1">[1]</a>, čl. 127. st. 4.
+              </li>
+              <li>
+                <strong>Čekajte odgovor.</strong>
+                Operator ili opskrbljivač mora donijeti odluku o prigovoru u roku od 15 dana od primitka urednog prigovora <a class="iz" href="#iz1">[1]</a>, čl. 127. st. 5.
+              </li>
+              <li>
+                <strong>Ako odgovora nema ili niste zadovoljni.</strong>
+                Možete se obratiti Hrvatskoj energetskoj regulatornoj agenciji (HERA), čiji su zadaci među ostalim rješavanje žalbi i prigovora <a class="iz" href="#iz5">[5]</a>.
+                Aktualni postupak i obrasci nalaze se na <a href="https://www.hera.hr" target="_blank" rel="noopener">hera.hr</a>.
+                Kontakt: Ulica grada Vukovara 14, 10000 Zagreb, e-pošta hera@hera.hr, telefon 01 6323 777.
+              </li>
+            </ol>
+
+            <h4>Predložak prigovora</h4>
+            <p class="mala">Prilagodite tekst svojem slučaju. Podatke u uglatim zagradama zamijenite vlastitima.</p>
+            <pre id="predlozak" class="predlozak">Predmet: Prigovor na račun br. [broj računa] od [datum]
+
+Poštovani,
+
+podnosim prigovor na račun br. [broj računa], izdan [datum izdavanja], za obračunsko mjesto br. [broj obračunskog mjesta], jer [kratko opišite razlog, npr. iznos je znatno veći od uobičajenog, račun je obračunat po procjeni, brojilo je zamijenjeno dana ...].
+
+Molim vas da mi dostavite:
+1. potvrdu o zamjeni brojila s završnim očitanjem starog i početnim očitanjem novog brojila (ako je brojilo zamijenjeno),
+2. pregled očitanja i procjena obračunatih u razdoblju od [datum] do [datum],
+3. obrazloženje načina obračuna spornog iznosa.
+
+Nesporni dio računa platit ću do dospijeća.
+
+Molim pisani odgovor u zakonskom roku.
+
+S poštovanjem,
+[ime i prezime]
+[adresa]
+[kontakt telefon ili e-pošta]</pre>
+            <button type="button" class="gumb gumb-sekundarni" id="kopiraj">Kopiraj predložak</button>
+            <span id="kopirano" class="kopirano" role="status" aria-live="polite"></span>
+          </div>
+        </details>
+
+        <!-- 7 -->
+        <details class="tema" id="t-racun-citanje">
+          <summary>Kako čitati račun i što ako ne stigne</summary>
+          <div class="sadrzaj">
+            <h4>Od čega se račun sastoji</h4>
+            <ul>
+              <li><strong>Jedinstveni račun</strong> izdaje opskrbljivač. Sastoji se od troška opskrbe električnom energijom, naknade za korištenje prijenosne mreže, naknade za korištenje distribucijske mreže i ostalih naknada i davanja određenih posebnim propisima <a class="iz" href="#iz6">[6]</a>.</li>
+              <li><strong>Odvojeni računi</strong> su dva računa: jedan od opskrbljivača za opskrbu, drugi od operatora sustava za mrežu <a class="iz" href="#iz6">[6]</a>.</li>
+              <li>Račun i mjesečna novčana obveza sadrže i ostale naknade i davanja određene posebnim propisima <a class="iz" href="#iz1">[1]</a>, čl. 72. st. 1.</li>
+            </ul>
+            <p>Zato iznos računa ne mora odražavati samo potrošnju. Ako je račun u kući bez stanara i dalje velik, pogledajte stavke koje se ne odnose izravno na potrošnju.</p>
+
+            <h4>Što ako račun ne stigne</h4>
+            <ul>
+              <li>Kupac s mjesečnim obračunom koji ne primi račun u roku od 15 dana po isteku razdoblja treba obavijestiti operatora ili opskrbljivača, koji mu izdaje besplatnu presliku <a class="iz" href="#iz1">[1]</a>, čl. 72. st. 5.</li>
+              <li>Kupac s polugodišnjim obračunom u istoj situaciji ima rok od 30 dana, a besplatnu presliku izdaje opskrbljivač <a class="iz" href="#iz1">[1]</a>, čl. 72. st. 6.</li>
+            </ul>
+
+            <h4>Što provjeriti na računu</h4>
+            <ol>
+              <li>Je li obračun po očitanju ili po procjeni?</li>
+              <li>Koje je razdoblje obuhvaćeno i je li poznato stanje brojila?</li>
+              <li>Koji je rok dospijeća i do kada se može podnijeti prigovor?</li>
+            </ol>
+          </div>
+        </details>
+      </div>
     </section>
+
+    <!-- O MENI -->
+    <section id="o-meni" class="blok blok-svijetli">
+      <div class="omot uzak">
+        <h2>O meni</h2>
+        <p>
+          Stručnjak sam s <strong>9 godina iskustva u području mjerenja električne energije</strong>
+          i dobrim poznavanjem propisa koji uređuju obračun potrošnje i prava korisnika.
+        </p>
+        <p>
+          Svakodnevno se susrećem s pitanjima o brojilima, očitanjima i obračunima, pa znam gdje korisnici
+          najčešće zapnu. Ovu stranicu pišem da bi građani na jednom mjestu dobili jasne odgovore,
+          bez nagađanja i bez stručnog žargona.
+        </p>
+        <p>
+          Zbog prirode svog posla ostajem anoniman. Zato je svaka tvrdnja na stranici potkrijepljena
+          propisom ili službenim izvorom, pa je možete sami provjeriti.
+        </p>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section id="kontakt" class="blok">
+      <div class="omot uzak">
+        <h2>Napišite mi svoj upit</h2>
+        <p class="podnaslov">Ako se vaš slučaj ne nalazi među temama ili trebate osobni odgovor, opišite problem. Poruka stiže izravno meni, a odgovaram osobno.</p>
+
+        <form id="obrazac" class="obrazac" action="https://formspree.io/f/VAS_ID" method="POST">
+          <label for="ime">Ime (nije obavezno)</label>
+          <input type="text" id="ime" name="ime" autocomplete="name">
+
+          <label for="email">Vaša e-pošta <span class="obavezno">*</span></label>
+          <input type="email" id="email" name="email" required autocomplete="email">
+
+          <label for="tema">Na što se odnosi upit?</label>
+          <select id="tema" name="tema">
+            <option>Račun je naglo porastao</option>
+            <option>Zamjena brojila</option>
+            <option>Procjene umjesto očitanja</option>
+            <option>Veliki naknadni račun ili doplata</option>
+            <option>Sumnja u ispravnost brojila ili tarife</option>
+            <option>Prigovor</option>
+            <option>Nešto drugo</option>
+          </select>
+
+          <label for="poruka">Vaša poruka <span class="obavezno">*</span></label>
+          <textarea id="poruka" name="poruka" rows="7" required placeholder="Opišite što se dogodilo, kada i što ste već poduzeli."></textarea>
+
+          <!-- zaštita od spama: skriveno polje koje ljudi ne popunjavaju -->
+          <div class="skriveno" aria-hidden="true">
+            <label for="_gotcha">Ostavite prazno</label>
+            <input type="text" id="_gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+          </div>
+
+          <label class="privola">
+            <input type="checkbox" name="privola" required>
+            <span>Slažem se da se moji podaci koriste isključivo za odgovor na ovaj upit.</span>
+          </label>
+
+          <button type="submit" class="gumb">Pošalji upit</button>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- IZVORI -->
+    <section id="izvori" class="blok blok-svijetli">
+      <div class="omot uzak">
+        <h2>Izvori</h2>
+        <p class="mala">Činjenice na ovoj stranici temelje se na sljedećim službenim izvorima. Zadnja provjera: 5. prosinca 2026.</p>
+        <ol class="izvori">
+          <li id="iz1">Pravilnik o općim uvjetima za korištenje mreže i opskrbu električnom energijom (NN 100/22, 134/24, 19/25), pročišćeni tekst:
+            <a href="https://www.zakon.hr/cms.htm?id=539977" target="_blank" rel="noopener">zakon.hr</a> ·
+            <a href="https://www.hera.hr/hr/docs/SPKP/POUKMOEE-2022.pdf" target="_blank" rel="noopener">HERA (neslužbeni pročišćeni tekst)</a></li>
+          <li id="iz2">Pravilnik o postupku izvanrednog ispitivanja zakonitih mjerila u uporabi (NN 96/16):
+            <a href="https://www.zakon.hr/cms.htm?id=17553" target="_blank" rel="noopener">zakon.hr</a></li>
+          <li id="iz3">Portal gov.hr, Opskrba električnom energijom:
+            <a href="https://www.gov.hr/hr/opskrba-elektricnom-energijom/534" target="_blank" rel="noopener">gov.hr</a></li>
+          <li id="iz4">HEP-ODS, Objašnjenje izračuna računa (2016.):
+            <a href="https://www.hep.hr/ods/UserDocsImages/dokumenti/cesta-pitanja/Objasnjenje_izracuna_svibanj_2016.pdf" target="_blank" rel="noopener">hep.hr</a></li>
+          <li id="iz5">Hrvatska energetska regulatorna agencija, Godišnje izvješće za 2024. i 2025.:
+            <a href="https://sabor.hr/sites/default/files/uploads/sabor/2025-06-30/144704/GODISNJE_IZVJESCE_HERA_2024.pdf" target="_blank" rel="noopener">izvješće 2024.</a> ·
+            <a href="https://www.sabor.hr/sites/default/files/uploads/sabor/2026-06-24/121503/GODISNJE_IZVJESCE_HERA_2025.pdf" target="_blank" rel="noopener">izvješće 2025.</a> ·
+            <a href="https://www.hera.hr" target="_blank" rel="noopener">hera.hr</a></li>
+          <li id="iz6">Pravilnik o općim uvjetima za korištenje mreže i opskrbu električnom energijom, NN 100/22, definicije:
+            <a href="https://narodne-novine.nn.hr/clanci/sluzbeni/2022_08_100_1473.html" target="_blank" rel="noopener">Narodne novine</a></li>
+        </ol>
+      </div>
+    </section>
+
   </main>
 
   <footer class="footer">
-    <p>&copy; 2026 Moja stranica</p>
+    <p>Informacije na ovoj stranici opće su naravi i nisu pravni savjet. Propisi se mijenjaju, pa prije djelovanja provjerite važeći tekst u Narodnim novinama.</p>
   </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
