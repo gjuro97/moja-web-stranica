@@ -52,7 +52,7 @@ var RAZLOZI = {
     ]
   },
   tarifa: {
-    tekst: 'sumnjam da su količine za višu i nižu tarifu pogrešno obračunate',
+    tekst: 'sumnjam da se tarife (viša i niža) ne prebacuju kako treba i da su količine pogrešno obračunate',
     zahtjevi: [
       'pregled količina po višoj i nižoj tarifi za sporno razdoblje',
       'provjeru ispravnosti brojila i upravljanja tarifama'
@@ -71,10 +71,57 @@ function datum(iso) {
   return d[2] + '. ' + d[1] + '. ' + d[0] + '.';
 }
 
+// ---- Provjera brojčanih polja (OMM i očitanje) ----
+function samoZnamenke(vr) { return /^[0-9]+$/.test(vr); }
+
+var ommPoruka = document.getElementById('g-mjesto-poruka');
+var ommPocetno = ommPoruka ? ommPoruka.innerHTML : '';
+
+// Vraća provjerenu vrijednost ili '' ako je prazno/neispravno; ažurira poruku ispod polja.
+function provjeriBroj(id, porukaId, jeOmm) {
+  var polje = document.getElementById(id);
+  var poruka = document.getElementById(porukaId);
+  if (!polje) { return ''; }
+  var vr = polje.value.trim();
+  polje.classList.remove('nevazece');
+  polje.removeAttribute('aria-invalid');
+  if (poruka) { poruka.className = 'polje-pomoc'; poruka.innerHTML = jeOmm ? ommPocetno : ''; }
+  if (vr === '') { return ''; }
+  if (!samoZnamenke(vr)) {
+    polje.classList.add('nevazece');
+    polje.setAttribute('aria-invalid', 'true');
+    if (poruka) { poruka.className = 'polje-pomoc greska'; poruka.textContent = 'Mora biti cijeli broj.'; }
+    return '';
+  }
+  if (jeOmm && vr.length < 10 && poruka) {
+    poruka.className = 'polje-pomoc napomena';
+    poruka.textContent = 'OMM ima 10 znamenki, a upisali ste ih ' + vr.length + '. Provjerite broj na poleđini računa.';
+  }
+  return vr;
+}
+
+var gStvarno = document.getElementById('g-stvarno');
+var gOcitanje = document.getElementById('g-ocitanje');
+function osvjeziOcitanje() {
+  if (gOcitanje && gStvarno) { gOcitanje.hidden = !gStvarno.checked; }
+}
+
 function sastavi() {
   var r = RAZLOZI[v('g-razlog')] || RAZLOZI.visok;
   var zahtjevi = r.zahtjevi.map(function (z, i) { return (i + 1) + '. ' + z; }).join('\n');
   var opis = v('g-opis');
+  var omm = provjeriBroj('g-mjesto', 'g-mjesto-poruka', true);
+  var vt = provjeriBroj('g-vt', 'g-vt-poruka', false);
+  var nt = provjeriBroj('g-nt', 'g-nt-poruka', false);
+  osvjeziOcitanje();
+
+  var ocitanje = '';
+  if (gStvarno && gStvarno.checked) {
+    ocitanje = 'Dostavljam očitanje brojila na dan ' + ili(datum(v('g-dat-oc')), 'datum očitanja') +
+      ': registar 1.8.1 (VT) ' + ili(vt, 'stanje VT') + ' kWh' +
+      (nt ? ', registar 1.8.2 (NT) ' + nt + ' kWh' : '') +
+      '. Molim da se račun za navedeno razdoblje obračuna prema stvarnoj potrošnji, a ne prema procjeni.';
+  }
 
   var tekst =
     'Primatelj: ' + ili(v('g-primatelj'), 'opskrbljivač ili operator sustava') + '\n\n' +
@@ -83,10 +130,11 @@ function sastavi() {
     'Poštovani,\n\n' +
     'podnosim prigovor na račun br. ' + ili(v('g-racun'), 'broj računa') +
     ', izdan ' + ili(datum(v('g-datum')), 'datum računa') +
-    ', za obračunsko mjesto br. ' + ili(v('g-mjesto'), 'broj obračunskog mjesta') +
+    ', za obračunsko mjesto br. ' + ili(omm, 'broj obračunskog mjernog mjesta') +
     ', za razdoblje od ' + ili(datum(v('g-od')), 'datum') + ' do ' + ili(datum(v('g-do')), 'datum') +
     ', jer ' + r.tekst + '.' +
-    (opis ? '\n\n' + opis : '') + '\n\n' +
+    (opis ? '\n\n' + opis : '') +
+    (ocitanje ? '\n\n' + ocitanje : '') + '\n\n' +
     'Molim vas da mi dostavite:\n' + zahtjevi + '\n\n' +
     'Nesporni dio računa platit ću do dospijeća.\n\n' +
     'Molim pisanu odluku o prigovoru u roku od 15 dana od primitka urednog prigovora (čl. 127. st. 5. ' + PRAVILNIK + ').\n\n' +

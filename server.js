@@ -6,6 +6,17 @@ const app = express();
 // Koristi port koji dodijeli hosting servis ili 3000 za lokalni rad
 const PORT = process.env.PORT || 3000;
 
+// Preusmjeravanje na glavnu domenu: stara onrender.com adresa i www
+// vode na https://racunzastruju.com.hr (lokalni rad se ne dira)
+const GLAVNA_DOMENA = 'racunzastruju.com.hr';
+app.use((req, res, next) => {
+  const host = (req.hostname || '').toLowerCase();
+  if (host.endsWith('.onrender.com') || host === 'www.' + GLAVNA_DOMENA) {
+    return res.redirect(301, 'https://' + GLAVNA_DOMENA + req.originalUrl);
+  }
+  next();
+});
+
 // Zaštita lozinkom: uključuje se samo ako je postavljena varijabla SITE_PASSWORD
 // (na Renderu: Environment). Kad je obrišeš, stranica je opet javna.
 const SITE_USER = process.env.SITE_USER || 'gost';
