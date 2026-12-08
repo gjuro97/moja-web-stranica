@@ -442,13 +442,13 @@ input.nevazece:focus { outline-color: #f6d5d2; border-color: #b3261e; }
 .omot.uzak > .kutija > p, .omot.uzak > section > .kutija > p { font-size: 0.97rem; margin: 0.4rem 0; }
 
 /* ===== 3 koraka ===== */
-.koraci-blok { padding-bottom: 0; }
-.koraci { list-style: none; margin: 0.8rem 0 0; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: 1fr; }
-.korak { display: flex; align-items: flex-start; gap: 0.9rem; padding: 1rem; background: var(--povrsina); border: 1px solid var(--rub); border-radius: 14px; }
-.korak-broj { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--plava-svijetla); color: var(--plava); font-weight: 800; }
-.korak .kartica-tekst { display: flex; flex-direction: column; gap: 0.15rem; }
-.korak .kartica-tekst strong { color: var(--tamna); }
-@media (min-width: 640px) { .koraci { grid-template-columns: repeat(3, 1fr); } .korak { flex-direction: column; } }
+.tri-koraka-blok { padding-bottom: 0; }
+.tri-koraka { list-style: none; margin: 0.8rem 0 0; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: 1fr; }
+.tri-korak { display: flex; align-items: flex-start; gap: 0.9rem; padding: 1rem; background: var(--povrsina); border: 1px solid var(--rub); border-radius: 14px; }
+.tri-korak-broj { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--plava-svijetla); color: var(--plava); font-weight: 800; }
+.tri-korak .kartica-tekst { display: flex; flex-direction: column; gap: 0.15rem; }
+.tri-korak .kartica-tekst strong { color: var(--tamna); }
+@media (min-width: 640px) { .tri-koraka { grid-template-columns: repeat(3, 1fr); } .tri-korak { flex-direction: column; } }
 
 /* ===== Pretraga tema ===== */
 .pretraga { position: relative; margin: 0 0 1.1rem; }
