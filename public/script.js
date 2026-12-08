@@ -213,3 +213,56 @@ if (obrazac) {
     });
   });
 }
+
+
+// 3) Tamna / svijetla tema (izbor se pamti u ovom pregledniku)
+(function () {
+  var gumb = document.getElementById('tema-gumb');
+  if (!gumb) { return; }
+  var html = document.documentElement;
+  function osvjezi() {
+    var tamna = html.getAttribute('data-tema') === 'tamna';
+    gumb.setAttribute('aria-label', tamna ? 'Prebaci na svijetlu temu' : 'Prebaci na tamnu temu');
+  }
+  gumb.addEventListener('click', function () {
+    var nova = html.getAttribute('data-tema') === 'tamna' ? 'svijetla' : 'tamna';
+    html.setAttribute('data-tema', nova);
+    try { localStorage.setItem('tema', nova); } catch (e) {}
+    osvjezi();
+  });
+  osvjezi();
+})();
+
+// 4) Pretraga tema na početnoj stranici
+(function () {
+  var polje = document.getElementById('pretraga');
+  var rezultati = document.getElementById('rezultati');
+  var osnovne = document.getElementById('kartice-osnovne');
+  var info = document.getElementById('pretraga-info');
+  if (!polje || !rezultati || !osnovne || !info) { return; }
+  function norm(t) {
+    return t.toLowerCase().replace(/đ/g, 'd').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+  var kartice = Array.prototype.slice.call(rezultati.querySelectorAll('.kartica'));
+  kartice.forEach(function (k) { k.setAttribute('data-n', norm(k.getAttribute('data-trazi'))); });
+  polje.addEventListener('input', function () {
+    var rijeci = norm(polje.value).split(/\s+/).filter(Boolean);
+    if (!rijeci.length) {
+      rezultati.hidden = true; info.hidden = true; osnovne.hidden = false;
+      return;
+    }
+    var broj = 0;
+    kartice.forEach(function (k) {
+      var n = k.getAttribute('data-n');
+      var ok = rijeci.every(function (r) { return n.indexOf(r) !== -1; });
+      k.hidden = !ok;
+      if (ok) { broj++; }
+    });
+    osnovne.hidden = true; rezultati.hidden = false; info.hidden = false;
+    if (broj) {
+      info.textContent = 'Pronađeno tema: ' + broj;
+    } else {
+      info.innerHTML = 'Nema rezultata. Pokušajte drugu riječ ili otvorite <a href="/sastavi-prigovor/">Sastavi prigovor</a>.';
+    }
+  });
+})();

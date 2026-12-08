@@ -24,11 +24,13 @@
   <meta name="twitter:description" content="{{OPIS}}">
   <meta name="twitter:image" content="{{SLIKA}}">
   <meta name="theme-color" content="#16324F">
+  <meta name="color-scheme" content="light dark">
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script>(function(){try{var t=localStorage.getItem("tema");if(t!=="tamna"&&t!=="svijetla"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"tamna":"svijetla";}document.documentElement.setAttribute("data-tema",t);}catch(e){}})();</script>
   <link rel="stylesheet" href="/style.css">{{GLAVA}}
 </head>
 <body>
@@ -51,6 +53,7 @@
     </details>
     <a href="/sastavi-prigovor/">Sastavi prigovor</a>
     <a href="/kontakt/">Kontakt</a>
+    <button type="button" class="tema-gumb" id="tema-gumb" aria-label="Prebaci na tamnu temu" title="Tamna / svijetla tema"><svg class="ikona i-mjesec" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ikona i-sunce" aria-hidden="true"><use href="#i-sun"/></svg></button>
   </nav>
 </header>
 

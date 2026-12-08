@@ -19,7 +19,8 @@
         "zamjena-brojila",
         "procijenjena-potrosnja",
         "podnosenje-prigovora"
-      ]
+      ],
+      "sazetak": "Račun je naglo porastao."
     },
     {
       "slug": "velika-doplata",
@@ -32,7 +33,8 @@
         "naglo-povecanje-racuna",
         "podnosenje-prigovora",
         "tumacenje-racuna"
-      ]
+      ],
+      "sazetak": "Stigao je neočekivano velik račun."
     },
     {
       "slug": "procijenjena-potrosnja",
@@ -45,7 +47,8 @@
         "dostava-ocitanja",
         "tumacenje-racuna",
         "podnosenje-prigovora"
-      ]
+      ],
+      "sazetak": "Računi stižu bez očitanja."
     },
     {
       "slug": "neispravno-brojilo",
@@ -58,7 +61,8 @@
         "zamjena-brojila",
         "naglo-povecanje-racuna",
         "podnosenje-prigovora"
-      ]
+      ],
+      "sazetak": "Sumnjam u točnost mjerenja."
     },
     {
       "slug": "zamjena-brojila",
@@ -71,7 +75,8 @@
         "naglo-povecanje-racuna",
         "neispravno-brojilo",
         "podnosenje-prigovora"
-      ]
+      ],
+      "sazetak": "Nemam podatke o starom brojilu."
     },
     {
       "slug": "dostava-ocitanja",
@@ -84,7 +89,8 @@
         "procijenjena-potrosnja",
         "tumacenje-racuna",
         "neispravno-brojilo"
-      ]
+      ],
+      "sazetak": "Kako očitati brojilo i dostaviti stanje."
     },
     {
       "slug": "podnosenje-prigovora",
@@ -97,7 +103,8 @@
         "velika-doplata",
         "tumacenje-racuna",
         "naglo-povecanje-racuna"
-      ]
+      ],
+      "sazetak": "Trebam pomoć oko postupka."
     },
     {
       "slug": "tumacenje-racuna",
@@ -110,7 +117,8 @@
         "procijenjena-potrosnja",
         "velika-doplata",
         "podnosenje-prigovora"
-      ]
+      ],
+      "sazetak": "Kako čitati račun i što ako ne stigne."
     }
   ],
   "ostale": [
@@ -156,5 +164,6 @@
     "kontakt": "/kontakt/",
     "o-autoru": "/o-autoru/",
     "izvori": "/izvori/"
-  }
+  },
+  "provjera": "8. 12. 2026."
 }

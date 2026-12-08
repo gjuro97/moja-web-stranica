@@ -41,7 +41,8 @@ function slozi(p) {
     .replace('{{SIMBOLI}}', simboli)
     .replace('{{IZBORNIK}}', izbornik)
     .replace('{{ISPIS}}', p.ispis ? '\n<div id="ispis" class="samo-ispis"></div>' : '')
-    .replace('{{SADRZAJ}}', () => p.sadrzaj);
+    .replace('{{SADRZAJ}}', () => p.sadrzaj)
+    .replace(/{{PROVJERA}}/g, cfg.provjera);
 }
 
 function zapisi(slug, html) {
@@ -52,13 +53,18 @@ function zapisi(slug, html) {
 
 const stranice = [];
 
+// Rezultati pretrage (sve teme, skriveno dok korisnik ne počne tipkati)
+const rezultati = '<div class="kartice" id="rezultati" hidden>' + cfg.teme.map((t) =>
+  '<a class="kartica" href="' + putanja(t.slug) + '" data-trazi="' + esc([t.kratko, t.sazetak, t.naslov, t.opis].join(' ')) + '">' +
+  '<span class="ikona-krug">' + ikonaSvg(t.ikona) + '</span><span class="kartica-tekst"><strong>' + t.kratko + '</strong><span>' + t.sazetak + '</span></span></a>').join('') + '</div>';
+
 // Početna
 const popis = '<section id="teme" class="blok blok-bijeli"><div class="omot"><h2>Problemi i upute</h2>' +
   '<p class="podnaslov">Svaka tema ima svoju stranicu s propisima, praktičnim savjetima i izvorima.</p>' +
   popisTema(cfg.teme.map((t) => t.slug)) + '</div></section>';
 stranice.push({
   slug: '', title: cfg.pocetna.title, opis: cfg.pocetna.opis, glava: preusmjerenje,
-  sadrzaj: [citaj('pocetna-uvod.html'), citaj('pocetna-kartice.html'), citaj('pocetna-rokovi.html'), popis].join('\n\n')
+  sadrzaj: [citaj('pocetna-uvod.html'), citaj('pocetna-koraci.html'), citaj('pocetna-kartice.html').replace('{{REZULTATI}}', () => rezultati), citaj('pocetna-rokovi.html'), popis].join('\n\n')
 });
 
 // Teme
@@ -67,7 +73,7 @@ for (const t of cfg.teme) {
     '<section class="blok"><div class="omot">\n' +
     '<nav class="staza" aria-label="Staza"><a href="/">Početna</a> <span>›</span> <a href="/#teme">Problemi i upute</a> <span>›</span> <span>' + t.kratko + '</span></nav>\n' +
     '<h1 class="naslov-teme"><span class="ikona-krug">' + ikonaSvg(t.ikona) + '</span>' + t.naslov + '</h1>\n' +
-    '<div class="sadrzaj stranica-teme">\n' + citaj('sadrzaj', t.slug + '.html') + '\n</div>\n' +
+    '<div class="sadrzaj stranica-teme">\n<p class="datum">' + ikonaSvg('i-cal') + ' Zadnja provjera propisa: {{PROVJERA}}</p>\n' + citaj('sadrzaj', t.slug + '.html') + '\n</div>\n' +
     '<h2 class="povezano-naslov">Povezano</h2>\n' + popisTema(t.srodno) + '\n</div></section>';
   stranice.push({ slug: t.slug, title: t.title + ' | ' + cfg.nazivSjedista, opis: t.opis, sadrzaj });
 }

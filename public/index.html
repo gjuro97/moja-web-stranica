@@ -24,11 +24,13 @@
   <meta name="twitter:description" content="Saznajte kako provjeriti račun za struju, razumjeti brojilo i podnijeti prigovor.">
   <meta name="twitter:image" content="https://racunzastruju.com.hr/og-image.png">
   <meta name="theme-color" content="#16324F">
+  <meta name="color-scheme" content="light dark">
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script>(function(){try{var t=localStorage.getItem("tema");if(t!=="tamna"&&t!=="svijetla"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"tamna":"svijetla";}document.documentElement.setAttribute("data-tema",t);}catch(e){}})();</script>
   <link rel="stylesheet" href="/style.css">
   <script>(function(){var m={"t-racun":"/naglo-povecanje-racuna/","t-naknadni":"/velika-doplata/","t-procjene":"/procijenjena-potrosnja/","t-brojilo":"/neispravno-brojilo/","t-zamjena":"/zamjena-brojila/","t-ocitanje":"/dostava-ocitanja/","t-prigovor":"/podnosenje-prigovora/","t-racun-citanje":"/tumacenje-racuna/","generator":"/sastavi-prigovor/","kontakt":"/kontakt/","o-autoru":"/o-autoru/","izvori":"/izvori/"};var h=location.hash.replace("#","");if(!h)return;if(m[h]){location.replace(m[h]);return;}if(/^iz\d+$/.test(h)){location.replace("/izvori/#"+h);}})();</script>
 </head>
@@ -63,6 +65,9 @@
     <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
     <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
   </defs>
 </svg>
 
@@ -89,6 +94,7 @@
     </details>
     <a href="/sastavi-prigovor/">Sastavi prigovor</a>
     <a href="/kontakt/">Kontakt</a>
+    <button type="button" class="tema-gumb" id="tema-gumb" aria-label="Prebaci na tamnu temu" title="Tamna / svijetla tema"><svg class="ikona i-mjesec" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ikona i-sunce" aria-hidden="true"><use href="#i-sun"/></svg></button>
   </nav>
 </header>
 
@@ -106,12 +112,30 @@
     </div>
   </section>
 
+<section class="blok koraci-blok">
+    <div class="omot">
+      <h2>Kako do rješenja u 3 koraka</h2>
+      <ol class="koraci">
+        <li class="korak"><span class="korak-broj" aria-hidden="true">1</span><span class="kartica-tekst"><strong>Pronađite svoju situaciju</strong><span>Odaberite temu koja najviše sliči vašem problemu.</span></span></li>
+        <li class="korak"><span class="korak-broj" aria-hidden="true">2</span><span class="kartica-tekst"><strong>Provjerite što možete sami</strong><span>Očitajte brojilo, usporedite račune i prikupite podatke.</span></span></li>
+        <li class="korak"><span class="korak-broj" aria-hidden="true">3</span><span class="kartica-tekst"><strong>Sastavite prigovor</strong><span>Generator priprema tekst koji možete poslati pisanim putem.</span></span></li>
+      </ol>
+    </div>
+  </section>
+
 <section id="problemi" class="blok">
     <div class="omot">
       <h2>Što vas muči?</h2>
       <p class="podnaslov">Odaberite situaciju koja najviše sliči vašoj.</p>
 
-      <div class="kartice">
+      <div class="pretraga" role="search">
+        <svg class="ikona" aria-hidden="true"><use href="#i-search"/></svg>
+        <input type="search" id="pretraga" placeholder="Pretražite teme, npr. brojilo" aria-label="Pretraga tema" autocomplete="off">
+      </div>
+      <p class="pretraga-info" id="pretraga-info" aria-live="polite" hidden></p>
+      <div class="kartice" id="rezultati" hidden><a class="kartica" href="/naglo-povecanje-racuna/" data-trazi="Naglo povećanje računa Račun je naglo porastao. Visok račun za struju? Saznajte što provjeriti prije prigovora. Račun za struju naglo porastao? Pogledajte moguće razloge (razlika procjene i očitanja, pogreška u podacima, brojilo) i što provjeriti prije prigovora."><span class="ikona-krug"><svg class="ikona" aria-hidden="true"><use href="#i-trend"/></svg></span><span class="kartica-tekst"><strong>Naglo povećanje računa</strong><span>Račun je naglo porastao.</span></span></a><a class="kartica" href="/velika-doplata/" data-trazi="Velika doplata na računu Stigao je neočekivano velik račun. Stigao je veliki naknadni račun ili doplata Stigao je velik naknadni račun ili doplata? Što propisi kažu o ponovnom obračunu, rok za prigovor od 20 dana i što zatražiti."><span class="ikona-krug"><svg class="ikona" aria-hidden="true"><use href="#i-euro"/></svg></span><span class="kartica-tekst"><strong>Velika doplata na računu</strong><span>Stigao je neočekivano velik račun.</span></span></a><a class="kartica" href="/procijenjena-potrosnja/" data-trazi="Procijenjena potrošnja Računi stižu bez očitanja. Računi stalno stižu po procjeni Računi za struju stižu po procjeni? Kad operator smije procijeniti potrošnju, što možete učiniti i kako dostaviti očitanje."><span class="ikona-krug"><svg class="ikona" aria-hidden="true"><use href="#i-chart"/></svg></span><span class="kartica-tekst"><strong>Procijenjena potrošnja</strong><span>Računi stižu bez očitanja.</span></span></a><a class="kartica" href="/neispravno-brojilo/" data-trazi="Sumnja u neispravnost brojila Sumnjam u točnost mjerenja. Sumnjam u neispravnost brojila Sumnjate u ispravnost brojila? Kako zatražiti provjeru preko operatora ili izvanredno ispitivanje i što vrijedi za tarife."><span class="ikona-krug"><svg class="ikona" aria-hidden="true"><use href="#i-gauge"/></svg></span><span class="kartica-tekst"><strong>Sumnja u neispravnost brojila</strong><span>Sumnjam u točnost mjerenja.</span></span></a><a class="kartica" href="/zamjena-brojila/" data-trazi="Zamjena brojila Nemam podatke o starom brojilu. Zamijenili su mi brojilo, a nemam nikakav dokaz o stanju Zamijenjeno brojilo, a nemate dokaz o stanju? Operator izdaje potvrdu o zamjeni u roku od 15 dana. Evo što možete napraviti."><span class="ikona-krug"><svg class="ikona" aria-hidden="true"><use href="#i-swap"/></svg></span><span class="kartica-tekst"><strong>Zamjena brojila</strong><span>Nemam podatke o starom brojilu.</span></span></a><a class="kartica" href="/dostava-ocitanja/" data-trazi="Kako dostaviti očitanje brojila Kako očitati brojilo i dostaviti stanje. Kako dostaviti očitanje brojila Kako dostaviti očitanje brojila: što je OMM, koja dva registra očitati (1.8.1 i 1.8.2) i kojim putem poslati stanje."><span class="ikona-krug"><svg class="ikona" aria-hidden="true"><use href="#i-gauge"/></svg></span><span class="kartica-tekst"><strong>Kako dostaviti očitanje brojila</strong><span>Kako očitati brojilo i dostaviti stanje.</span></span></a><a class="kartica" href="/podnosenje-prigovora/" data-trazi="Podnošenje prigovora Trebam pomoć oko postupka. Kako ispravno podnijeti prigovor Kako ispravno podnijeti prigovor na račun za struju: rokovi, kome se šalje, što platiti i kamo ako nema odgovora."><span class="ikona-krug"><svg class="ikona" aria-hidden="true"><use href="#i-doc"/></svg></span><span class="kartica-tekst"><strong>Podnošenje prigovora</strong><span>Trebam pomoć oko postupka.</span></span></a><a class="kartica" href="/tumacenje-racuna/" data-trazi="Tumačenje računa Kako čitati račun i što ako ne stigne. Kako čitati račun i što ako ne stigne Kako čitati račun za struju: dijelovi jedinstvenog računa, što provjeriti i što učiniti ako račun ne stigne."><span class="ikona-krug"><svg class="ikona" aria-hidden="true"><use href="#i-receipt"/></svg></span><span class="kartica-tekst"><strong>Tumačenje računa</strong><span>Kako čitati račun i što ako ne stigne.</span></span></a></div>
+
+      <div class="kartice" id="kartice-osnovne">
         <a class="kartica" href="/naglo-povecanje-racuna/">
           <span class="ikona-krug"><svg class="ikona" aria-hidden="true"><use href="#i-trend"/></svg></span>
           <span class="kartica-tekst"><strong>Naglo povećanje računa</strong><span>Račun je naglo porastao.</span></span>
@@ -167,6 +191,7 @@
         </div>
       </div>
       <p class="mala napomena-rokovi"><svg class="ikona" aria-hidden="true"><use href="#i-info"/></svg> Izvor: Pravilnik o općim uvjetima za korištenje mreže i opskrbu električnom energijom, čl. 127., 88. i 72. <a class="iz" href="/izvori/#iz1">[1]</a></p>
+      <p class="mala datum-provjere"><svg class="ikona" aria-hidden="true"><use href="#i-cal"/></svg> Zadnja provjera propisa: 8. 12. 2026.</p>
     </div>
   </section>
 
