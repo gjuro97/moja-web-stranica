@@ -1,15 +1,13 @@
-// 1) Otvori temu kad se klikne poveznica na nju (kartice, reference među temama)
-function otvoriIzHasha() {
-  var id = window.location.hash.replace('#', '');
-  if (!id) return;
-  var el = document.getElementById(id);
-  if (el && el.tagName === 'DETAILS') {
-    el.open = true;
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
+// 1) Padajući izbornik: zatvori klikom izvan njega ili tipkom Escape
+var padajuci = document.querySelector('.padajuci');
+if (padajuci) {
+  document.addEventListener('click', function (e) {
+    if (padajuci.open && !padajuci.contains(e.target)) { padajuci.open = false; }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && padajuci.open) { padajuci.open = false; padajuci.querySelector('summary').focus(); }
+  });
 }
-window.addEventListener('hashchange', otvoriIzHasha);
-window.addEventListener('DOMContentLoaded', otvoriIzHasha);
 
 // 2) Generator prigovora (sve se događa u pregledniku)
 var PRAVILNIK = 'Pravilnika o općim uvjetima za korištenje mreže i opskrbu električnom energijom';

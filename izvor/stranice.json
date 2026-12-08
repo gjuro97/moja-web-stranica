@@ -1,0 +1,160 @@
+{
+  "domena": "https://racunzastruju.com.hr",
+  "slika": "/og-image.png",
+  "datum": "2026-12-08",
+  "nazivSjedista": "Račun za struju",
+  "pocetna": {
+    "title": "Račun za struju: neovisni vodič za građane",
+    "opis": "Saznajte kako provjeriti račun za struju, razumjeti brojilo i podnijeti prigovor."
+  },
+  "teme": [
+    {
+      "slug": "naglo-povecanje-racuna",
+      "ikona": "i-trend",
+      "kratko": "Naglo povećanje računa",
+      "naslov": "Visok račun za struju? Saznajte što provjeriti prije prigovora.",
+      "title": "Visok račun za struju: što provjeriti",
+      "opis": "Račun za struju naglo porastao? Pogledajte moguće razloge (razlika procjene i očitanja, pogreška u podacima, brojilo) i što provjeriti prije prigovora.",
+      "srodno": [
+        "zamjena-brojila",
+        "procijenjena-potrosnja",
+        "podnosenje-prigovora"
+      ]
+    },
+    {
+      "slug": "velika-doplata",
+      "ikona": "i-euro",
+      "kratko": "Velika doplata na računu",
+      "naslov": "Stigao je veliki naknadni račun ili doplata",
+      "title": "Stigao je veliki naknadni račun ili doplata",
+      "opis": "Stigao je velik naknadni račun ili doplata? Što propisi kažu o ponovnom obračunu, rok za prigovor od 20 dana i što zatražiti.",
+      "srodno": [
+        "naglo-povecanje-racuna",
+        "podnosenje-prigovora",
+        "tumacenje-racuna"
+      ]
+    },
+    {
+      "slug": "procijenjena-potrosnja",
+      "ikona": "i-chart",
+      "kratko": "Procijenjena potrošnja",
+      "naslov": "Računi stalno stižu po procjeni",
+      "title": "Računi stalno stižu po procjeni",
+      "opis": "Računi za struju stižu po procjeni? Kad operator smije procijeniti potrošnju, što možete učiniti i kako dostaviti očitanje.",
+      "srodno": [
+        "dostava-ocitanja",
+        "tumacenje-racuna",
+        "podnosenje-prigovora"
+      ]
+    },
+    {
+      "slug": "neispravno-brojilo",
+      "ikona": "i-gauge",
+      "kratko": "Sumnja u neispravnost brojila",
+      "naslov": "Sumnjam u neispravnost brojila",
+      "title": "Sumnjam u neispravnost brojila",
+      "opis": "Sumnjate u ispravnost brojila? Kako zatražiti provjeru preko operatora ili izvanredno ispitivanje i što vrijedi za tarife.",
+      "srodno": [
+        "zamjena-brojila",
+        "naglo-povecanje-racuna",
+        "podnosenje-prigovora"
+      ]
+    },
+    {
+      "slug": "zamjena-brojila",
+      "ikona": "i-swap",
+      "kratko": "Zamjena brojila",
+      "naslov": "Zamijenili su mi brojilo, a nemam nikakav dokaz o stanju",
+      "title": "Zamjena brojila: potvrda o stanju brojila",
+      "opis": "Zamijenjeno brojilo, a nemate dokaz o stanju? Operator izdaje potvrdu o zamjeni u roku od 15 dana. Evo što možete napraviti.",
+      "srodno": [
+        "naglo-povecanje-racuna",
+        "neispravno-brojilo",
+        "podnosenje-prigovora"
+      ]
+    },
+    {
+      "slug": "dostava-ocitanja",
+      "ikona": "i-gauge",
+      "kratko": "Kako dostaviti očitanje brojila",
+      "naslov": "Kako dostaviti očitanje brojila",
+      "title": "Kako dostaviti očitanje brojila",
+      "opis": "Kako dostaviti očitanje brojila: što je OMM, koja dva registra očitati (1.8.1 i 1.8.2) i kojim putem poslati stanje.",
+      "srodno": [
+        "procijenjena-potrosnja",
+        "tumacenje-racuna",
+        "neispravno-brojilo"
+      ]
+    },
+    {
+      "slug": "podnosenje-prigovora",
+      "ikona": "i-doc",
+      "kratko": "Podnošenje prigovora",
+      "naslov": "Kako ispravno podnijeti prigovor",
+      "title": "Kako ispravno podnijeti prigovor",
+      "opis": "Kako ispravno podnijeti prigovor na račun za struju: rokovi, kome se šalje, što platiti i kamo ako nema odgovora.",
+      "srodno": [
+        "velika-doplata",
+        "tumacenje-racuna",
+        "naglo-povecanje-racuna"
+      ]
+    },
+    {
+      "slug": "tumacenje-racuna",
+      "ikona": "i-receipt",
+      "kratko": "Tumačenje računa",
+      "naslov": "Kako čitati račun i što ako ne stigne",
+      "title": "Kako čitati račun i što ako ne stigne",
+      "opis": "Kako čitati račun za struju: dijelovi jedinstvenog računa, što provjeriti i što učiniti ako račun ne stigne.",
+      "srodno": [
+        "procijenjena-potrosnja",
+        "velika-doplata",
+        "podnosenje-prigovora"
+      ]
+    }
+  ],
+  "ostale": [
+    {
+      "slug": "sastavi-prigovor",
+      "title": "Sastavi prigovor na račun za struju",
+      "opis": "Generator teksta prigovora na račun za struju. Odaberite razlog i upišite podatke, tekst se sastavlja u vašem pregledniku.",
+      "datoteka": "sastavi-prigovor",
+      "ispis": true
+    },
+    {
+      "slug": "kontakt",
+      "title": "Kontakt",
+      "opis": "Pošaljite upit autoru stranice ako se vaš slučaj ne nalazi među temama.",
+      "datoteka": "kontakt",
+      "ispis": false
+    },
+    {
+      "slug": "o-autoru",
+      "title": "O autoru",
+      "opis": "O autoru i neovisnosti stranice Račun za struju.",
+      "datoteka": "o-autoru",
+      "ispis": false
+    },
+    {
+      "slug": "izvori",
+      "title": "Izvori",
+      "opis": "Popis službenih izvora na kojima se temelje podaci na stranici Račun za struju.",
+      "datoteka": "izvori",
+      "ispis": false
+    }
+  ],
+  "stariHashevi": {
+    "t-racun": "/naglo-povecanje-racuna/",
+    "t-naknadni": "/velika-doplata/",
+    "t-procjene": "/procijenjena-potrosnja/",
+    "t-brojilo": "/neispravno-brojilo/",
+    "t-zamjena": "/zamjena-brojila/",
+    "t-ocitanje": "/dostava-ocitanja/",
+    "t-prigovor": "/podnosenje-prigovora/",
+    "t-racun-citanje": "/tumacenje-racuna/",
+    "generator": "/sastavi-prigovor/",
+    "kontakt": "/kontakt/",
+    "o-autoru": "/o-autoru/",
+    "izvori": "/izvori/"
+  }
+}

@@ -1,0 +1,49 @@
+<section id="kontakt" class="blok">
+    <div class="omot uzak">
+      <h1 class="naslov-stranice"><svg class="ikona naslov-ikona" aria-hidden="true"><use href="#i-mail"/></svg> Napišite upit</h1>
+      <p class="podnaslov">Ako se vaš slučaj ne nalazi među temama ili trebate osobni odgovor, opišite problem. Poruka stiže izravno autoru, a odgovara osobno.</p>
+
+      <form id="obrazac" class="obrazac" action="https://formspree.io/f/xjyrvoyq" method="POST">
+        <label for="ime">Ime (nije obavezno)</label>
+        <input type="text" id="ime" name="ime" autocomplete="name">
+
+        <label for="email">Vaša e-pošta <span class="obavezno">*</span></label>
+        <input type="email" id="email" name="email" required autocomplete="email">
+
+        <label for="tema">Na što se odnosi upit?</label>
+        <select id="tema" name="tema">
+          <option>Račun je naglo porastao</option>
+          <option>Zamjena brojila</option>
+          <option>Procjene umjesto očitanja</option>
+          <option>Veliki naknadni račun ili doplata</option>
+          <option>Sumnja u ispravnost brojila ili prebacivanje tarifa</option>
+          <option>Prigovor</option>
+          <option>Nešto drugo</option>
+        </select>
+
+        <label for="poruka">Vaša poruka <span class="obavezno">*</span></label>
+        <textarea id="poruka" name="poruka" rows="7" required placeholder="Opišite što se dogodilo, kada i što ste već poduzeli."></textarea>
+
+        <!-- zaštita od spama: skriveno polje koje ljudi ne popunjavaju -->
+        <div class="skriveno" aria-hidden="true">
+          <label for="_gotcha">Ne označavajte</label>
+          <input type="checkbox" id="_gotcha" name="_gotcha" value="1" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="kutija neovisnost">
+          <h4><svg class="ikona" aria-hidden="true"><use href="#i-shield"/></svg> Privatnost</h4>
+          <p>Tražim samo podatke potrebne za odgovor. Nemojte slati OIB, brojeve bankovnih računa ni kartica. Podaci iz obrasca koriste se isključivo za odgovor na vaš upit.</p>
+        </div>
+
+        <label class="privola">
+          <input type="checkbox" name="privola" required>
+          <span>Slažem se da se moji podaci koriste isključivo za odgovor na ovaj upit.</span>
+        </label>
+
+        <button type="submit" class="gumb"><svg class="ikona" aria-hidden="true"><use href="#i-send"/></svg> Pošalji upit</button>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  

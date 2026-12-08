@@ -53,6 +53,11 @@ if (SITE_PASSWORD) {
 // Poslužuje sve datoteke iz mape 'public'
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Nepostojeće adrese: prikaži stranicu 404 (s ispravnim statusom)
+app.use((req, res) => {
+  res.status(404).sendFile(path.join(__dirname, 'public', '404.html'));
+});
+
 app.listen(PORT, () => {
     console.log(`Poslužitelj je pokrenut na http://localhost:${PORT}`);
     console.log(SITE_PASSWORD ? 'Zaštita lozinkom: UKLJUČENA' : 'Zaštita lozinkom: isključena');
