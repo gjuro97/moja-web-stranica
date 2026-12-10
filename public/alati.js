@@ -348,6 +348,12 @@
     racunaj();
   }
 
+  // ---------- ograničenje unosa: najviše 7 znamenki u svim poljima za kWh ----------
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t && t.getAttribute && t.getAttribute('inputmode') === 'numeric' && t.value.length > 7) { t.value = t.value.slice(0, 7); }
+  });
+
   // ---------- pokretanje i izvoz za testove ----------
   window.RacunAlati = { CIJENE: CIJENE, izracunaj: izracunaj, granica: granica, cijeneModela: cijeneModela };
   pokreniIzracun();

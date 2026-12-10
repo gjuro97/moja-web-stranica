@@ -4,10 +4,10 @@
   X-Frame-Options: SAMEORIGIN
 
 /style.css
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, no-cache
 /script.js
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, no-cache
 /alati.js
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, no-cache
 /slike/*
   Cache-Control: public, max-age=604800
