@@ -266,19 +266,25 @@
   function granica(c) { return (c.vt - c.pl) / (c.vt - c.nt); }
 
   function grafModela(ukupno, udio) {
-    var c = cijeneModela(false), W = 560, H = 300, L = 60, R = 20, T = 20, B = 50;
+    var c = cijeneModela(false), W = 560, H = 300, R = 20, T = 20, B = 50;
     var xmax = 0.6;
     var trosak = function (x) { return ukupno * ((1 - x) * c.vt + x * c.nt); };
     var plavi = ukupno * c.pl;
     var lo = Math.min(plavi, trosak(xmax)), hi = Math.max(plavi, trosak(0));
-    var korak = hi - lo > 20 ? 5 : (hi - lo > 8 ? 2 : (hi - lo > 3 ? 1 : 0.5));
+    // "lijepi" korak osi: oko 5-6 oznaka bez obzira na veličinu iznosa
+    var sirovi = Math.max((hi * 1.05 - lo * 0.9) / 5, 0.01), mag = Math.pow(10, Math.floor(Math.log(sirovi) / Math.LN10));
+    var korak = [1, 2, 5, 10].map(function (m) { return m * mag; }).filter(function (k) { return k >= sirovi; })[0];
     var ymin = Math.floor((lo * 0.9) / korak) * korak, ymax = Math.ceil((hi * 1.05) / korak) * korak;
+    var dec = korak < 1 ? (korak < 0.1 ? 2 : 1) : 0, oznakeY = [];
+    for (var yy = ymin; yy <= ymax + korak / 1000; yy += korak) { oznakeY.push(yy); }
+    var najdulja = Math.max.apply(null, oznakeY.map(function (v) { return fmt(v, dec).length; }));
+    var L = Math.max(60, 36 + najdulja * 7);
     var xs = function (x) { return L + (W - L - R) * x / xmax; };
     var ys = function (y) { return T + (H - T - B) * (1 - (y - ymin) / (ymax - ymin)); };
     var s = '<svg class="graf" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Trošak energije i mrežarine po modelu u odnosu na udio niže tarife">';
-    for (var yv = ymin; yv <= ymax + 1e-9; yv += korak) {
-      s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + ys(yv) + '" y2="' + ys(yv) + '" class="g-mreza"/><text x="' + (L - 8) + '" y="' + (ys(yv) + 4) + '" text-anchor="end" font-size="11" class="g-sivo">' + fmt(yv, korak < 1 ? 1 : 0) + '</text>';
-    }
+    oznakeY.forEach(function (yv) {
+      s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + ys(yv) + '" y2="' + ys(yv) + '" class="g-mreza"/><text x="' + (L - 8) + '" y="' + (ys(yv) + 4) + '" text-anchor="end" font-size="11" class="g-sivo">' + fmt(yv, dec) + '</text>';
+    });
     for (var xv = 0; xv <= 60; xv += 10) { s += '<text x="' + xs(xv / 100) + '" y="' + (H - B + 18) + '" text-anchor="middle" font-size="11" class="g-sivo">' + xv + ' %</text>'; }
     s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '" class="g-os"/>' +
       '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="12">Udio potrošnje u nižoj tarifi</text>' +
@@ -293,7 +299,7 @@
       '<text x="' + (xs(gr) + 10) + '" y="' + (ys(plavi) - 34) + '" font-size="12" font-weight="700" style="fill:#1F6B3D">granica ' + dec1(gr * 100) + ' %</text>';
     if (udio !== null && udio <= xmax) {
       s += '<circle cx="' + xs(udio) + '" cy="' + ys(trosak(udio)) + '" r="6" fill="#C2571A" stroke="#fff" stroke-width="2"/>' +
-        '<text x="' + (xs(udio) - 10) + '" y="' + (ys(trosak(udio)) + 24) + '" text-anchor="end" font-size="12" font-weight="700" style="fill:#C2571A">Vaš račun: ' + dec1(udio * 100) + ' %</text>';
+        '<text x="' + (xs(udio) + (udio < 0.2 ? 10 : -10)) + '" y="' + (ys(trosak(udio)) + 24) + '" text-anchor="' + (udio < 0.2 ? 'start' : 'end') + '" font-size="12" font-weight="700" style="fill:#C2571A">Vaš račun: ' + dec1(udio * 100) + ' %</text>';
     }
     return s + '</svg>';
   }

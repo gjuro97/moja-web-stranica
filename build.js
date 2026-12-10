@@ -44,7 +44,7 @@ function slozi(p) {
     .replace('{{IZBORNIK}}', izbornik)
     .replace('{{IZBORNIK_SAVJETI}}', mi(cfg.savjeti))
     .replace('{{IZBORNIK_ALATI}}', mi(cfg.alati))
-    .replace('{{SKRIPTE}}', (p.skripte || []).map((x) => '\n<script src="' + x + '?v=' + cfg.datum + '-14"></script>').join(''))
+    .replace('{{SKRIPTE}}', (p.skripte || []).map((x) => '\n<script src="' + x + '?v=' + cfg.datum + '-16"></script>').join(''))
     .replace('{{ISPIS}}', p.ispis ? '\n<div id="ispis" class="samo-ispis"></div>' : '')
     .replace('{{SADRZAJ}}', () => p.sadrzaj)
     .replace(/{{PROVJERA}}/g, cfg.provjera);
