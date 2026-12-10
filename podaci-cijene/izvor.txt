@@ -1,0 +1,5 @@
+Eurostat nrg_pc_204 (household, band DC 2500-4999 kWh, EUR/kWh), updated 2026-10-19
+API: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_204?format=JSON&lang=en&geo=HR&geo=SI&geo=EU27_2020&nrg_cons=KWH2500-4999&unit=KWH&currency=EUR&sinceTimePeriod=2019-S1
+Eurostat nrg_pc_204_c (annual components, same band), updated 2026-10-19
+Retrieved 2026-12-09 via built-in browser.
+Eurostat nrg_pc_204 DC, EUR, preuzeto 2026-12-10 (xlsx od korisnika), azurirano 19.10.2026

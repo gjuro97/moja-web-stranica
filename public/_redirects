@@ -1,0 +1,2 @@
+# Cloudflare Pages: preusmjerenja (apsolutni URL-ovi rade samo uz vlastitu domenu)
+https://www.racunzastruju.com.hr/* https://racunzastruju.com.hr/:splat 301

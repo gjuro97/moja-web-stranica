@@ -1,11 +1,25 @@
-// 1) Padajući izbornik: zatvori klikom izvan njega ili tipkom Escape
-var padajuci = document.querySelector('.padajuci');
-if (padajuci) {
-  document.addEventListener('click', function (e) {
-    if (padajuci.open && !padajuci.contains(e.target)) { padajuci.open = false; }
+// 1) Padajući izbornici: zatvori klikom izvan njih, tipkom Escape ili otvaranjem drugog
+var padajuci = document.querySelectorAll('.padajuci');
+padajuci.forEach(function (d) {
+  d.addEventListener('toggle', function () {
+    if (d.open) { padajuci.forEach(function (o) { if (o !== d) { o.open = false; } }); }
   });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && padajuci.open) { padajuci.open = false; padajuci.querySelector('summary').focus(); }
+});
+document.addEventListener('click', function (e) {
+  padajuci.forEach(function (d) { if (d.open && !d.contains(e.target)) { d.open = false; } });
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') { return; }
+  padajuci.forEach(function (d) { if (d.open) { d.open = false; d.querySelector('summary').focus(); } });
+});
+
+// 1b) Izbornik na mobitelu
+var izbGumb = document.getElementById('izbornik-gumb');
+var glavniNav = document.getElementById('glavni-nav');
+if (izbGumb && glavniNav) {
+  izbGumb.addEventListener('click', function () {
+    var otvoren = glavniNav.classList.toggle('otvoren');
+    izbGumb.setAttribute('aria-expanded', otvoren ? 'true' : 'false');
   });
 }
 

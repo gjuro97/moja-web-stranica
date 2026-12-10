@@ -1,7 +1,7 @@
 {
   "domena": "https://racunzastruju.com.hr",
   "slika": "/og-image.png",
-  "datum": "2026-12-08",
+  "datum": "2026-12-10",
   "nazivSjedista": "Račun za struju",
   "pocetna": {
     "title": "Račun za struju: neovisni vodič za građane",
@@ -110,15 +110,15 @@
       "slug": "tumacenje-racuna",
       "ikona": "i-receipt",
       "kratko": "Tumačenje računa",
-      "naslov": "Kako čitati račun i što ako ne stigne",
-      "title": "Kako čitati račun i što ako ne stigne",
-      "opis": "Kako čitati račun za struju: dijelovi jedinstvenog računa, što provjeriti i što učiniti ako račun ne stigne.",
+      "naslov": "Tumačenje računa: tko je tko i što piše na računu",
+      "title": "Tumačenje računa: tko je tko i što piše na računu",
+      "opis": "Tko je tko na računu za struju (opskrbljivač, operator, HERA, Vlada), što znače stavke računa i što učiniti ako račun ne stigne.",
       "srodno": [
         "procijenjena-potrosnja",
         "velika-doplata",
         "podnosenje-prigovora"
       ],
-      "sazetak": "Kako čitati račun i što ako ne stigne."
+      "sazetak": "Kako čitati račun, tko je tko i što ako ne stigne."
     }
   ],
   "ostale": [
@@ -165,5 +165,87 @@
     "o-autoru": "/o-autoru/",
     "izvori": "/izvori/"
   },
-  "provjera": "8. 12. 2026."
+  "provjera": "10. 12. 2026.",
+  "savjeti": [
+    {
+      "slug": "kako-smanjiti-racun",
+      "ikona": "i-bulb",
+      "kratko": "Kako smanjiti račun za struju",
+      "naslov": "Kako smanjiti račun za struju",
+      "title": "Kako smanjiti račun za struju",
+      "opis": "Provjerene mjere za smanjenje računa za struju: tarifni model, niža tarifa, prag od 3.000 kWh, dostava očitanja i provjera računa.",
+      "sazetak": "Provjerene mjere i savjeti.",
+      "srodno": [
+        "informativni-izracun",
+        "bijeli-ili-plavi-model",
+        "cijene-struje"
+      ]
+    },
+    {
+      "slug": "cijene-struje",
+      "ikona": "i-chart",
+      "kratko": "Pregled cijena struje",
+      "naslov": "Cijene struje kroz godine i u usporedbi s drugima",
+      "title": "Cijene struje kroz godine i u usporedbi s drugima",
+      "opis": "Koliko kućanstva plaćaju struju u Hrvatskoj u odnosu na susjede i prosjek EU-a te kako su se cijene mijenjale od 2019. (Eurostat).",
+      "sazetak": "Cijene struje kroz godine i u usporedbi s EU-om.",
+      "srodno": [
+        "kako-smanjiti-racun",
+        "bijeli-ili-plavi-model",
+        "tumacenje-racuna"
+      ]
+    }
+  ],
+  "alati": [
+    {
+      "slug": "informativni-izracun",
+      "ikona": "i-gauge",
+      "kratko": "Informativni izračun",
+      "naslov": "Informativni izračun računa za kućanstva",
+      "title": "Informativni izračun računa za kućanstva",
+      "opis": "Informativni izračun računa za struju za kućanstva: procjena potrošnje iz stanja brojila ili izračun iz poznate potrošnje, uz prag od 3.000 kWh.",
+      "sazetak": "Procijenite iznos računa prema stanju brojila ili potrošnji.",
+      "srodno": [
+        "bijeli-ili-plavi-model",
+        "kako-smanjiti-racun",
+        "tumacenje-racuna"
+      ]
+    },
+    {
+      "slug": "bijeli-ili-plavi-model",
+      "ikona": "i-scale",
+      "kratko": "Usporedba tarifnih modela",
+      "naslov": "Isplati li Vam se bijeli ili plavi model?",
+      "title": "Isplati li Vam se bijeli ili plavi model?",
+      "opis": "Usporedite račun po plavom (jedna tarifa) i bijelom (viša i niža tarifa) modelu i saznajte koliki udio niže tarife se isplati.",
+      "sazetak": "Isplati li Vam se promijeniti tarifni model?",
+      "srodno": [
+        "informativni-izracun",
+        "kako-smanjiti-racun",
+        "cijene-struje"
+      ]
+    }
+  ],
+  "pocetna_blok": [
+    [
+      "informativni-izracun",
+      "Informativni izračun",
+      "Procijenite iznos računa prema stanju brojila ili potrošnji."
+    ],
+    [
+      "bijeli-ili-plavi-model",
+      "Usporedba tarifnih modela",
+      "Isplati li Vam se promijeniti tarifni model?"
+    ],
+    [
+      "kako-smanjiti-racun",
+      "Kako smanjiti račun",
+      "Provjerene mjere i savjeti."
+    ],
+    [
+      "cijene-struje",
+      "Pregled cijena",
+      "Cijene struje kroz godine i u usporedbi s EU-om."
+    ]
+  ]
 }
