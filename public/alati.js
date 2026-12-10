@@ -112,7 +112,8 @@
 
   // ---------- obrazac za "Informativni izračun" ----------
   function polje(id, oznaka, tip, vr, dodatno) {
-    return '<div><label for="' + id + '">' + oznaka + '</label><input id="' + id + '" type="' + tip + '" ' + (tip === 'number' ? 'inputmode="numeric" min="0" step="1" ' : '') +
+    var atr = tip === 'number' ? 'type="text" inputmode="numeric" maxlength="7" autocomplete="off" ' : 'type="' + tip + '" ';
+    return '<div><label for="' + id + '">' + oznaka + '</label><input id="' + id + '" ' + atr +
       (vr !== undefined ? 'value="' + vr + '" ' : '') + (dodatno || '') + '></div>';
   }
   function pilule(ime, opcije, prvi) {
@@ -133,7 +134,7 @@
       h += '<div class="mreza-polja dva">' + polje(p + '-v', 'Viša tarifa, kWh', 'number') + polje(p + '-n', 'Niža tarifa, kWh', 'number') + '</div>';
     }
     h += '<div id="' + p + '-dosad-okvir"><div class="mreza-polja dva">' + polje(p + '-dosad', 'Potrošnja od 1. 10. 2026. do zadnjeg obračuna, kWh (za prag od 3.000 kWh)', 'number', '0') + '</div></div>' +
-      '<h3>3. Opskrbna naknada</h3><div class="mreza-polja dva">' + polje(p + '-opsk', 'Opskrbna naknada, €/mjesec (bez PDV-a)', 'text', '0,982', 'inputmode="decimal"') + '</div>' +
+      '<h3>3. Opskrbna naknada</h3><div class="mreza-polja dva">' + polje(p + '-opsk', 'Opskrbna naknada, €/mjesec (bez PDV-a)', 'text', '0,982', 'inputmode="decimal" maxlength="8"') + '</div>' +
       '<p class="bilj">Iznos s primjera računa HEP Opskrbe (Hepi). Ako imate drugog opskrbljivača, upišite iznos sa svog računa.</p>' +
       '<p><button type="button" class="gumb" id="' + p + '-gumb">Izračunaj</button></p></div>' +
       '<div id="' + p + '-rez" aria-live="polite"></div>';
@@ -145,12 +146,12 @@
     var mod = document.querySelector('input[name="' + p + '-mod"]:checked').value;
     return { mjeseci: +obr, model: mod };
   }
+  // Cijeli broj do 7 znamenki (najviše 9.999.999), bez decimala, razmaka i predznaka.
   function cijeliBroj(id, naziv, greske) {
     var polje = el(id), vr = polje.value.trim();
     if (vr === '') { greske.push('Upišite: ' + naziv + '.'); return NaN; }
-    var x = Number(vr);
-    if (!isFinite(x) || x < 0 || Math.floor(x) !== x) { greske.push(naziv + ': upišite cijeli nenegativan broj, bez decimala.'); return NaN; }
-    return x;
+    if (!/^[0-9]{1,7}$/.test(vr)) { greske.push(naziv + ': upišite cijeli broj od najviše 7 znamenki, bez decimala, razmaka i drugih znakova.'); return NaN; }
+    return Number(vr);
   }
   function poruka(vrsta, tekst) { return '<div class="poruka-' + vrsta + '">' + tekst + '</div>'; }
 
@@ -190,7 +191,7 @@
     var v1 = cijeliBroj(p + '-v1', 'Stanje brojila na zadnjem obračunu', greske), v2 = cijeliBroj(p + '-v2', 'Današnje stanje brojila', greske);
     var n1 = 0, n2 = 0;
     if (bijeli) { n1 = cijeliBroj(p + '-n1', 'Stanje niže tarife na zadnjem obračunu', greske); n2 = cijeliBroj(p + '-n2', 'Današnje stanje niže tarife', greske); }
-    var opsk = parseDec(el(p + '-opsk').value); if (!isFinite(opsk) || opsk < 0) { greske.push('Opskrbna naknada: upišite iznos u eurima, npr. 0,982.'); }
+    var opsk = parseDec(el(p + '-opsk').value); if (!isFinite(opsk) || opsk < 0 || opsk > 100) { greske.push('Opskrbna naknada: upišite iznos u eurima, npr. 0,982.'); }
     var dosad = o.mjeseci === 1 ? cijeliBroj(p + '-dosad', 'Potrošnja od 1. 10. do zadnjeg obračuna', greske) : 0;
     if (d1 && d2 && d3 && !(d1 < d2 && d2 <= d3)) { greske.push('Datumi su u pogrešnom redoslijedu: zadnji obračun mora biti prije današnjeg datuma, a današnji datum ne smije biti nakon sljedećeg obračuna.'); }
     if (!greske.length && (v2 < v1 || (bijeli && n2 < n1))) {
@@ -222,7 +223,7 @@
   function pokreniPoznato(p) {
     var o = procitajOpce(p), greske = [], bijeli = o.model === 'bijeli';
     var v = cijeliBroj(p + '-v', bijeli ? 'Potrošnja u višoj tarifi' : 'Potrošnja', greske), n = bijeli ? cijeliBroj(p + '-n', 'Potrošnja u nižoj tarifi', greske) : 0;
-    var opsk = parseDec(el(p + '-opsk').value); if (!isFinite(opsk) || opsk < 0) { greske.push('Opskrbna naknada: upišite iznos u eurima, npr. 0,982.'); }
+    var opsk = parseDec(el(p + '-opsk').value); if (!isFinite(opsk) || opsk < 0 || opsk > 100) { greske.push('Opskrbna naknada: upišite iznos u eurima, npr. 0,982.'); }
     var dosad = o.mjeseci === 1 ? cijeliBroj(p + '-dosad', 'Potrošnja od 1. 10. do zadnjeg obračuna', greske) : 0;
     if (!greske.length && v + n === 0) { greske.push('Upišite potrošnju veću od nule.'); }
     if (greske.length) { prikaziRez(p, poruka('greska', greske.map(esc).join('<br>'))); return; }
@@ -292,7 +293,7 @@
       '<text x="' + (xs(gr) + 10) + '" y="' + (ys(plavi) - 34) + '" font-size="12" font-weight="700" style="fill:#1F6B3D">granica ' + dec1(gr * 100) + ' %</text>';
     if (udio !== null && udio <= xmax) {
       s += '<circle cx="' + xs(udio) + '" cy="' + ys(trosak(udio)) + '" r="6" fill="#C2571A" stroke="#fff" stroke-width="2"/>' +
-        '<text x="' + (xs(udio) - 10) + '" y="' + (ys(trosak(udio)) + 24) + '" text-anchor="end" font-size="12" font-weight="700" style="fill:#C2571A">Vaš omjer: ' + dec1(udio * 100) + ' %</text>';
+        '<text x="' + (xs(udio) - 10) + '" y="' + (ys(trosak(udio)) + 24) + '" text-anchor="end" font-size="12" font-weight="700" style="fill:#C2571A">Vaš račun: ' + dec1(udio * 100) + ' %</text>';
     }
     return s + '</svg>';
   }
