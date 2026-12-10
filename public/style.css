@@ -609,3 +609,5 @@ html[data-tema="tamna"] .hr-red td { color:#7db7e8; }
   table.kartice-mob td:first-child::before { content:""; }
 }
 .graf .g-bijela { stroke:var(--tekst); }
+.upisujemo strong { color:#D0102A; }
+html[data-tema="tamna"] .upisujemo strong { color:#ff6b7d; }

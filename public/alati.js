@@ -46,7 +46,9 @@
     var v = bijeli ? ul.vt : ul.jt, n = bijeli ? ul.nt : 0;
     var ukupno = v + n;
     var dosad = ul.dosad || 0;
-    var visak = Math.min(Math.max(dosad + ukupno - C.PRAG, 0), ukupno);        // kWh ovog razdoblja iznad praga
+    var iznadPraga = Math.min(Math.max(dosad + ukupno - C.PRAG, 0), ukupno);   // kWh ovog razdoblja iznad praga
+    // Mjesečni računi uvijek po osnovnoj cijeni; višak se obračunava zasebno nakon 6 mjeseci (naše tumačenje).
+    var visak = ul.mjeseci === 6 ? iznadPraga : 0;
     var visakV = ukupno > 0 ? Math.round(visak * v / ukupno) : 0, visakN = visak - visakV;
     var redovi = [];
     function dodaj(naziv, kol, cijena, iznos, jedinica) {
@@ -77,7 +79,7 @@
     } else { dodaj('Prijenos', v, C.PRI.JT); }
     var bez = 0; redovi.forEach(function (r) { bez += r.iznos; }); bez = r2(bez);
     var pdv = r2(bez * C.PDV);
-    return { redovi: redovi, bez: bez, pdv: pdv, ukupno: r2(bez + pdv), kwh: ukupno, visak: visak, dosad: dosad };
+    return { redovi: redovi, bez: bez, pdv: pdv, ukupno: r2(bez + pdv), kwh: ukupno, visak: visak, iznadPraga: iznadPraga, dosad: dosad };
   }
 
   function tablicaRacuna(rez) {
@@ -99,8 +101,12 @@
     if (mjeseci === 1) { t += '<tr><td>Do zadnjeg obračuna od 1. 10.</td><td class="d">' + broj(rez.dosad) + ' kWh</td></tr>'; }
     t += '<tr><td>Ovaj obračun</td><td class="d">' + broj(rez.kwh) + ' kWh</td></tr>' +
       '<tr class="zb"><td>Ukupno u razdoblju</td><td class="d">' + broj(z) + ' kWh</td></tr>' +
-      '<tr><td>' + (z > CIJENE.PRAG ? 'Iznad praga (u ovom obračunu)' : 'Do praga ostaje') + '</td><td class="d">' +
-      broj(z > CIJENE.PRAG ? rez.visak : ost) + ' kWh</td></tr></tbody></table>';
+      '<tr><td>' + (z > CIJENE.PRAG ? (mjeseci === 1 ? 'Iznad praga (obračunava se nakon 6 mjeseci)' : 'Iznad praga (u ovom obračunu)') : 'Do praga ostaje') + '</td><td class="d">' +
+      broj(z > CIJENE.PRAG ? (mjeseci === 1 ? z - CIJENE.PRAG : rez.visak) : ost) + ' kWh</td></tr></tbody></table>';
+    if (mjeseci === 1) {
+      t += '<p class="bilj">Mjesečni računi ostaju po osnovnoj cijeni. Prema našem tumačenju, potrošnja iznad praga obračunava se zasebno nakon završetka šestomjesečnog razdoblja, uz energiju skuplju 35 %.' +
+        (z > CIJENE.PRAG ? ' <strong>Do sada ste iznad praga, pa Vas čeka naknadni obračun za ' + broj(z - CIJENE.PRAG) + ' kWh.</strong>' : '') + '</p>';
+    }
     return t;
   }
 
