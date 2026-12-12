@@ -1,5 +1,7 @@
 # Dodatak stranici "Cijene struje": odluke i mjere Vlade, sastavnice cijene, mrežarina, Vladini primjeri.
-import csv, os
+import csv, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import boje
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def fz(x, d=2): return f"{x:.{d}f}".replace('.', ',')
@@ -11,19 +13,19 @@ ODLUKE = [
  (3, '1. 4. 2023.', 'Uredba, NN 31/2023', 'Cijena zadržana'),
  (4, '1. 4. 2024.', '6. paket mjera Vlade', 'Više kWh po nižoj cijeni'),
  (5, '1. 11. 2024.', 'Uredba, NN 104/2024', '+13 % na energiji'),
- (6, '1. 1. 2025.', 'Odluke HERA-e, NN 145/2024', 'Mrežarina +11 %'),
+ (6, '1. 1. 2025.', 'Odluke HERA-e, NN 145/2024', 'Tarifne stavke mreže oko +12 %'),
  (7, '1. 11. 2025.', 'Uredba, NN 121/2025', '+15 % na energiji; račun +7,41 %'),
  (8, '1. 1. 2026.', 'Odluke HERA-e, NN 150/2025', 'Mrežarina +13,5 %; račun +4,8 %'),
  (9, '1. 10. 2026.', 'Uredba, NN 101/2026', 'Cijena zadržana do 31. 3. 2027.'),
 ]
 def chip(t, st=''): return f'<span class="chip {st}">{t}</span>'
 def red(lab, a, b=None):
-    if b is None: return f'<div class="kr-red"><span class="kr-l">{lab}</span>{chip(a)}</div>'
+    if b is None: return f'<div class="kr-red kr-1"><span class="kr-l">{lab}</span>{chip(a)}</div>'
     return f'<div class="kr-red"><span class="kr-l">{lab}</span>{chip(a, "stari")}<span class="kr-s">→</span>{chip(b)}</div>'
 KRON = [
  (1, '1. 4. 2022.', 'Paket mjera Vlade',
-  'Vlada je u veljači 2022. objavila da bi bez intervencije struja za kućanstva od 1. travnja 2022. poskupjela oko 23 %. Paketom mjera dio troška preuzeo je HEP, pa je rast cijene ublažen.',
-  red('Procjena rasta bez mjera', '+23 %'), 'Vlada RH, paket mjera od 16. 2. 2022.'),
+  'Vlada je 16. 2. 2022. objavila da bi bez intervencije prosječni godišnji račun za struju od 1. travnja 2022. porastao oko 23 %, a uz paket mjera oko 9,6 % (4.182 kn naspram 3.725 kn).',
+  red('Procjena rasta bez mjera', '+23 %') + red('Procjena rasta uz mjere', '+9,6 %'), 'Vlada RH, paket mjera od 16. 2. 2022.'),
  (2, '1. 10. 2022.', 'Uredba, NN 104/2022',
   'Prvom uredbom o otklanjanju poremećaja Vlada je odredila cijenu energije za kućanstva. Niža cijena vrijedi za potrošnju do praga u šest mjeseci; mjera je bila privremena, do 31. 3. 2023.',
   red('VT', '0,5635 kn/kWh (0,07 €)') + red('NT', '0,2765 kn/kWh (0,04 €)') + red('Prag (6 mj.)', '2.500 kWh'), 'NN 104/2022'),
@@ -37,7 +39,7 @@ KRON = [
   'Prvo smanjenje subvencije. Cijena energije za kućanstva povećana je, a prag od 3.000 kWh zadržan. Mrežarina, naknade i PDV nisu se mijenjali ovom odlukom.',
   red('JT', '0,070276 €/kWh', '0,079412 €/kWh') + red('VT', '0,074789 €/kWh', '0,084512 €/kWh') + red('NT', '0,036697 €/kWh', '0,041468 €/kWh'), 'NN 104/2024'),
  (6, '1. 1. 2025.', 'Odluke HERA-e, NN 145/2024',
-  'HERA je donijela nove tarifne stavke za prijenos i distribuciju. Prema Eurostatu, prosječna mrežarina za hrvatska kućanstva porasla je s 4,67 c/kWh u 2024. na 5,20 c/kWh u 2025.',
+  'HERA je donijela nove tarifne stavke za prijenos i distribuciju (povećanje oko 12 %). Prema Eurostatu, prosječna mrežarina za hrvatska kućanstva porasla je s 4,67 c/kWh u 2024. na 5,20 c/kWh u 2025.',
   red('Mrežarina (prosjek)', '4,67 c/kWh', '5,20 c/kWh'), 'NN 145/2024; Eurostat nrg_pc_204_c'),
  (7, '1. 11. 2025.', 'Uredba, NN 121/2025',
   'Drugo smanjenje subvencije. Cijena energije ponovno je povećana uz isti prag od 3.000 kWh. Prema Ministarstvu financija prosječni mjesečni račun porastao je s 40,65 € na 43,65 €.',
@@ -46,8 +48,8 @@ KRON = [
   'HERA je prihvatila zahtjeve operatora: HEP-ODS +15 %, HOPS +10 %. Za prosječno kućanstvo (tarifni model Bijeli) mrežarina raste s 5,34 na 6,06 c/kWh, odnosno 22 € godišnje (1,8 € mjesečno). Prema Ministarstvu financija prosječni račun raste na 45,61 €.',
   red('Mrežarina (TM Bijeli)', '5,34 c/kWh', '6,06 c/kWh') + red('Mrežarina godišnje', '166 €', '188 €') + red('Prosječni mjesečni račun', '43,65 €', '45,61 €'), 'HERA, obavijest 12. 12. 2025.; NN 150/2025; Ministarstvo financija'),
  (9, '1. 10. 2026.', 'Uredba, NN 101/2026',
-  'Cijena energije i prag ostaju isti do 31. 3. 2027. Vlada uz 11. paket mjera navodi da bi bez mjera prosječni račun bio 58,25 €, a uz mjere je 43,33 € (−25,6 %).',
-  red('JT', '0,091324 €/kWh', '0,091324 €/kWh') + red('Račun: bez mjera → uz mjere', '58,25 €', '43,33 €'), 'NN 101/2026; Vlada RH, 11. paket mjera'),
+  'Cijena energije i prag ostaju isti do 31. 3. 2027. (Uredbom NN 29/2026 rok mjera prethodno je produljen do 30. 9. 2026., uz nepromijenjenu cijenu.) Vlada uz 11. paket mjera navodi da bi bez mjera prosječni račun bio 58,25 €, a uz mjere je 43,33 € (−25,6 %).',
+  red('JT', '0,091324 €/kWh', '0,091324 €/kWh') + red('Račun: bez mjera → uz mjere', '58,25 €', '43,33 €'), 'NN 101/2026; NN 29/2026; Vlada RH, 11. paket mjera'),
 ]
 
 def tab_odluke():
@@ -58,7 +60,7 @@ def tab_odluke():
 def kronologija():
     o = '<p class="bilj">Oznake: ' + chip('prije', 'stari') + ' → ' + chip('poslije') + '</p><div class="kron">'
     for n, od, naz, tekst, redovi, izvor in KRON:
-        o += (f'<div class="kron-k"><h3><span class="br">{n}</span> <b>{od}</b> · {naz}</h3><p>{tekst}</p>{redovi}'
+        o += (f'<div class="kron-k"><h3><span class="br">{n}</span> <b>{od}</b> · {naz}</h3><p>{tekst}</p><div class="kr-tab">{redovi}</div>'
               f'<p class="bilj">Izvor: {izvor}</p></div>')
     return o + '</div>'
 
@@ -70,7 +72,7 @@ def sastavnice():
     W, H = 700, 300; L, B, T = 46, 40, 24; mx = 20.0
     ys = lambda v: T + (H - T - B) * (1 - v / mx)
     bw = (W - L - 10) / len(god) * 0.6
-    boje = [('c-en', 'energija_i_opskrba', 'Energija i opskrba'), ('c-mr', 'mreza', 'Mrežarina (prijenos i distribucija)'), ('c-ot', None, 'Ostali porezi i naknade (npr. za obnovljive izvore)'), ('c-pdv', 'PDV', 'PDV')]
+    boje_ = [('c-en', 'energija_i_opskrba', 'Energija i opskrba'), ('c-mr', 'mreza', 'Mrežarina (prijenos i distribucija)'), ('c-ot', None, 'Ostali porezi i naknade (npr. za obnovljive izvore)'), ('c-pdv', 'PDV', 'PDV')]
     o = f'<svg class="graf" viewBox="0 0 {W} {H}" role="img" aria-label="Sastavnice cijene struje za kućanstva u Hrvatskoj od 2019. do 2025.">'
     for v in (0, 5, 10, 15, 20):
         o += f'<line x1="{L}" y1="{ys(v):.1f}" x2="{W-6}" y2="{ys(v):.1f}" class="g-mreza"/><text x="{L-6}" y="{ys(v)+4:.1f}" text-anchor="end" font-size="12" class="g-sivo">{v}</text>'
@@ -80,12 +82,13 @@ def sastavnice():
         cum = 0
         for k, sv in enumerate(seg):
             h0, h1 = ys(cum * 100), ys((cum + sv) * 100)
-            o += f'<rect class="{boje[k][0]}" x="{x:.1f}" y="{h1:.1f}" width="{bw:.1f}" height="{h0-h1:.1f}"/>'
+            o += f'<rect class="{boje_[k][0]}" x="{x:.1f}" y="{h1:.1f}" width="{bw:.1f}" height="{h0-h1:.1f}"/>'
             cum += sv
         o += f'<text x="{x+bw/2:.1f}" y="{ys(cum*100)-5:.1f}" text-anchor="middle" font-size="12" font-weight="700">{fz(cum*100)}</text>'
         o += f'<text x="{x+bw/2:.1f}" y="{H-16}" text-anchor="middle" font-size="12" class="g-sivo">{y}.</text>'
     o += f'<text x="6" y="{T-8}" font-size="12" class="g-sivo">c/kWh</text></svg>'
-    leg = '<div class="legenda">' + ''.join(f'<span><i class="{c}"></i>{t}</span>' for c, _, t in boje) + '</div>'
+    o = boje.inline(o)
+    leg = '<div class="legenda">' + ''.join(f'<span><i class="{c}" style="background:{boje.SVJ[c][6:13]}"></i>{t}</span>' for c, _, t in boje_) + '</div>'
     tr = ''
     for y in god:
         tr += f'<tr><td>{y}.</td>' + ''.join(f'<td class="d" data-oznaka="{n}">{fz(rows[(g, y)]["mreza"]*100)}</td>' for g, n in (('HR', 'Hrvatska'), ('SI', 'Slovenija'), ('EU27', 'EU prosjek'))) + '</tr>'

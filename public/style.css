@@ -696,13 +696,22 @@ html[data-tema="tamna"] .graf .g-marker { fill:#16324F; stroke:#9fc3e6; } html[d
 .chip.stari { background:#eef1f5; color:#5b6b7b; border-color:#d9e2ec; font-weight:600; }
 html[data-tema="tamna"] .chip { background:#1d3a5a; color:#e6eef6; border-color:#2f5580; } html[data-tema="tamna"] .chip.stari { background:#243445; color:#b4c2d0; border-color:#35495e; }
 .kron { display:grid; gap:1rem; grid-template-columns:1fr; }
-@media (min-width:900px) { .kron { grid-template-columns:1fr 1fr; } }
 .kron-k { background:#fff; border:1px solid var(--rub); border-radius:12px; padding:.9rem 1.1rem; min-width:0; }
 html[data-tema="tamna"] .kron-k { background:var(--povrsina); }
 .kron-k h3 { margin:0 0 .4rem; font-size:1.02rem; font-weight:400; display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; }
 .kron-k p { margin:.3rem 0; }
 .kr-red { display:flex; flex-wrap:wrap; gap:.4rem .6rem; align-items:center; margin:.35rem 0; }
 .kr-l { min-width:8.5rem; font-size:.88rem; color:var(--prigusen); } .kr-s { color:var(--plava); font-weight:700; }
+/* računalo i veći ekrani: redovi oznaka i iznosa poravnati u stupce (oznaka | prije → poslije) */
+@media (min-width:560px) {
+  .kron-k { padding:1rem 1.3rem; }
+  .kr-tab { display:grid; grid-template-columns:minmax(8rem,max-content) max-content 1.6rem max-content; justify-content:start; align-items:center; gap:.5rem .5rem; margin:.7rem 0 .5rem; }
+  .kr-tab .kr-red { display:contents; }
+  .kr-tab .kr-l { margin-right:.7rem; }
+  .kr-tab .kr-1 .chip { grid-column:2 / 5; justify-self:start; }
+  .kr-tab .kr-s { text-align:center; font-size:1.1rem; }
+  .kron-k .chip { font-size:.95rem; padding:.28rem .7rem; }
+}
 .graf .c-en { fill:#2878B5; } .graf .c-mr { fill:#E8743B; } .graf .c-ot { fill:#009E73; } .graf .c-pdv { fill:#F2B100; }
 .legenda .c-en { background:#2878B5; } .legenda .c-mr { background:#E8743B; } .legenda .c-ot { background:#009E73; } .legenda .c-pdv { background:#F2B100; }
 details.tablica { margin:.8rem 0; } details.tablica summary { cursor:pointer; color:var(--plava); font-weight:700; }
@@ -746,3 +755,10 @@ html[data-tema="tamna"] .trk-t { background:#2a3b4d; } html[data-tema="tamna"] .
 
 .kr-red { gap:.3rem .5rem; } .kr-l { min-width:7rem; } .kron-k .chip { font-size:.85rem; padding:.15rem .5rem; }
 @media (min-width:900px) { .kr-l { min-width:100%; } }
+
+/* mobitel: oznaka retka u svom redu, ispod nje "prije → poslije" */
+@media (max-width:559px) {
+  .kron-k .kr-red { gap:.2rem .45rem; margin:.5rem 0; }
+  .kron-k .kr-l { flex:0 0 100%; min-width:0; }
+  .kron-k .chip { font-size:.84rem; padding:.15rem .5rem; }
+}

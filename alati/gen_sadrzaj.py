@@ -4,6 +4,7 @@
 import csv, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cijene_dodatak
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import boje
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'izvor', 'sadrzaj')
 
@@ -54,7 +55,7 @@ def bar_svg():
     xe = sx(eu25)
     o += f'<line x1="{xe:.1f}" y1="6" x2="{xe:.1f}" y2="{Hd - 30}" class="g-os" stroke-dasharray="5 4" stroke-width="1.5"/>'
     o += f'<text x="{xe:.1f}" y="{Hd - 12}" text-anchor="middle" font-size="12">prosjek EU-a {f4(eu25)} €/kWh</text></svg>'
-    return o
+    return boje.inline(o)
 
 PER = [f'{y}-S{s_}' for y in range(2019, 2027) for s_ in (1, 2)][:15]
 def line_svg():
@@ -90,7 +91,7 @@ def line_svg():
         else:
             o += f'<text x="{Wd - R_ + 8}" y="{y + 4:.1f}" font-size="13" class="g-sivo">{naz}</text>'
     o += f'<text x="6" y="{T + 6}" font-size="12" class="g-sivo">€/kWh</text></svg>'
-    return o
+    return boje.inline(o)
 
 hr19, hr26, eu19, eu26 = g('HR', '2019-S1'), g('HR', '2026-S1'), g('EU', '2019-S1'), g('EU', '2026-S1')
 rast_hr = round((hr26 / hr19 - 1) * 100); rast_eu = round((eu26 / eu19 - 1) * 100)

@@ -39,6 +39,7 @@ function slozi(p) {
     .replace(/{{OPIS}}/g, esc(p.opis))
     .replace(/{{URL}}/g, url)
     .replace(/{{SLIKA}}/g, cfg.domena + cfg.slika)
+    .replace('{{VERZIJA}}', cfg.datum + '-23')
     .replace('{{GLAVA}}', p.glava || '')
     .replace('{{SIMBOLI}}', simboli)
     .replace('{{IZBORNIK}}', izbornik)
