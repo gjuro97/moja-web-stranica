@@ -44,7 +44,7 @@ function slozi(p) {
     .replace('{{IZBORNIK}}', izbornik)
     .replace('{{IZBORNIK_SAVJETI}}', mi(cfg.savjeti))
     .replace('{{IZBORNIK_ALATI}}', mi(cfg.alati))
-    .replace('{{SKRIPTE}}', (p.skripte || []).map((x) => '\n<script src="' + x + '?v=' + cfg.datum + '-16"></script>').join(''))
+    .replace('{{SKRIPTE}}', (p.skripte || []).map((x) => '\n<script src="' + x + '?v=' + cfg.datum + '-20"></script>').join(''))
     .replace('{{ISPIS}}', p.ispis ? '\n<div id="ispis" class="samo-ispis"></div>' : '')
     .replace('{{SADRZAJ}}', () => p.sadrzaj)
     .replace(/{{PROVJERA}}/g, cfg.provjera);
@@ -66,9 +66,9 @@ const rezultati = '<div class="kartice" id="rezultati" hidden>' + sveStavke.map(
 // Blok "Alati i savjeti" na početnoj
 const alatiBlok = '<section id="alati-i-savjeti" class="blok"><div class="omot"><h2>Alati i savjeti</h2>' +
   '<p class="podnaslov">Izračunajte račun, usporedite tarifne modele i saznajte kako smanjiti potrošnju.</p>' +
-  '<div class="kartice kartice-alati">' + cfg.pocetna_blok.map(([slug, naslov, opis]) => {
+  '<div class="kartice kartice-alati">' + cfg.pocetna_blok.map(([slug, naslov, opis, klasa]) => {
     const t = sveStavke.find((x) => x.slug === slug);
-    return '<a class="kartica" href="' + putanja(slug) + '"><span class="ikona-krug">' + ikonaSvg(t.ikona) +
+    return '<a class="kartica' + (klasa ? ' ' + klasa : '') + '" href="' + putanja(slug) + '"><span class="ikona-krug">' + ikonaSvg(t.ikona) +
       '</span><span class="kartica-tekst"><strong>' + naslov + '</strong><span>' + opis + '</span></span></a>';
   }).join('') + '</div></div></section>';
 
@@ -102,7 +102,7 @@ for (const grupa of ['savjeti', 'alati']) {
       '<h1 class="naslov-teme"><span class="ikona-krug">' + ikonaSvg(t.ikona) + '</span>' + t.naslov + '</h1>\n' +
       '<div class="sadrzaj stranica-teme">\n<p class="datum">' + ikonaSvg('i-cal') + ' Zadnja provjera propisa i cijena: {{PROVJERA}} <span class="status-izrada">u izradi</span></p>\n' + citaj('sadrzaj', t.slug + '.html') + '\n</div>\n' +
       '<h2 class="povezano-naslov">Povezano</h2>\n' + popisTema(t.srodno) + '\n</div></section>';
-    stranice.push({ slug: t.slug, title: t.title + ' | ' + cfg.nazivSjedista, opis: t.opis, sadrzaj, skripte: grupa === 'alati' ? ['/alati.js'] : [] });
+    stranice.push({ slug: t.slug, title: t.title + ' | ' + cfg.nazivSjedista, opis: t.opis, sadrzaj, skripte: t.skripte || (grupa === 'alati' ? ['/alati.js'] : []) });
   }
 }
 

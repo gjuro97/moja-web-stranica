@@ -1,7 +1,7 @@
 {
   "domena": "https://racunzastruju.com.hr",
   "slika": "/og-image.png",
-  "datum": "2026-12-10",
+  "datum": "2026-12-12",
   "nazivSjedista": "Račun za struju",
   "pocetna": {
     "title": "Račun za struju: neovisni vodič za građane",
@@ -194,6 +194,23 @@
         "bijeli-ili-plavi-model",
         "tumacenje-racuna"
       ]
+    },
+    {
+      "slug": "placamo-li-skupo-struju",
+      "ikona": "i-scale",
+      "kratko": "Plaćamo li skupo struju?",
+      "naslov": "Plaćamo li skupo struju?",
+      "title": "Plaćamo li skupo struju? Cijena struje prije poskupljenja i danas",
+      "opis": "Usporedba cijene struje za kućanstva prije poskupljenja 2022. i danas, udio računa u plaći, kalkulator računa po starim cijenama i ilustrativna uplatnica.",
+      "sazetak": "Usporedite račun prije poskupljenja i danas, uz udio u plaći.",
+      "skripte": [
+        "/prije.js"
+      ],
+      "srodno": [
+        "cijene-struje",
+        "informativni-izracun",
+        "bijeli-ili-plavi-model"
+      ]
     }
   ],
   "alati": [
@@ -227,6 +244,12 @@
     }
   ],
   "pocetna_blok": [
+    [
+      "placamo-li-skupo-struju",
+      "Plaćamo li skupo struju?",
+      "Račun prije poskupljenja i danas, udio u plaći i kalkulator.",
+      "siroka"
+    ],
     [
       "informativni-izracun",
       "Informativni izračun",

@@ -229,7 +229,7 @@
     if (greske.length) { prikaziRez(p, poruka('greska', greske.map(esc).join('<br>'))); return; }
     var rez = izracunaj({ model: o.model, mjeseci: o.mjeseci, vt: v, nt: n, jt: v, dosad: dosad, opsk: opsk });
     var h = upozorenjaCijena(null) + '<div class="ploca"><h3>Rezultat</h3>' + tablicaPraga(rez, o.mjeseci) + '<h3>Račun</h3>' + tablicaRacuna(rez) +
-      '<p class="bilj">Informativni izračun po cijenama koje vrijede od 1. 10. 2026. do 31. 3. 2027.' +
+      '<p class="bilj">Informativni izračun po cijenama koje vrijede od 1. 10. 2026. do 31. 3. 2027. Stvarni iznos ovisi o Vašem računu, tarifnom modelu i opskrbljivaču.' +
       (rez.visak > 0 ? ' Višak iznad praga dijeli se između više i niže tarife razmjerno potrošnji (naša pretpostavka).' : '') + '</p></div>';
     prikaziRez(p, h);
   }
