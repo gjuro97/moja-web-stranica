@@ -125,9 +125,10 @@ def odluke_blok():
 <h2>Odluke koje su mijenjale cijenu</h2>
 {tab_odluke()}
 
-<h2>Kronologija (Hrvatska, kućanstva)</h2>
+<details class="tablica"><summary>Prikaži kronologiju (Hrvatska, kućanstva)</summary>
 <p>Detaljan opis svake odluke iz tablice iznad.</p>
 {kronologija()}
+</details>
 
 <h2>Utjecaj povećanja mrežarine</h2>
 <p>Za 2026. HERA je prihvatila zahtjeve operatora: HEP-ODS povećanje tarifnih stavki za 15 %, HOPS za 10 %. Naknada za korištenje mreže raste u prosjeku 13,5 %.</p>

@@ -524,15 +524,12 @@ html[data-tema="tamna"] .zaslon-brojila { filter: brightness(0.9); }
 .generator > *, .generator-polja, .red > *, .obrazac > * { min-width: 0; } input[type="date"] { min-width: 0; max-width: 100%; }
 
 /* ===== Nova verzija: izbornik, traka "u izradi", alati ===== */
-.gumb-kalk { background:transparent; color:#fff !important; border:1.5px solid #8fb6d9; border-radius:8px; padding:0.3rem 0.8rem !important; font-weight:600; text-decoration:none !important; }
-.gumb-kalk:hover { background:rgba(255,255,255,.12); }
 .izbornik-gumb { display:none; }
 @media (max-width:639px) {
   .izbornik-gumb { display:inline-flex; align-items:center; gap:.3rem; margin-left:auto; background:transparent; border:1px solid #8fb6d9; color:#fff; border-radius:8px; padding:.4rem .8rem; font-size:.95rem; cursor:pointer; }
   .izbornik-gumb .ikona { width:1em; height:1em; }
   .nav { display:none; }
   .nav.otvoren { display:flex; flex-direction:column; gap:.4rem; }
-  .gumb-kalk { display:block; text-align:center; margin:.3rem 0; order:-1; }
   .logo-podnaslov { display:none; }
 }
 .status-izrada { display:inline-block; margin-left:.5rem; padding:0 .55rem; border-radius:999px; background:var(--narancasta); color:var(--narancasta-tamna); border:1px solid var(--narancasta-rub); font-size:.8rem; font-weight:700; }
@@ -770,7 +767,9 @@ html[data-tema="tamna"] .trk-t { background:#2a3b4d; } html[data-tema="tamna"] .
   .kron-k .chip { font-size:.84rem; padding:.15rem .5rem; }
 }
 
-/* zaglavlje: dulji gumb "Račun prije poskupljenja" ne smije lomiti naziv stranice */
 .logo-naziv { white-space:nowrap; }
-@media (max-width:1199px) { .logo-podnaslov { display:none; } }
 .tab-naslov { margin:.9rem 0 .2rem; }
+#kartice-osnovne .kartica.siroka { grid-column:1 / -1; border-left:4px solid var(--plava); }
+@media (min-width:640px) and (max-width:839px) { .logo-podnaslov { display:none; } }
+.tab-rez.tab-drzave th, .tab-rez.tab-drzave td { white-space:normal; }
+@media (max-width:480px) { .tab-rez.tab-drzave th, .tab-rez.tab-drzave td { padding:.55rem .5rem; font-size:.95rem; } }

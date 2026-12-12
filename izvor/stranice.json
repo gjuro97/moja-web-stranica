@@ -245,13 +245,6 @@
   ],
   "pocetna_blok": [
     [
-      "placamo-li-skupo-struju",
-      "Koliki bi bio Vaš račun prije poskupljenja?",
-      "Plaćamo li skupo struju? Račun prije poskupljenja i danas, udio u plaći i kalkulator.",
-      "siroka",
-      "#prije-kalk"
-    ],
-    [
       "informativni-izracun",
       "Informativni izračun",
       "Procijenite iznos računa prema stanju brojila ili potrošnji."
@@ -270,6 +263,13 @@
       "cijene-struje",
       "Pregled cijena",
       "Cijene struje kroz godine i u usporedbi s EU-om."
+    ],
+    [
+      "placamo-li-skupo-struju",
+      "Nekad i sad",
+      "Račun po staroj cijeni.",
+      "siroka",
+      "#prije-kalk"
     ]
   ]
 }

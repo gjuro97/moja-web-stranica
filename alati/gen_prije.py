@@ -118,7 +118,7 @@ html = f'''<p>Cijene za kućanstva u okviru univerzalne usluge HEP Elektre bile 
 <div class="kutija savjet"><h4><svg class="ikona" aria-hidden="true"><use href="#i-info"/></svg> Što se najviše promijenilo?</h4>
 <p>Najviše su porasle cijena same energije (oko +50 %) i mjesečna naknada za mjerno mjesto (+49 %). Mrežarina po kWh porasla je između 23 % i 46 %. Naknada za opskrbu nije se promijenila, a naknada za obnovljive izvore je čak malo niža nego 2019.</p></div>
 
-<h2>3. Primjeri: isti račun prije poskupljenja i danas</h2>
+<h2 id="udio-u-placi">3. Primjeri: isti račun prije poskupljenja i danas</h2>
 <p class="bilj">Prije = cijene do 31. 3. 2022. (isti cjenik vrijedio od 1. 1. 2019.). Iznosi su u eurima, kune preračunate tečajem 7,5345. Udio u plaći računa se s plaćom iz odgovarajućeg razdoblja: prva dva stupca račun prije poskupljenja prema plaći 2019. odnosno ožujka 2022., zadnji stupac današnji račun prema današnjoj plaći.</p>
 <div class="primjeri" id="primjeri">{tabovi}
 <div class="ploca">{''.join(K)}</div></div>

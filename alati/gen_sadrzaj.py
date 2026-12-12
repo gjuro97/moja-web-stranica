@@ -39,7 +39,7 @@ COL = {'HR': '#0B57D0', 'SI': '#009E73', 'AT': '#D55E00', 'DE': '#9B59B6', 'HU':
 
 def c2(x): return f"{x * 100:.2f}".replace(".", ",")
 tabela25 = ''.join(
-    f'<tr class="{"hr-red" if c == "HR" else ""}"><td>{n}</td><td class="d" data-oznaka="1. pol. 2025.">{c2(a)}</td><td class="d" data-oznaka="2. pol. 2025.">{c2(b)}</td>'
+    f'<tr class="{"hr-red" if c == "HR" else ""}"><td>{n}</td>'
     f'<td class="d" data-oznaka="Prosjek 2025."><b>{c2(m)}</b></td><td class="d" data-oznaka="% prosjeka EU-a">{round(m / eu25 * 100)} %</td></tr>'
     for n, c, a, b, m in sorted(tab25, key=lambda t: t[4]))
 
@@ -117,12 +117,12 @@ zapisi('cijene-struje', f'''<p>U nastavku je prikazano koliko kućanstva plaćaj
 
 ''' + cijene_dodatak.sastavnice_blok() + f'''
 <h2>Kako su se cijene mijenjale</h2>
-<div class="ploca">{legenda_zemalja()}{line_svg()}
+<div class="ploca">{line_svg()}
 <p class="bilj">Brojevi 1–8 označavaju odluke iz tablice niže. Polugodišnje cijene, 1. polugodište 2019. – 1. polugodište 2026. Od 2019. do 1. polugodišta 2026. cijena u Hrvatskoj porasla je s {c2(hr19)} na {c2(hr26)} c/kWh (oko {rast_hr} %), a prosjek EU-a s {c2(eu19)} na {c2(eu26)} c/kWh (oko {rast_eu} %).</p></div>
 
 <h2>Cijena u 2025. po državama</h2>
 <div class="ploca">
-<table class="tab-rez kartice-mob"><thead><tr><th>Država</th><th class="d">1. pol. 2025.</th><th class="d">2. pol. 2025.</th><th class="d">Prosjek 2025.</th><th class="d">% prosjeka EU-a</th></tr></thead><tbody>{tabela25}</tbody></table>
+<div class="tab-omot"><table class="tab-rez tab-drzave"><thead><tr><th>Država</th><th class="d">Prosjek 2025.</th><th class="d">% prosjeka EU-a</th></tr></thead><tbody>{tabela25}</tbody></table></div>
 <p class="bilj">c/kWh, s porezima i PDV-om. Prosjek 2025. je aritmetička sredina dvaju polugodišta.</p>
 </div>
 <div class="kutija savjet"><h4><svg class="ikona" aria-hidden="true"><use href="#i-info"/></svg> Što podaci pokazuju?</h4>
