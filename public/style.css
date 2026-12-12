@@ -524,15 +524,15 @@ html[data-tema="tamna"] .zaslon-brojila { filter: brightness(0.9); }
 .generator > *, .generator-polja, .red > *, .obrazac > * { min-width: 0; } input[type="date"] { min-width: 0; max-width: 100%; }
 
 /* ===== Nova verzija: izbornik, traka "u izradi", alati ===== */
-.gumb-prigovor { background:#2878B5; color:#fff !important; border-radius:8px; padding:0.35rem 0.9rem !important; font-weight:600; text-decoration:none !important; }
-.gumb-prigovor:hover { background:#1f679e; }
+.gumb-kalk { background:transparent; color:#fff !important; border:1.5px solid #8fb6d9; border-radius:8px; padding:0.3rem 0.8rem !important; font-weight:600; text-decoration:none !important; }
+.gumb-kalk:hover { background:rgba(255,255,255,.12); }
 .izbornik-gumb { display:none; }
 @media (max-width:639px) {
   .izbornik-gumb { display:inline-flex; align-items:center; gap:.3rem; margin-left:auto; background:transparent; border:1px solid #8fb6d9; color:#fff; border-radius:8px; padding:.4rem .8rem; font-size:.95rem; cursor:pointer; }
   .izbornik-gumb .ikona { width:1em; height:1em; }
   .nav { display:none; }
   .nav.otvoren { display:flex; flex-direction:column; gap:.4rem; }
-  .gumb-prigovor { display:inline-block; text-align:center; margin:.3rem 0; }
+  .gumb-kalk { display:block; text-align:center; margin:.3rem 0; order:-1; }
   .logo-podnaslov { display:none; }
 }
 .status-izrada { display:inline-block; margin-left:.5rem; padding:0 .55rem; border-radius:999px; background:var(--narancasta); color:var(--narancasta-tamna); border:1px solid var(--narancasta-rub); font-size:.8rem; font-weight:700; }
@@ -659,19 +659,24 @@ html[data-tema="tamna"] .kartica-usp { background:var(--povrsina); }
 
 .kartice.kartice-alati .kartica.siroka { grid-column:1 / -1; border-left:4px solid var(--plava); }
 
-/* ===== Grafovi: Hrvatska istaknuta, ostalo sivkasto (obje teme) ===== */
-.graf .b-os { fill:#aeb9c6; }
-.graf .b-hr { fill:#0B57D0; stroke:#B3261E; stroke-width:2.5; }
-.graf .b-eu { fill:#6b8aa8; stroke:#16324F; stroke-width:1; }
-.graf .l-os { stroke:#a7b3c0; } .graf .l-eu { stroke:#5d7790; }
-.graf .l-hr { stroke:#0B57D0; } .graf .l-hr-rub { stroke:#B3261E; stroke-opacity:.9; }
-.graf .c-hr { fill:#0B57D0; stroke:#B3261E; stroke-width:2; } .graf .c-os { fill:#a7b3c0; }
-html[data-tema="tamna"] .graf .b-os { fill:#7d8b9b; }
-html[data-tema="tamna"] .graf .b-hr { fill:#3b82e6; stroke:#FF6B61; }
-html[data-tema="tamna"] .graf .b-eu { fill:#a9bdd1; stroke:#e6eef6; }
-html[data-tema="tamna"] .graf .l-os { stroke:#6f7f90; } html[data-tema="tamna"] .graf .l-eu { stroke:#b4c6d9; }
-html[data-tema="tamna"] .graf .l-hr { stroke:#5a9cf0; } html[data-tema="tamna"] .graf .l-hr-rub { stroke:#FF6B61; }
-html[data-tema="tamna"] .graf .c-hr { fill:#5a9cf0; stroke:#FF6B61; } html[data-tema="tamna"] .graf .c-os { fill:#6f7f90; }
+/* ===== Grafovi: Hrvatska puna boja, ostale države izblijeđene (obje teme) ===== */
+.graf .l-hr { stroke:#0B57D0;  } .graf .c-hr { fill:#0B57D0;  } .graf .b-hr { fill:#0B57D0;  } .legenda .d-hr { background:#0B57D0;  }
+html[data-tema="tamna"] .graf .l-hr { stroke:#5a9cf0;  } html[data-tema="tamna"] .graf .c-hr { fill:#5a9cf0;  } html[data-tema="tamna"] .graf .b-hr { fill:#5a9cf0;  } html[data-tema="tamna"] .legenda .d-hr { background:#5a9cf0;  }
+.graf .l-SI { stroke:#E8743B; stroke-opacity:.6; } .graf .c-SI { fill:#E8743B; fill-opacity:.6; } .graf .b-SI { fill:#E8743B; fill-opacity:.6; } .legenda .d-SI { background:#E8743B; opacity:.6; }
+html[data-tema="tamna"] .graf .l-SI { stroke:#F29A70; stroke-opacity:.6; } html[data-tema="tamna"] .graf .c-SI { fill:#F29A70; fill-opacity:.6; } html[data-tema="tamna"] .graf .b-SI { fill:#F29A70; fill-opacity:.6; } html[data-tema="tamna"] .legenda .d-SI { background:#F29A70; opacity:.6; }
+.graf .l-AT { stroke:#8E44AD; stroke-opacity:.6; } .graf .c-AT { fill:#8E44AD; fill-opacity:.6; } .graf .b-AT { fill:#8E44AD; fill-opacity:.6; } .legenda .d-AT { background:#8E44AD; opacity:.6; }
+html[data-tema="tamna"] .graf .l-AT { stroke:#B586D1; stroke-opacity:.6; } html[data-tema="tamna"] .graf .c-AT { fill:#B586D1; fill-opacity:.6; } html[data-tema="tamna"] .graf .b-AT { fill:#B586D1; fill-opacity:.6; } html[data-tema="tamna"] .legenda .d-AT { background:#B586D1; opacity:.6; }
+.graf .l-DE { stroke:#A0522D; stroke-opacity:.6; } .graf .c-DE { fill:#A0522D; fill-opacity:.6; } .graf .b-DE { fill:#A0522D; fill-opacity:.6; } .legenda .d-DE { background:#A0522D; opacity:.6; }
+html[data-tema="tamna"] .graf .l-DE { stroke:#CE8A64; stroke-opacity:.6; } html[data-tema="tamna"] .graf .c-DE { fill:#CE8A64; fill-opacity:.6; } html[data-tema="tamna"] .graf .b-DE { fill:#CE8A64; fill-opacity:.6; } html[data-tema="tamna"] .legenda .d-DE { background:#CE8A64; opacity:.6; }
+.graf .l-HU { stroke:#D4A017; stroke-opacity:.6; } .graf .c-HU { fill:#D4A017; fill-opacity:.6; } .graf .b-HU { fill:#D4A017; fill-opacity:.6; } .legenda .d-HU { background:#D4A017; opacity:.6; }
+html[data-tema="tamna"] .graf .l-HU { stroke:#E8C14F; stroke-opacity:.6; } html[data-tema="tamna"] .graf .c-HU { fill:#E8C14F; fill-opacity:.6; } html[data-tema="tamna"] .graf .b-HU { fill:#E8C14F; fill-opacity:.6; } html[data-tema="tamna"] .legenda .d-HU { background:#E8C14F; opacity:.6; }
+.graf .l-IT { stroke:#D6457A; stroke-opacity:.6; } .graf .c-IT { fill:#D6457A; fill-opacity:.6; } .graf .b-IT { fill:#D6457A; fill-opacity:.6; } .legenda .d-IT { background:#D6457A; opacity:.6; }
+html[data-tema="tamna"] .graf .l-IT { stroke:#E67BA3; stroke-opacity:.6; } html[data-tema="tamna"] .graf .c-IT { fill:#E67BA3; fill-opacity:.6; } html[data-tema="tamna"] .graf .b-IT { fill:#E67BA3; fill-opacity:.6; } html[data-tema="tamna"] .legenda .d-IT { background:#E67BA3; opacity:.6; }
+.graf .l-EU { stroke:#009E73; stroke-opacity:.6; } .graf .c-EU { fill:#009E73; fill-opacity:.6; } .graf .b-EU { fill:#009E73; fill-opacity:.6; } .legenda .d-EU { background:#009E73; opacity:.6; }
+html[data-tema="tamna"] .graf .l-EU { stroke:#3DC9A1; stroke-opacity:.6; } html[data-tema="tamna"] .graf .c-EU { fill:#3DC9A1; fill-opacity:.6; } html[data-tema="tamna"] .graf .b-EU { fill:#3DC9A1; fill-opacity:.6; } html[data-tema="tamna"] .legenda .d-EU { background:#3DC9A1; opacity:.6; }
+.legenda .d-hr, .legenda [class^="d-"] { display:inline-block; width:.8rem; height:.8rem; border-radius:50%; margin-right:.4rem; vertical-align:middle; }
+.tab-rez th.hr, .tab-rez td.hr { font-weight:700; color:var(--plava); }
+.tab-rez.tab-podaci th, .tab-rez.tab-podaci td { white-space:nowrap; }
 
 /* ===== Tablice: uže od ekrana, jednako poravnanje zaglavlja i sadržaja ===== */
 @media (min-width:640px) {
@@ -762,3 +767,7 @@ html[data-tema="tamna"] .trk-t { background:#2a3b4d; } html[data-tema="tamna"] .
   .kron-k .kr-l { flex:0 0 100%; min-width:0; }
   .kron-k .chip { font-size:.84rem; padding:.15rem .5rem; }
 }
+
+/* zaglavlje: dulji gumb "Račun prije poskupljenja" ne smije lomiti naziv stranice */
+.logo-naziv { white-space:nowrap; }
+@media (max-width:1199px) { .logo-podnaslov { display:none; } }

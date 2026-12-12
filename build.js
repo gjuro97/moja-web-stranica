@@ -44,7 +44,7 @@ function slozi(p) {
     .replace('{{SIMBOLI}}', simboli)
     .replace('{{IZBORNIK}}', izbornik)
     .replace('{{IZBORNIK_SAVJETI}}', mi(cfg.savjeti))
-    .replace('{{IZBORNIK_ALATI}}', mi(cfg.alati))
+    .replace('{{IZBORNIK_ALATI}}', ['        <a href="/placamo-li-skupo-struju/#prije-kalk">Račun prije poskupljenja (kalkulator)</a>', mi(cfg.alati), '        <a href="/sastavi-prigovor/">Sastavi prigovor</a>'].join('\n'))
     .replace('{{SKRIPTE}}', (p.skripte || []).map((x) => '\n<script src="' + x + '?v=' + cfg.datum + '-20"></script>').join(''))
     .replace('{{ISPIS}}', p.ispis ? '\n<div id="ispis" class="samo-ispis"></div>' : '')
     .replace('{{SADRZAJ}}', () => p.sadrzaj)
@@ -67,9 +67,9 @@ const rezultati = '<div class="kartice" id="rezultati" hidden>' + sveStavke.map(
 // Blok "Alati i savjeti" na početnoj
 const alatiBlok = '<section id="alati-i-savjeti" class="blok"><div class="omot"><h2>Alati i savjeti</h2>' +
   '<p class="podnaslov">Izračunajte račun, usporedite tarifne modele i saznajte kako smanjiti potrošnju.</p>' +
-  '<div class="kartice kartice-alati">' + cfg.pocetna_blok.map(([slug, naslov, opis, klasa]) => {
+  '<div class="kartice kartice-alati">' + cfg.pocetna_blok.map(([slug, naslov, opis, klasa, sidro]) => {
     const t = sveStavke.find((x) => x.slug === slug);
-    return '<a class="kartica' + (klasa ? ' ' + klasa : '') + '" href="' + putanja(slug) + '"><span class="ikona-krug">' + ikonaSvg(t.ikona) +
+    return '<a class="kartica' + (klasa ? ' ' + klasa : '') + '" href="' + putanja(slug) + (sidro || '') + '"><span class="ikona-krug">' + ikonaSvg(t.ikona) +
       '</span><span class="kartica-tekst"><strong>' + naslov + '</strong><span>' + opis + '</span></span></a>';
   }).join('') + '</div></div></section>';
 

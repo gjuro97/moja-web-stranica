@@ -2,14 +2,29 @@
 # CSS pravila u style.css imaju prednost (tamna tema), a ovo osigurava da grafovi nikad nisu crni.
 import re
 SVJ = {
- 'b-os': 'fill="#aeb9c6"', 'b-hr': 'fill="#0B57D0" stroke="#B3261E" stroke-width="2.5"',
- 'b-eu': 'fill="#6b8aa8" stroke="#16324F" stroke-width="1"',
- 'l-os': 'stroke="#a7b3c0"', 'l-eu': 'stroke="#5d7790"', 'l-hr': 'stroke="#0B57D0"', 'l-hr-rub': 'stroke="#B3261E"',
- 'c-hr': 'fill="#0B57D0" stroke="#B3261E" stroke-width="2"', 'c-os': 'fill="#a7b3c0"',
+ 'b-hr': 'fill="#0B57D0"', 'l-hr': 'stroke="#0B57D0"', 'c-hr': 'fill="#0B57D0"',
  'c-en': 'fill="#2878B5"', 'c-mr': 'fill="#E8743B"', 'c-ot': 'fill="#009E73"', 'c-pdv': 'fill="#F2B100"',
  'g-mreza': 'stroke="#dfe5ec"', 'g-sivo': 'fill="#5b6b7b"', 'g-os': 'stroke="#8a97a6"',
  'g-marker': 'fill="#ffffff" stroke="#16324F" stroke-width="1.3"', 'g-marker-t': 'fill="#16324F"',
 }
+# boje država: (svijetla tema, tamna tema). Hrvatska je puna boja, ostale se crtaju izblijeđeno (prozirnost).
+ZEMLJE = {'HR': ('#0B57D0', '#5a9cf0'), 'SI': ('#E8743B', '#F29A70'), 'AT': ('#8E44AD', '#B586D1'), 'DE': ('#A0522D', '#CE8A64'),
+          'HU': ('#D4A017', '#E8C14F'), 'IT': ('#D6457A', '#E67BA3'), 'EU': ('#009E73', '#3DC9A1')}
+BLIJEDO = '.6'
+for _c, (_s, _t) in ZEMLJE.items():
+    if _c == 'HR': continue
+    SVJ['l-' + _c] = f'stroke="{_s}" stroke-opacity="{BLIJEDO}"'
+    SVJ['c-' + _c] = f'fill="{_s}" fill-opacity="{BLIJEDO}"'
+    SVJ['b-' + _c] = f'fill="{_s}" fill-opacity="{BLIJEDO}"'
+
+def css_zemlje():
+    o = ''
+    for c, (s, t) in ZEMLJE.items():
+        k = 'hr' if c == 'HR' else c; bl = '' if c == 'HR' else f'opacity:{BLIJEDO};'
+        for pre, cvrsto, tam in (('', s, t), ('html[data-tema="tamna"] ', t, t)):
+            o += f'{pre}.graf .l-{k} {{ stroke:{cvrsto}; {"stroke-opacity:" + BLIJEDO + ";" if c != "HR" else ""} }} {pre}.graf .c-{k} {{ fill:{cvrsto}; {"fill-opacity:" + BLIJEDO + ";" if c != "HR" else ""} }} {pre}.graf .b-{k} {{ fill:{cvrsto}; {"fill-opacity:" + BLIJEDO + ";" if c != "HR" else ""} }} {pre}.legenda .d-{k} {{ background:{cvrsto}; {bl} }}\n'
+    return o
+
 def inline(svg):
     def tag(m):
         t = m.group(0)

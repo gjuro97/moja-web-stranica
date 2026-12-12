@@ -37,9 +37,10 @@ for naz, en_, code in GEO:
 eu25 = [t for t in tab25 if t[1] == 'EU'][0][4]
 COL = {'HR': '#0B57D0', 'SI': '#009E73', 'AT': '#D55E00', 'DE': '#9B59B6', 'HU': '#E69F00', 'IT': '#B5476B', 'EU': '#16324F'}
 
+def c2(x): return f"{x * 100:.2f}".replace(".", ",")
 tabela25 = ''.join(
-    f'<tr class="{"hr-red" if c == "HR" else ""}"><td>{n}</td><td class="d" data-oznaka="1. pol. 2025.">{f4(a)}</td><td class="d" data-oznaka="2. pol. 2025.">{f4(b)}</td>'
-    f'<td class="d" data-oznaka="Prosjek 2025."><b>{f4(m)}</b></td><td class="d" data-oznaka="% prosjeka EU-a">{round(m / eu25 * 100)} %</td></tr>'
+    f'<tr class="{"hr-red" if c == "HR" else ""}"><td>{"HRVATSKA" if c == "HR" else n}</td><td class="d" data-oznaka="1. pol. 2025.">{c2(a)}</td><td class="d" data-oznaka="2. pol. 2025.">{c2(b)}</td>'
+    f'<td class="d" data-oznaka="Prosjek 2025."><b>{c2(m)}</b></td><td class="d" data-oznaka="% prosjeka EU-a">{round(m / eu25 * 100)} %</td></tr>'
     for n, c, a, b, m in sorted(tab25, key=lambda t: t[4]))
 
 def bar_svg():
@@ -49,12 +50,11 @@ def bar_svg():
     for i, (n, c, a, b, m) in enumerate(rows):
         y = 14 + i * 34
         o += f'<text x="{L - 10}" y="{y + 17}" text-anchor="end" font-size="14" font-weight="{700 if c in ("HR", "EU") else 400}">{n}</text>'
-        kl = {'HR': 'b-hr', 'EU': 'b-eu'}.get(c, 'b-os')
-        o += f'<rect class="{kl}" x="{L}" y="{y}" width="{sx(m) - L:.1f}" height="22" rx="3"/>'
-        o += f'<text x="{sx(m) + 8:.1f}" y="{y + 17}" font-size="14" font-weight="700">{f4(m)}</text>'
+        o += f'<rect class="b-{"hr" if c == "HR" else c}" x="{L}" y="{y}" width="{sx(m) - L:.1f}" height="22" rx="3"/>'
+        o += f'<text x="{sx(m) + 8:.1f}" y="{y + 17}" font-size="14" font-weight="700">{c2(m)}</text>'
     xe = sx(eu25)
     o += f'<line x1="{xe:.1f}" y1="6" x2="{xe:.1f}" y2="{Hd - 30}" class="g-os" stroke-dasharray="5 4" stroke-width="1.5"/>'
-    o += f'<text x="{xe:.1f}" y="{Hd - 12}" text-anchor="middle" font-size="12">prosjek EU-a {f4(eu25)} €/kWh</text></svg>'
+    o += f'<text x="{xe:.1f}" y="{Hd - 12}" text-anchor="middle" font-size="12">prosjek EU-a {c2(eu25)} c/kWh</text></svg>'
     return boje.inline(o)
 
 PER = [f'{y}-S{s_}' for y in range(2019, 2027) for s_ in (1, 2)][:15]
@@ -63,7 +63,7 @@ def line_svg():
     xs = lambda i: L + (Wd - L - R_) * i / (len(PER) - 1); ys = lambda v: T + (Hd - T - B) * (1 - (v - ymin) / (ymax - ymin))
     o = f'<svg class="graf" viewBox="0 0 {Wd} {Hd}" role="img" aria-label="Kretanje cijene struje za kućanstva od 2019. do 2026. po državama">'
     for v in (0.1, 0.2, 0.3, 0.4):
-        o += f'<line x1="{L}" y1="{ys(v):.1f}" x2="{Wd - R_}" y2="{ys(v):.1f}" class="g-mreza"/><text x="{L - 8}" y="{ys(v) + 4:.1f}" text-anchor="end" font-size="12" class="g-sivo">{f"{v:.2f}".replace(".", ",")}</text>'
+        o += f'<line x1="{L}" y1="{ys(v):.1f}" x2="{Wd - R_}" y2="{ys(v):.1f}" class="g-mreza"/><text x="{L - 8}" y="{ys(v) + 4:.1f}" text-anchor="end" font-size="12" class="g-sivo">{round(v * 100)}</text>'
     for i, p in enumerate(PER):
         if p.endswith('S1'): o += f'<text x="{xs(i):.1f}" y="{Hd - 22}" text-anchor="middle" font-size="12" class="g-sivo">{p[:4]}</text>'
     for n_, pos in ((1, 6.5), (2, 7.5), (3, 8.5), (4, 10.5), (5, 11.67), (6, 12), (7, 13.67), (8, 14)):
@@ -71,16 +71,15 @@ def line_svg():
         o += f'<line x1="{mx_:.1f}" y1="{T + 18}" x2="{mx_:.1f}" y2="{Hd - B}" class="g-os" stroke-dasharray="3 3" stroke-width="1" opacity=".7"/>'
         o += f'<circle cx="{mx_:.1f}" cy="{T + 9}" r="8" class="g-marker"/><text x="{mx_:.1f}" y="{T + 13}" text-anchor="middle" font-size="10" font-weight="700" class="g-marker-t">{n_}</text>'
     ends = []
-    for naz, en_, code in GEO:
+    for naz, en_, code in [x for x in GEO if x[2] != 'HR'] + [x for x in GEO if x[2] == 'HR']:
         pts = [(xs(i), ys(g(code, p))) for i, p in enumerate(PER)]
         pl_ = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
         if code == 'HR':
-            o += f'<polyline class="l-hr-rub" points="{pl_}" fill="none" stroke-width="8" stroke-linejoin="round"/>'
-            o += f'<polyline class="l-hr" points="{pl_}" fill="none" stroke-width="4" stroke-linejoin="round"/>'
+            o += f'<polyline class="l-hr" points="{pl_}" fill="none" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>'
             o += f'<circle class="c-hr" cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="6"/>'
         else:
-            o += f'<polyline class="{"l-eu" if code == "EU" else "l-os"}" points="{pl_}" fill="none" stroke-width="{2.4 if code == "EU" else 1.8}" stroke-linejoin="round"{" stroke-dasharray=\"6 4\"" if code == "EU" else ""}/>'
-            o += f'<circle class="c-os" cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="3"/>'
+            o += f'<polyline class="l-{code}" points="{pl_}" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>'
+            o += f'<circle class="c-{code}" cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="3.5"/>'
         ends.append([pts[-1][1], naz, code])
     ends.sort()
     for k_ in range(1, len(ends)):
@@ -90,8 +89,24 @@ def line_svg():
             o += f'<text x="{Wd - R_ + 8}" y="{y + 4:.1f}" font-size="13" font-weight="800" style="fill:#0B57D0">{naz}</text>'
         else:
             o += f'<text x="{Wd - R_ + 8}" y="{y + 4:.1f}" font-size="13" class="g-sivo">{naz}</text>'
-    o += f'<text x="6" y="{T + 6}" font-size="12" class="g-sivo">€/kWh</text></svg>'
+    o += f'<text x="6" y="{T + 6}" font-size="12" class="g-sivo">c/kWh</text></svg>'
     return boje.inline(o)
+
+def legenda_zemalja():
+    return '<div class="legenda">' + ''.join(
+        f'<span><i class="d-{"hr" if c == "HR" else c}"></i>{"<b>Hrvatska</b>" if c == "HR" else n}</span>' for n, _, c in GEO) + '</div>'
+
+def tablica_podataka():
+    kodovi = [x for x in GEO]
+    th = '<th>Razdoblje</th>' + ''.join(
+        '<th class="d hr">HRVATSKA</th>' if c == 'HR' else f'<th class="d">{n}</th>' for n, _, c in kodovi)
+    tr = ''
+    for p in PER:
+        tr += f'<tr><td>{p[-1]}. pol. {p[:4]}.</td>' + ''.join(
+            f'<td class="d{" hr" if c == "HR" else ""}">{c2(g(c, p))}</td>' for _, _, c in kodovi) + '</tr>'
+    return ('<details class="tablica"><summary>Prikaži tablicu: polugodišnje cijene po državama (c/kWh)</summary>'
+            '<div class="tab-omot"><table class="tab-rez tab-podaci"><thead><tr>' + th + '</tr></thead><tbody>' + tr + '</tbody></table></div>'
+            '<p class="bilj">Podaci iz kojih je nastao graf. Cijene s porezima i PDV-om, kategorija potrošnje 2.500–4.999 kWh godišnje.</p></details>')
 
 hr19, hr26, eu19, eu26 = g('HR', '2019-S1'), g('HR', '2026-S1'), g('EU', '2019-S1'), g('EU', '2026-S1')
 rast_hr = round((hr26 / hr19 - 1) * 100); rast_eu = round((eu26 / eu19 - 1) * 100)
@@ -100,20 +115,25 @@ print('HR/EU', hr_udio, 'rast', rast_hr, rast_eu)
 
 zapisi('cijene-struje', f'''<p>Koliko kućanstva plaćaju struju u Hrvatskoj u odnosu na susjede i prosjek Europske unije, te kako su se cijene mijenjale od 2019. Podaci su Eurostatovi, a prikazane su cijene s porezima i PDV-om {ref(20)}.</p>
 
-<h2>Cijena u 2025.</h2>
+<h2>Ukupna cijena za kućanstva</h2>
+<p>Prosječna cijena u eurocentima po kWh, sa svim porezima i naknadama, za kućanstva s godišnjom potrošnjom 2.500–5.000 kWh. Za Hrvatsku je to cijena koju kućanstva stvarno plaćaju, dakle već uz Vladine mjere.</p>
+
+''' + cijene_dodatak.sastavnice_blok() + f'''
+<h2>Kako su se cijene mijenjale</h2>
+<div class="ploca">{legenda_zemalja()}{line_svg()}
+<p class="bilj">Brojevi 1–8 označavaju odluke iz tablice niže. Polugodišnje cijene, 1. polugodište 2019. – 1. polugodište 2026. Od 2019. do 1. polugodišta 2026. cijena u Hrvatskoj porasla je s {c2(hr19)} na {c2(hr26)} c/kWh (oko {rast_hr} %), a prosjek EU-a s {c2(eu19)} na {c2(eu26)} c/kWh (oko {rast_eu} %).</p></div>
+
+<h2>Cijena u 2025. po državama</h2>
 <div class="ploca">
 <table class="tab-rez kartice-mob"><thead><tr><th>Država</th><th class="d">1. pol. 2025.</th><th class="d">2. pol. 2025.</th><th class="d">Prosjek 2025.</th><th class="d">% prosjeka EU-a</th></tr></thead><tbody>{tabela25}</tbody></table>
-<p class="bilj">€/kWh, s porezima i PDV-om. Prosjek 2025. je aritmetička sredina dvaju polugodišta.</p>
+<p class="bilj">c/kWh, s porezima i PDV-om. Prosjek 2025. je aritmetička sredina dvaju polugodišta.</p>
 </div>
 <div class="kutija savjet"><h4><svg class="ikona" aria-hidden="true"><use href="#i-info"/></svg> Što podaci pokazuju?</h4>
-<p>Hrvatska je u 2025. imala oko <strong>{hr_udio} %</strong> prosječne cijene u EU-u. Među prikazanim državama jeftinija je samo Mađarska. Prema Eurostatu su u EU-u 2025. jeftinije bile i Malta (prosjek 0,1279 €/kWh) i Bugarska (0,1328 €/kWh).</p></div>
+<p>Hrvatska je u 2025. imala oko <strong>{hr_udio} %</strong> prosječne cijene u EU-u. Među prikazanim državama jeftinija je samo Mađarska. Prema Eurostatu su u EU-u 2025. jeftinije bile i Malta (prosjek 12,79 c/kWh) i Bugarska (13,28 c/kWh).</p></div>
 <div class="ploca">{bar_svg()}</div>
+{tablica_podataka()}
 
-<h2>Kako su se cijene mijenjale</h2>
-<div class="ploca">{line_svg()}
-<p class="bilj">Brojevi 1–8 označavaju odluke iz tablice niže. Polugodišnje cijene, 1. polugodište 2019. – 1. polugodište 2026. Od 2019. do 1. polugodišta 2026. cijena u Hrvatskoj porasla je s {f4(hr19)} na {f4(hr26)} €/kWh (oko {rast_hr} %), a prosjek EU-a s {f4(eu19)} na {f4(eu26)} €/kWh (oko {rast_eu} %).</p></div>
-
-<p class="bilj">Izvor: Eurostat, skup nrg_pc_204 (cijene električne energije za kućanstva, polugodišnji podaci), kategorija potrošnje 2.500–4.999 kWh godišnje, cijene s porezima, u eurima; ažurirano 19. 10. 2026., preuzeto 10. 12. 2026. {ref(20)} Eurostat povremeno ispravlja podatke, a prikazuje i cijene u PPS-u (prilagođene kupovnoj moći), koje se razlikuju od ovdje prikazanih eurskih cijena. Tipično hrvatsko kućanstvo troši manje od ove kategorije.</p>''' + cijene_dodatak.dodatak(None))
+<p class="bilj">Izvor: Eurostat, skup nrg_pc_204 (cijene električne energije za kućanstva, polugodišnji podaci), kategorija potrošnje 2.500–4.999 kWh godišnje, cijene s porezima, u eurima; ažurirano 19. 10. 2026., preuzeto 10. 12. 2026. {ref(20)} Eurostat povremeno ispravlja podatke, a prikazuje i cijene u PPS-u (prilagođene kupovnoj moći), koje se razlikuju od ovdje prikazanih eurskih cijena. Tipično hrvatsko kućanstvo troši manje od ove kategorije.</p>''' + cijene_dodatak.odluke_blok())
 
 # ======================= KAKO SMANJITI RAČUN =======================
 vt = EN_VT + DIS_VT + PRI_VT; nt = EN_NT + DIS_NT + PRI_NT; pl = EN_JT + DIS_JT + PRI_JT

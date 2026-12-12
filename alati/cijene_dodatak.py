@@ -69,31 +69,45 @@ def sastavnice():
     for r in csv.DictReader(open(os.path.join(ROOT, 'podaci-cijene', 'sastavnice_godisnje.csv'), encoding='utf8')):
         rows[(r['geo'], r['godina'])] = {k: float(v) for k, v in r.items() if k not in ('geo', 'godina')}
     god = [str(y) for y in range(2019, 2026)]
-    W, H = 700, 300; L, B, T = 46, 40, 24; mx = 20.0
+    stupci = [('HR', y, y + '.', None) for y in god] + [('EU27', '2025', 'EU prosjek', '2025.')]
+    W, H = 700, 316; L, B, T = 46, 52, 24; mx = 30.0
     ys = lambda v: T + (H - T - B) * (1 - v / mx)
-    bw = (W - L - 10) / len(god) * 0.6
-    boje_ = [('c-en', 'energija_i_opskrba', 'Energija i opskrba'), ('c-mr', 'mreza', 'Mrežarina (prijenos i distribucija)'), ('c-ot', None, 'Ostali porezi i naknade (npr. za obnovljive izvore)'), ('c-pdv', 'PDV', 'PDV')]
-    o = f'<svg class="graf" viewBox="0 0 {W} {H}" role="img" aria-label="Sastavnice cijene struje za kućanstva u Hrvatskoj od 2019. do 2025.">'
-    for v in (0, 5, 10, 15, 20):
+    korak = (W - L - 10) / len(stupci); bw = korak * 0.6
+    boje_ = [('c-en', 'Energija i opskrba'), ('c-mr', 'Mrežarina (prijenos i distribucija)'), ('c-ot', 'Ostali porezi i naknade (npr. za obnovljive izvore)'), ('c-pdv', 'PDV')]
+    o = f'<svg class="graf" viewBox="0 0 {W} {H}" role="img" aria-label="Sastavnice cijene struje za kućanstva: Hrvatska od 2019. do 2025. te prosjek EU-a za 2025.">'
+    for v in (0, 5, 10, 15, 20, 25, 30):
         o += f'<line x1="{L}" y1="{ys(v):.1f}" x2="{W-6}" y2="{ys(v):.1f}" class="g-mreza"/><text x="{L-6}" y="{ys(v)+4:.1f}" text-anchor="end" font-size="12" class="g-sivo">{v}</text>'
-    for i, y in enumerate(god):
-        d = rows[('HR', y)]; x = L + (W - L - 10) / len(god) * (i + 0.2)
-        seg = [d['energija_i_opskrba'], d['mreza'], d['od_toga_OIE'] + d['ostalo'], d['PDV']]
+    for i, (geo, y, naz, drugi) in enumerate(stupci):
+        d = rows[(geo, y)]; x = L + korak * (i + 0.2)
+        # ostali porezi i naknade = svi porezi i naknade bez PDV-a (stupac "porezi_naknade_bez_PDV" u CSV-u već uključuje PDV, pa se PDV oduzima)
+        seg = [d['energija_i_opskrba'], d['mreza'], d['porezi_naknade_bez_PDV'] - d['PDV'], d['PDV']]
+        bl = '' if geo == 'HR' else ' fill-opacity="0.55"'
         cum = 0
         for k, sv in enumerate(seg):
             h0, h1 = ys(cum * 100), ys((cum + sv) * 100)
-            o += f'<rect class="{boje_[k][0]}" x="{x:.1f}" y="{h1:.1f}" width="{bw:.1f}" height="{h0-h1:.1f}"/>'
+            o += f'<rect class="{boje_[k][0]}"{bl} x="{x:.1f}" y="{h1:.1f}" width="{bw:.1f}" height="{h0-h1:.1f}"/>'
             cum += sv
         o += f'<text x="{x+bw/2:.1f}" y="{ys(cum*100)-5:.1f}" text-anchor="middle" font-size="12" font-weight="700">{fz(cum*100)}</text>'
-        o += f'<text x="{x+bw/2:.1f}" y="{H-16}" text-anchor="middle" font-size="12" class="g-sivo">{y}.</text>'
+        if drugi:
+            o += f'<text x="{x+bw/2:.1f}" y="{H-28}" text-anchor="middle" font-size="12" class="g-sivo">{naz}</text><text x="{x+bw/2:.1f}" y="{H-13}" text-anchor="middle" font-size="12" class="g-sivo">{drugi}</text>'
+        else:
+            o += f'<text x="{x+bw/2:.1f}" y="{H-24}" text-anchor="middle" font-size="12" class="g-sivo">{naz}</text>'
+    xs_ = L + korak * 7 - 1
+    o += f'<line x1="{xs_:.1f}" y1="{T}" x2="{xs_:.1f}" y2="{H-B+6}" class="g-os" stroke-dasharray="4 4" stroke-width="1" opacity=".7"/>'
     o += f'<text x="6" y="{T-8}" font-size="12" class="g-sivo">c/kWh</text></svg>'
     o = boje.inline(o)
-    leg = '<div class="legenda">' + ''.join(f'<span><i class="{c}" style="background:{boje.SVJ[c][6:13]}"></i>{t}</span>' for c, _, t in boje_) + '</div>'
+    leg = '<div class="legenda">' + ''.join(f'<span><i class="{c}" style="background:{boje.SVJ[c][6:13]}"></i>{t}</span>' for c, t in boje_) + '</div>'
     tr = ''
-    for y in god:
-        tr += f'<tr><td>{y}.</td>' + ''.join(f'<td class="d" data-oznaka="{n}">{fz(rows[(g, y)]["mreza"]*100)}</td>' for g, n in (('HR', 'Hrvatska'), ('SI', 'Slovenija'), ('EU27', 'EU prosjek'))) + '</tr>'
-    tab = ('<details class="tablica"><summary>Prikaži tablicu: mrežarina po godinama (c/kWh)</summary><table class="tab-rez kartice-mob"><thead><tr><th>Godina</th><th class="d">Hrvatska</th><th class="d">Slovenija</th><th class="d">EU prosjek</th></tr></thead><tbody>'
-           + tr + '</tbody></table></details>')
+    for geo, y, naz, drugi in stupci:
+        d = rows[(geo, y)]
+        seg = [d['energija_i_opskrba'], d['mreza'], d['porezi_naknade_bez_PDV'] - d['PDV'], d['PDV']]
+        ime = f'<b>HRVATSKA</b> {y}.' if geo == 'HR' else f'{naz} {drugi}'
+        cls = ' hr' if geo == 'HR' else ''
+        tr += (f'<tr><td{" class=\"hr\"" if geo == "HR" else ""}>{ime}</td>'
+               + ''.join(f'<td class="d{cls}" data-oznaka="{n}">{fz(v*100)}</td>' for v, n in zip(seg, ('Energija i opskrba', 'Mrežarina', 'Ostali porezi i naknade', 'PDV')))
+               + f'<td class="d{cls}" data-oznaka="Ukupno"><b>{fz(sum(seg)*100)}</b></td></tr>')
+    tab = ('<details class="tablica"><summary>Prikaži tablicu: sastavnice cijene (c/kWh)</summary><div class="tab-omot"><table class="tab-rez tab-podaci"><thead><tr><th>Država i godina</th><th class="d">Energija i opskrba</th><th class="d">Mrežarina</th><th class="d">Ostali porezi i naknade</th><th class="d">PDV</th><th class="d">Ukupno</th></tr></thead><tbody>'
+           + tr + '</tbody></table></div><p class="bilj">Podaci iz kojih je nastao graf. Ukupno je cijena s porezima i PDV-om.</p></details>')
     return o, leg, tab
 
 def primjeri_vlade():
@@ -102,8 +116,7 @@ def primjeri_vlade():
     return ('<table class="tab-rez kartice-mob"><thead><tr><th>Razdoblje</th><th class="d">Bez mjera</th><th class="d">Uz mjere</th><th class="d">Razlika</th></tr></thead><tbody>' + t + '</tbody></table>'
             '<p class="bilj">Izvori: 9. paket mjera (rujan 2025., Ministarstvo financija); 10. paket mjera (sjednica Vlade 23. 3. 2026.); 11. paket mjera (rujan 2026., Vlada RH). Dokumenti ne navode pretpostavljenu potrošnju.</p>')
 
-def dodatak(line_svg_html):
-    g, leg, tab = sastavnice()
+def odluke_blok():
     return f'''
 <h2>Odluke koje su mijenjale cijenu</h2>
 {tab_odluke()}
@@ -111,10 +124,6 @@ def dodatak(line_svg_html):
 <h2>Kronologija (Hrvatska, kućanstva)</h2>
 <p>Detaljan opis svake odluke iz tablice iznad.</p>
 {kronologija()}
-
-<h2>Od čega se sastoji cijena</h2>
-<div class="ploca"><p class="bilj">Godišnji prosjek po sastavnicama za Hrvatsku, u eurocentima po kWh.</p>{leg}{g}{tab}
-<p class="bilj">Izvor: Eurostat, tablica nrg_pc_204_c (ažurirano 19. 10. 2026.) {ref(20)}.</p></div>
 
 <h2>Utjecaj povećanja mrežarine</h2>
 <p>Za 2026. HERA je prihvatila zahtjeve operatora: HEP-ODS povećanje tarifnih stavki za 15 %, HOPS za 10 %. Naknada za korištenje mreže raste u prosjeku 13,5 %.</p>
@@ -130,4 +139,11 @@ def dodatak(line_svg_html):
 <p>Cijena „bez mjera“ postoji samo u Vladinim primjerima; nije službeni statistički niz.</p>
 <p>U Sloveniji su na cijene utjecale vlastite mjere: prepolovljena trošarina od veljače 2022., regulirane najviše cijene od 1. 11. 2024. do 28. 2. 2025. te oslobođenje od doprinosa za OIE i kogeneraciju do kraja lipnja 2025.</p></div>
 <p class="bilj">Izvori za odluke i primjere: {ref(26, 27, 28)}.</p>
+'''
+
+def sastavnice_blok():
+    g, leg, tab = sastavnice()
+    return f'''<h2>Od čega se sastoji cijena</h2>
+<div class="ploca"><p class="bilj">Godišnji prosjek po sastavnicama, u eurocentima po kWh. Stupci za Hrvatsku prikazuju godine 2019.–2025., a za EU prosjek 2025. radi usporedbe (izblijeđeni stupac).</p>{leg}{g}{tab}
+<p class="bilj">Izvor: Eurostat, tablica nrg_pc_204_c (ažurirano 19. 10. 2026.) {ref(20)}.</p></div>
 '''

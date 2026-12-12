@@ -246,9 +246,10 @@
   "pocetna_blok": [
     [
       "placamo-li-skupo-struju",
-      "Plaćamo li skupo struju?",
-      "Račun prije poskupljenja i danas, udio u plaći i kalkulator.",
-      "siroka"
+      "Koliki bi bio Vaš račun prije poskupljenja?",
+      "Plaćamo li skupo struju? Račun prije poskupljenja i danas, udio u plaći i kalkulator.",
+      "siroka",
+      "#prije-kalk"
     ],
     [
       "informativni-izracun",
