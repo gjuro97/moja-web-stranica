@@ -100,7 +100,7 @@ for (const grupa of ['savjeti', 'alati']) {
       '<section class="blok"><div class="omot">\n' +
       '<nav class="staza" aria-label="Staza"><a href="/">Početna</a> <span>›</span> <a href="/#alati-i-savjeti">' + nazivGrupe[grupa] + '</a> <span>›</span> <span>' + t.kratko + '</span></nav>\n' +
       '<h1 class="naslov-teme"><span class="ikona-krug">' + ikonaSvg(t.ikona) + '</span>' + t.naslov + '</h1>\n' +
-      '<div class="sadrzaj stranica-teme">\n<p class="datum">' + ikonaSvg('i-cal') + ' Zadnja provjera propisa i cijena: {{PROVJERA}} <span class="status-izrada">u izradi</span></p>\n' + citaj('sadrzaj', t.slug + '.html') + '\n</div>\n' +
+      '<div class="sadrzaj stranica-teme">\n<p class="datum">' + ikonaSvg('i-cal') + ' Zadnja provjera propisa i cijena: {{PROVJERA}}</p>\n' + citaj('sadrzaj', t.slug + '.html') + '\n</div>\n' +
       '<h2 class="povezano-naslov">Povezano</h2>\n' + popisTema(t.srodno) + '\n</div></section>';
     stranice.push({ slug: t.slug, title: t.title + ' | ' + cfg.nazivSjedista, opis: t.opis, sadrzaj, skripte: t.skripte || (grupa === 'alati' ? ['/alati.js'] : []) });
   }

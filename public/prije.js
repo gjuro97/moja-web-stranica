@@ -8,8 +8,8 @@
   var P = { VT: 0.84, NT: 0.41, JT: 0.77, FEE: 17.40, OIE: 0.105, PDV: 0.13 };
   var N = { VT: 0.097189 + 0.021256 + 0.044446, NT: 0.047688 + 0.008175 + 0.020514, JT: 0.091324 + 0.014716 + 0.037608,
             FEE: 0.982 + 1.983, OIE: 0.013239, EN: { VT: 0.097189, NT: 0.047688, JT: 0.091324 }, PRAG: 3000, UV: 0.35, PDV: 0.13 };
-  var PLACE = {  // [tada kn (ožujak 2022.), sada €]
-    pros: [7607, 1542], med: [6352, 1324], min: [3750, 810]
+  var PLACE = {  // [tada € (ožujak 2022., preračunato), sada €]
+    pros: [1009.62, 1542], med: [843.06, 1324], min: [497.71, 810]
   };
 
   function r2(x) { return Math.round((x + 1e-9) * 100) / 100; }
@@ -65,7 +65,7 @@
       '<h3>3. Plaća (neobavezno)</h3>' +
       '<p class="bilj">Brzi odabir (neto plaća mjesečno, ožujak 2022. i 2026.):</p>' +
       '<p class="cipovi"><button type="button" class="cip" data-pl="pros">Prosječna</button> <button type="button" class="cip" data-pl="med">Medijalna</button> <button type="button" class="cip" data-pl="min">Minimalna</button></p>' +
-      '<div class="mreza-polja dva">' + polje('pk-pt', 'Neto plaća tada, kn mjesečno', 'inputmode="decimal" maxlength="9"') + polje('pk-ps', 'Neto plaća sada, € mjesečno', 'inputmode="decimal" maxlength="9"') + '</div>' +
+      '<div class="mreza-polja dva">' + polje('pk-pt', 'Neto plaća tada (ožujak 2022.), € mjesečno', 'inputmode="decimal" maxlength="9"') + polje('pk-ps', 'Neto plaća sada, € mjesečno', 'inputmode="decimal" maxlength="9"') + '</div>' +
       '<p class="bilj">Iznosi za 2026. su približni; minimalna neto plaća je naša procjena.</p>' +
       '<p><button type="button" class="gumb" id="pk-gumb">Izračunaj</button></p></div>' +
       '<div id="pk-rez" aria-live="polite"></div>';
@@ -79,7 +79,7 @@
     k.querySelectorAll('[data-pl]').forEach(function (b) {
       b.addEventListener('click', function () {
         var p = PLACE[b.getAttribute('data-pl')];
-        el('pk-pt').value = fmt(p[0], 0).replace(/\./g, ''); el('pk-ps').value = String(p[1]);
+        el('pk-pt').value = fmt(p[0], 2); el('pk-ps').value = fmt(p[1], p[1] % 1 ? 2 : 0).replace(/\./g, '');
       });
     });
     el('pk-gumb').addEventListener('click', izracunajKalk);
@@ -98,7 +98,7 @@
     var n = bij ? cijeli('pk-n', 'niža tarifa', g) : 0;
     var pt = el('pk-pt').value.trim() === '' ? NaN : parseDec(el('pk-pt').value);
     var ps = el('pk-ps').value.trim() === '' ? NaN : parseDec(el('pk-ps').value);
-    if (el('pk-pt').value.trim() !== '' && !(pt > 0 && pt < 1e6)) { g.push('Plaća tada: upišite pozitivan iznos u kunama.'); }
+    if (el('pk-pt').value.trim() !== '' && !(pt > 0 && pt < 1e6)) { g.push('Plaća tada: upišite pozitivan iznos u eurima.'); }
     if (el('pk-ps').value.trim() !== '' && !(ps > 0 && ps < 1e6)) { g.push('Plaća sada: upišite pozitivan iznos u eurima.'); }
     if (!g.length && v + n === 0) { g.push('Potrošnja ne može biti nula.'); }
     var rez = el('pk-rez');
@@ -106,17 +106,21 @@
     var aKn = prijeKn(model, v, n, mj), aEur = r2(aKn / TECAJ), bEur = r2(sadaEur(model, v, n, mj));
     var d = r2(bEur - aEur), pc = aEur > 0 ? d / aEur * 100 : 0;
     zadnji = { prije: aEur, sada: bEur };
-    var h = '<table class="tab-rez kartice-mob"><thead><tr><th>Račun za ' + (mj === 1 ? 'mjesec dana' : 'šest mjeseci') + '</th><th class="d">Iznos</th></tr></thead><tbody>' +
-      '<tr><td>Po cijenama do 31. 3. 2022.</td><td class="d" data-oznaka="Iznos">' + eur(aEur) + ' € <span class="siva">(' + eur(r2(aKn)) + ' kn)</span></td></tr>' +
-      '<tr><td>Po današnjim cijenama</td><td class="d" data-oznaka="Iznos">' + eur(bEur) + ' €</td></tr>' +
-      '<tr class="zb"><td>Razlika</td><td class="d" data-oznaka="Iznos">' + (d >= 0 ? '+' : '') + eur(d) + ' € (' + (pc >= 0 ? '+' : '') + fmt(pc, 1) + ' %)</td></tr>';
-    if (pt > 0) { h += '<tr><td>Udio računa u plaći tada</td><td class="d" data-oznaka="Iznos">' + fmt(aKn / mj / pt * 100, 2) + ' %</td></tr>'; }
-    if (ps > 0) { h += '<tr><td>Udio računa u plaći sada</td><td class="d" data-oznaka="Iznos">' + fmt(bEur / mj / ps * 100, 2) + ' %</td></tr>'; }
+    var raz = mj === 1 ? 'mjesečno' : 'u šest mjeseci';
+    var h = '<table class="tab-rez kartice-mob"><thead><tr><th>Račun ' + (mj === 1 ? 'za mjesec dana' : 'za šest mjeseci') + '</th><th class="d">Prije (do 3/2022.)</th><th class="d">Sada (2026.)</th></tr></thead><tbody>' +
+      '<tr><td>Račun u eurima</td><td class="d" data-oznaka="Prije (do 3/2022.)">' + eur(aEur) + ' €</td><td class="d" data-oznaka="Sada (2026.)">' + eur(bEur) + ' €</td></tr>' +
+      '<tr><td>Račun u kunama</td><td class="d" data-oznaka="Prije (do 3/2022.)">' + eur(r2(aKn)) + ' kn</td><td class="d" data-oznaka="Sada (2026.)">' + eur(r2(bEur * TECAJ)) + ' kn</td></tr>';
+    if (pt > 0 || ps > 0) {
+      h += '<tr><td>Udio računa u plaći' + (mj === 6 ? ' (mjesečni prosjek)' : '') + '</td><td class="d" data-oznaka="Prije (do 3/2022.)">' + (pt > 0 ? fmt(aEur / mj / pt * 100, 2) + ' %' : '–') + '</td><td class="d" data-oznaka="Sada (2026.)">' + (ps > 0 ? fmt(bEur / mj / ps * 100, 2) + ' %' : '–') + '</td></tr>';
+    }
     h += '</tbody></table>';
-    if (pt > 0 && ps > 0) { h += '<p class="bilj">Plaća je od tada ' + (ps * TECAJ / pt >= 1 ? 'porasla' : 'pala') + ' za ' + fmt(Math.abs((ps * TECAJ / pt - 1) * 100), 1) + ' %.</p>'; }
-    if (mj === 6) { h += '<p class="bilj">Za šestomjesečni obračun udio je izračunan na mjesečni prosjek računa. Danas se uračunava prag od 3.000 kWh (<span class="oznaka-nase">naše tumačenje</span>).</p>'; }
-    h += '<p class="bilj">Informativno: bez solidarne naknade, uz PDV 13 %, tečaj 7,5345 kn za 1 €. Stvarni iznos ovisi o Vašem računu, tarifnom modelu i opskrbljivaču.</p>';
+    h += '<p>Razlika ' + (d >= 0 ? '+' : '') + eur(d) + ' € ' + raz + ' (' + (pc >= 0 ? '+' : '') + fmt(pc, 1) + ' %).' +
+      (pt > 0 && ps > 0 ? ' Plaća je od tada ' + (ps / pt >= 1 ? 'porasla' : 'pala') + ' za ' + fmt(Math.abs((ps / pt - 1) * 100), 1) + ' %, pa je udio računa u plaći ' + (ps / pt > bEur / aEur ? 'manji' : (ps / pt < bEur / aEur ? 'veći' : 'isti')) + '.' : '') + '</p>';
+    if (mj === 6) { h += '<p class="bilj">Danas se uračunava prag od 3.000 kWh (<span class="oznaka-nase">naše tumačenje</span>).</p>'; }
+    h += '<p class="bilj">Informativno: bez solidarne naknade, uz PDV 13 %, tečaj 7,5345 kn za 1 €. Cijene: HEP Elektra, univerzalna usluga. Stvarni iznos ovisi o Vašem računu, tarifnom modelu i opskrbljivaču.</p>' +
+      '<p><button type="button" class="gumb gumb-sekundarni" id="pk-upl">Izradi uplatnicu</button></p>';
     rez.innerHTML = h;
+    el('pk-upl').addEventListener('click', function () { el('prije-uplatnica').scrollIntoView({ behavior: 'smooth' }); var i = el('upl-ime'); if (i) { i.focus({ preventScroll: true }); } });
     el('upl-iznos-prije').textContent = eur(aEur); el('upl-iznos-sada').textContent = eur(bEur);
     el('upl-info').hidden = true;
   }
@@ -238,6 +242,16 @@
     if (t && t.getAttribute && t.getAttribute('inputmode') === 'numeric' && t.value.length > 7) { t.value = t.value.slice(0, 7); }
   });
 
+  var pr = el('primjeri');
+  if (pr) {
+    var gumbi = pr.querySelectorAll('[role="tab"]'), ploce = pr.querySelectorAll('[role="tabpanel"]');
+    var odaberi = function (n) {
+      gumbi.forEach(function (g) { g.setAttribute('aria-selected', g.getAttribute('data-pr') === n ? 'true' : 'false'); });
+      ploce.forEach(function (p) { p.hidden = p.id !== 'pr-' + n; });
+    };
+    gumbi.forEach(function (g) { g.addEventListener('click', function () { odaberi(g.getAttribute('data-pr')); }); });
+    pr.classList.add('js'); odaberi('1');
+  }
   var k = el('prije-kalk'), uu = el('prije-uplatnica');
   if (k && uu) { iscrtajKalk(k); iscrtajUpl(uu); }
   window.PrijePoskupljenja = { prijeKn: prijeKn, sadaEur: sadaEur, TECAJ: TECAJ };

@@ -1,7 +1,9 @@
 # Generira sadržaj stranica "Pregled cijena", "Kako smanjiti račun", alata i dopunu "Tumačenja računa".
 # Pokretanje (iz mape projekta):  python3 alati/gen_sadrzaj.py   pa   node build.js
 # Podaci o cijenama: podaci-cijene/nrg_pc_204_DC_EUR_sve_drzave.csv (Eurostat).
-import csv, os
+import csv, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cijene_dodatak
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'izvor', 'sadrzaj')
 
@@ -46,7 +48,8 @@ def bar_svg():
     for i, (n, c, a, b, m) in enumerate(rows):
         y = 14 + i * 34
         o += f'<text x="{L - 10}" y="{y + 17}" text-anchor="end" font-size="14" font-weight="{700 if c in ("HR", "EU") else 400}">{n}</text>'
-        o += f'<rect x="{L}" y="{y}" width="{sx(m) - L:.1f}" height="22" rx="3" fill="{COL[c]}" fill-opacity="{1 if c == "HR" else .38}"/>'
+        kl = {'HR': 'b-hr', 'EU': 'b-eu'}.get(c, 'b-os')
+        o += f'<rect class="{kl}" x="{L}" y="{y}" width="{sx(m) - L:.1f}" height="22" rx="3"/>'
         o += f'<text x="{sx(m) + 8:.1f}" y="{y + 17}" font-size="14" font-weight="700">{f4(m)}</text>'
     xe = sx(eu25)
     o += f'<line x1="{xe:.1f}" y1="6" x2="{xe:.1f}" y2="{Hd - 30}" class="g-os" stroke-dasharray="5 4" stroke-width="1.5"/>'
@@ -62,13 +65,22 @@ def line_svg():
         o += f'<line x1="{L}" y1="{ys(v):.1f}" x2="{Wd - R_}" y2="{ys(v):.1f}" class="g-mreza"/><text x="{L - 8}" y="{ys(v) + 4:.1f}" text-anchor="end" font-size="12" class="g-sivo">{f"{v:.2f}".replace(".", ",")}</text>'
     for i, p in enumerate(PER):
         if p.endswith('S1'): o += f'<text x="{xs(i):.1f}" y="{Hd - 22}" text-anchor="middle" font-size="12" class="g-sivo">{p[:4]}</text>'
+    for n_, pos in ((1, 6.5), (2, 7.5), (3, 8.5), (4, 10.5), (5, 11.67), (6, 12), (7, 13.67), (8, 14)):
+        mx_ = xs(pos)
+        o += f'<line x1="{mx_:.1f}" y1="{T + 18}" x2="{mx_:.1f}" y2="{Hd - B}" class="g-os" stroke-dasharray="3 3" stroke-width="1" opacity=".7"/>'
+        o += f'<circle cx="{mx_:.1f}" cy="{T + 9}" r="8" class="g-marker"/><text x="{mx_:.1f}" y="{T + 13}" text-anchor="middle" font-size="10" font-weight="700" class="g-marker-t">{n_}</text>'
     ends = []
     for naz, en_, code in GEO:
         pts = [(xs(i), ys(g(code, p))) for i, p in enumerate(PER)]
-        w_, dash = (4.6, '') if code == 'HR' else ((2.6, '6 4') if code == 'EU' else (1.8, ''))
-        o += f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="none" stroke="{COL[code]}" stroke-opacity="{1 if code == "HR" else .42}" stroke-width="{w_}" stroke-linejoin="round" stroke-dasharray="{dash}"/>'
+        pl_ = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+        if code == 'HR':
+            o += f'<polyline class="l-hr-rub" points="{pl_}" fill="none" stroke-width="8" stroke-linejoin="round"/>'
+            o += f'<polyline class="l-hr" points="{pl_}" fill="none" stroke-width="4" stroke-linejoin="round"/>'
+            o += f'<circle class="c-hr" cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="6"/>'
+        else:
+            o += f'<polyline class="{"l-eu" if code == "EU" else "l-os"}" points="{pl_}" fill="none" stroke-width="{2.4 if code == "EU" else 1.8}" stroke-linejoin="round"{" stroke-dasharray=\"6 4\"" if code == "EU" else ""}/>'
+            o += f'<circle class="c-os" cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="3"/>'
         ends.append([pts[-1][1], naz, code])
-        o += f'<circle cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="{5.5 if code == "HR" else 3}" fill="{COL[code]}" fill-opacity="{1 if code == "HR" else .5}"/>'
     ends.sort()
     for k_ in range(1, len(ends)):
         if ends[k_][0] - ends[k_ - 1][0] < 14: ends[k_][0] = ends[k_ - 1][0] + 14
@@ -98,9 +110,9 @@ zapisi('cijene-struje', f'''<p>Koliko kućanstva plaćaju struju u Hrvatskoj u o
 
 <h2>Kako su se cijene mijenjale</h2>
 <div class="ploca">{line_svg()}
-<p class="bilj">Polugodišnje cijene, 1. polugodište 2019. – 1. polugodište 2026. Od 2019. do 1. polugodišta 2026. cijena u Hrvatskoj porasla je s {f4(hr19)} na {f4(hr26)} €/kWh (oko {rast_hr} %), a prosjek EU-a s {f4(eu19)} na {f4(eu26)} €/kWh (oko {rast_eu} %).</p></div>
+<p class="bilj">Brojevi 1–8 označavaju odluke iz tablice niže. Polugodišnje cijene, 1. polugodište 2019. – 1. polugodište 2026. Od 2019. do 1. polugodišta 2026. cijena u Hrvatskoj porasla je s {f4(hr19)} na {f4(hr26)} €/kWh (oko {rast_hr} %), a prosjek EU-a s {f4(eu19)} na {f4(eu26)} €/kWh (oko {rast_eu} %).</p></div>
 
-<p class="bilj">Izvor: Eurostat, skup nrg_pc_204 (cijene električne energije za kućanstva, polugodišnji podaci), kategorija potrošnje 2.500–4.999 kWh godišnje, cijene s porezima, u eurima; ažurirano 19. 10. 2026., preuzeto 10. 12. 2026. {ref(20)} Eurostat povremeno ispravlja podatke, a prikazuje i cijene u PPS-u (prilagođene kupovnoj moći), koje se razlikuju od ovdje prikazanih eurskih cijena. Tipično hrvatsko kućanstvo troši manje od ove kategorije.</p>''')
+<p class="bilj">Izvor: Eurostat, skup nrg_pc_204 (cijene električne energije za kućanstva, polugodišnji podaci), kategorija potrošnje 2.500–4.999 kWh godišnje, cijene s porezima, u eurima; ažurirano 19. 10. 2026., preuzeto 10. 12. 2026. {ref(20)} Eurostat povremeno ispravlja podatke, a prikazuje i cijene u PPS-u (prilagođene kupovnoj moći), koje se razlikuju od ovdje prikazanih eurskih cijena. Tipično hrvatsko kućanstvo troši manje od ove kategorije.</p>''' + cijene_dodatak.dodatak(None))
 
 # ======================= KAKO SMANJITI RAČUN =======================
 vt = EN_VT + DIS_VT + PRI_VT; nt = EN_NT + DIS_NT + PRI_NT; pl = EN_JT + DIS_JT + PRI_JT
