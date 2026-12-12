@@ -10,7 +10,7 @@ SVJ = {
 # boje država: (svijetla tema, tamna tema). Hrvatska je puna boja, ostale se crtaju izblijeđeno (prozirnost).
 ZEMLJE = {'HR': ('#0B57D0', '#5a9cf0'), 'SI': ('#E8743B', '#F29A70'), 'AT': ('#8E44AD', '#B586D1'), 'DE': ('#A0522D', '#CE8A64'),
           'HU': ('#D4A017', '#E8C14F'), 'IT': ('#D6457A', '#E67BA3'), 'EU': ('#009E73', '#3DC9A1')}
-BLIJEDO = '.6'
+BLIJEDO = '.42'   # 30 % svjetlije od prijašnjih .6 (.6 x .7)
 for _c, (_s, _t) in ZEMLJE.items():
     if _c == 'HR': continue
     SVJ['l-' + _c] = f'stroke="{_s}" stroke-opacity="{BLIJEDO}"'
@@ -18,7 +18,7 @@ for _c, (_s, _t) in ZEMLJE.items():
     SVJ['b-' + _c] = f'fill="{_s}" fill-opacity="{BLIJEDO}"'
 
 def css_zemlje():
-    o = ''
+    o = ':root { ' + ' '.join(f'--zc-{("hr" if c == "HR" else c)}:{s};' for c, (s, t) in ZEMLJE.items()) + ' }\nhtml[data-tema="tamna"] { ' + ' '.join(f'--zc-{("hr" if c == "HR" else c)}:{t};' for c, (s, t) in ZEMLJE.items()) + ' }\n'
     for c, (s, t) in ZEMLJE.items():
         k = 'hr' if c == 'HR' else c; bl = '' if c == 'HR' else f'opacity:{BLIJEDO};'
         for pre, cvrsto, tam in (('', s, t), ('html[data-tema="tamna"] ', t, t)):

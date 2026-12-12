@@ -97,17 +97,21 @@ def sastavnice():
     o += f'<text x="6" y="{T-8}" font-size="12" class="g-sivo">c/kWh</text></svg>'
     o = boje.inline(o)
     leg = '<div class="legenda">' + ''.join(f'<span><i class="{c}" style="background:{boje.SVJ[c][6:13]}"></i>{t}</span>' for c, t in boje_) + '</div>'
-    tr = ''
-    for geo, y, naz, drugi in stupci:
-        d = rows[(geo, y)]
-        seg = [d['energija_i_opskrba'], d['mreza'], d['porezi_naknade_bez_PDV'] - d['PDV'], d['PDV']]
-        ime = f'<b>HRVATSKA</b> {y}.' if geo == 'HR' else f'{naz} {drugi}'
-        cls = ' hr' if geo == 'HR' else ''
-        tr += (f'<tr><td{" class=\"hr\"" if geo == "HR" else ""}>{ime}</td>'
-               + ''.join(f'<td class="d{cls}" data-oznaka="{n}">{fz(v*100)}</td>' for v, n in zip(seg, ('Energija i opskrba', 'Mrežarina', 'Ostali porezi i naknade', 'PDV')))
-               + f'<td class="d{cls}" data-oznaka="Ukupno"><b>{fz(sum(seg)*100)}</b></td></tr>')
-    tab = ('<details class="tablica"><summary>Prikaži tablicu: sastavnice cijene (c/kWh)</summary><div class="tab-omot"><table class="tab-rez tab-podaci"><thead><tr><th>Država i godina</th><th class="d">Energija i opskrba</th><th class="d">Mrežarina</th><th class="d">Ostali porezi i naknade</th><th class="d">PDV</th><th class="d">Ukupno</th></tr></thead><tbody>'
-           + tr + '</tbody></table></div><p class="bilj">Podaci iz kojih je nastao graf. Ukupno je cijena s porezima i PDV-om.</p></details>')
+    zagl = '<thead><tr><th>Godina</th><th class="d">Energija i opskrba</th><th class="d">Mrežarina</th><th class="d">Ostali porezi i naknade</th><th class="d">PDV</th><th class="d">Ukupno</th></tr></thead>'
+    def redovi(popis, hr):
+        tr = ''
+        for geo, y in popis:
+            d = rows[(geo, y)]
+            seg = [d['energija_i_opskrba'], d['mreza'], d['porezi_naknade_bez_PDV'] - d['PDV'], d['PDV']]
+            cls = ' hr' if hr else ''
+            tr += (f'<tr><td{" class=\"hr\"" if hr else ""}>{y}.</td>'
+                   + ''.join(f'<td class="d{cls}" data-oznaka="{n}">{fz(v*100)}</td>' for v, n in zip(seg, ('Energija i opskrba', 'Mrežarina', 'Ostali porezi i naknade', 'PDV')))
+                   + f'<td class="d{cls}" data-oznaka="Ukupno"><b>{fz(sum(seg)*100)}</b></td></tr>')
+        return tr
+    tab = ('<details class="tablica"><summary>Prikaži tablicu: sastavnice cijene (c/kWh)</summary>'
+           '<p class="tab-naslov"><b>Hrvatska</b></p><div class="tab-omot"><table class="tab-rez tab-podaci">' + zagl + '<tbody>' + redovi([('HR', y) for y in god], True) + '</tbody></table></div>'
+           '<p class="tab-naslov"><b>Prosjek EU-a</b></p><div class="tab-omot"><table class="tab-rez tab-podaci">' + zagl + '<tbody>' + redovi([('EU27', '2025')], False) + '</tbody></table></div>'
+           '<p class="bilj">Podaci iz kojih je nastao graf. Ukupno je cijena s porezima i PDV-om.</p></details>')
     return o, leg, tab
 
 def primjeri_vlade():

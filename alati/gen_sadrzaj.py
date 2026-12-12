@@ -39,7 +39,7 @@ COL = {'HR': '#0B57D0', 'SI': '#009E73', 'AT': '#D55E00', 'DE': '#9B59B6', 'HU':
 
 def c2(x): return f"{x * 100:.2f}".replace(".", ",")
 tabela25 = ''.join(
-    f'<tr class="{"hr-red" if c == "HR" else ""}"><td>{"HRVATSKA" if c == "HR" else n}</td><td class="d" data-oznaka="1. pol. 2025.">{c2(a)}</td><td class="d" data-oznaka="2. pol. 2025.">{c2(b)}</td>'
+    f'<tr class="{"hr-red" if c == "HR" else ""}"><td>{n}</td><td class="d" data-oznaka="1. pol. 2025.">{c2(a)}</td><td class="d" data-oznaka="2. pol. 2025.">{c2(b)}</td>'
     f'<td class="d" data-oznaka="Prosjek 2025."><b>{c2(m)}</b></td><td class="d" data-oznaka="% prosjeka EU-a">{round(m / eu25 * 100)} %</td></tr>'
     for n, c, a, b, m in sorted(tab25, key=lambda t: t[4]))
 
@@ -49,8 +49,8 @@ def bar_svg():
     o = f'<svg class="graf" viewBox="0 0 {Wd} {Hd}" role="img" aria-label="Cijena struje za kućanstva 2025. po državama, stupčasti prikaz">'
     for i, (n, c, a, b, m) in enumerate(rows):
         y = 14 + i * 34
-        o += f'<text x="{L - 10}" y="{y + 17}" text-anchor="end" font-size="14" font-weight="{700 if c in ("HR", "EU") else 400}">{n}</text>'
-        o += f'<rect class="b-{"hr" if c == "HR" else c}" x="{L}" y="{y}" width="{sx(m) - L:.1f}" height="22" rx="3"/>'
+        o += f'<text x="{L - 10}" y="{y + 17}" text-anchor="end" font-size="14" font-weight="{700 if c in ("HR", "EU") else 400}">{"HRVATSKA" if c == "HR" else n}</text>'
+        o += f'<rect class="b-{"hr" if c == "HR" else c}"{" style=\"stroke:none\"" if c == "HR" else ""} x="{L}" y="{y}" width="{sx(m) - L:.1f}" height="22" rx="3"/>'
         o += f'<text x="{sx(m) + 8:.1f}" y="{y + 17}" font-size="14" font-weight="700">{c2(m)}</text>'
     xe = sx(eu25)
     o += f'<line x1="{xe:.1f}" y1="6" x2="{xe:.1f}" y2="{Hd - 30}" class="g-os" stroke-dasharray="5 4" stroke-width="1.5"/>'
@@ -76,17 +76,17 @@ def line_svg():
         pl_ = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
         if code == 'HR':
             o += f'<polyline class="l-hr" points="{pl_}" fill="none" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>'
-            o += f'<circle class="c-hr" cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="6"/>'
+            o += f'<circle class="c-hr" style="stroke:none" cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="6"/>'
         else:
             o += f'<polyline class="l-{code}" points="{pl_}" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>'
             o += f'<circle class="c-{code}" cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="3.5"/>'
-        ends.append([pts[-1][1], naz, code])
+        ends.append([pts[-1][1], 'HRVATSKA' if code == 'HR' else naz, code])
     ends.sort()
     for k_ in range(1, len(ends)):
         if ends[k_][0] - ends[k_ - 1][0] < 14: ends[k_][0] = ends[k_ - 1][0] + 14
     for y, naz, code in ends:
         if code == 'HR':
-            o += f'<text x="{Wd - R_ + 8}" y="{y + 4:.1f}" font-size="13" font-weight="800" style="fill:#0B57D0">{naz}</text>'
+            o += f'<text x="{Wd - R_ + 8}" y="{y + 4:.1f}" font-size="13" font-weight="800" style="fill:var(--zc-hr,#0B57D0)">{naz}</text>'
         else:
             o += f'<text x="{Wd - R_ + 8}" y="{y + 4:.1f}" font-size="13" class="g-sivo">{naz}</text>'
     o += f'<text x="6" y="{T + 6}" font-size="12" class="g-sivo">c/kWh</text></svg>'
@@ -94,12 +94,12 @@ def line_svg():
 
 def legenda_zemalja():
     return '<div class="legenda">' + ''.join(
-        f'<span><i class="d-{"hr" if c == "HR" else c}"></i>{"<b>Hrvatska</b>" if c == "HR" else n}</span>' for n, _, c in GEO) + '</div>'
+        f'<span><i class="d-{"hr" if c == "HR" else c}" style="background:var(--zc-{"hr" if c == "HR" else c},{boje.ZEMLJE[c][0]});{"" if c == "HR" else "opacity:" + boje.BLIJEDO}"></i>{"<b>HRVATSKA</b>" if c == "HR" else n}</span>' for n, _, c in GEO) + '</div>'
 
 def tablica_podataka():
     kodovi = [x for x in GEO]
     th = '<th>Razdoblje</th>' + ''.join(
-        '<th class="d hr">HRVATSKA</th>' if c == 'HR' else f'<th class="d">{n}</th>' for n, _, c in kodovi)
+        '<th class="d hr">Hrvatska</th>' if c == 'HR' else f'<th class="d">{n}</th>' for n, _, c in kodovi)
     tr = ''
     for p in PER:
         tr += f'<tr><td>{p[-1]}. pol. {p[:4]}.</td>' + ''.join(
@@ -113,10 +113,7 @@ rast_hr = round((hr26 / hr19 - 1) * 100); rast_eu = round((eu26 / eu19 - 1) * 10
 hr_udio = round([t for t in tab25 if t[1] == 'HR'][0][4] / eu25 * 100)
 print('HR/EU', hr_udio, 'rast', rast_hr, rast_eu)
 
-zapisi('cijene-struje', f'''<p>Koliko kućanstva plaćaju struju u Hrvatskoj u odnosu na susjede i prosjek Europske unije, te kako su se cijene mijenjale od 2019. Podaci su Eurostatovi, a prikazane su cijene s porezima i PDV-om {ref(20)}.</p>
-
-<h2>Ukupna cijena za kućanstva</h2>
-<p>Prosječna cijena u eurocentima po kWh, sa svim porezima i naknadama, za kućanstva s godišnjom potrošnjom 2.500–5.000 kWh. Za Hrvatsku je to cijena koju kućanstva stvarno plaćaju, dakle već uz Vladine mjere.</p>
+zapisi('cijene-struje', f'''<p>U nastavku je prikazano koliko kućanstva plaćaju struju u Hrvatskoj u odnosu na odabrane europske države i prosjek Europske unije, te kako su se cijene mijenjale od 2019. Podaci su službeni, preuzeti sa stranica Eurostata. Prikazane su prosječne cijene u eurocentima po kWh, sa svim porezima i naknadama, za kućanstva s godišnjom potrošnjom 2.500–5.000 kWh. Za Hrvatsku je to cijena koju kućanstva stvarno plaćaju, dakle već uz Vladine mjere {ref(20)}.</p>
 
 ''' + cijene_dodatak.sastavnice_blok() + f'''
 <h2>Kako su se cijene mijenjale</h2>

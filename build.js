@@ -8,6 +8,8 @@ const IZVOR = path.join(__dirname, 'izvor');
 const JAVNO = path.join(__dirname, 'public');
 const cfg = JSON.parse(fs.readFileSync(path.join(IZVOR, 'stranice.json'), 'utf8'));
 const citaj = (...p) => fs.readFileSync(path.join(IZVOR, ...p), 'utf8').trim();
+const crypto = require('crypto');
+const hashDat = (f) => { try { return crypto.createHash('md5').update(fs.readFileSync(path.join(JAVNO, f))).digest('hex').slice(0, 8); } catch (e) { return cfg.datum; } };
 const predlozak = citaj('predlozak.html');
 const simboli = citaj('simboli.html');
 
@@ -39,13 +41,13 @@ function slozi(p) {
     .replace(/{{OPIS}}/g, esc(p.opis))
     .replace(/{{URL}}/g, url)
     .replace(/{{SLIKA}}/g, cfg.domena + cfg.slika)
-    .replace('{{VERZIJA}}', cfg.datum + '-23')
+    .replace('{{VERZIJA}}', hashDat('style.css')).replace('{{VJS}}', hashDat('script.js'))
     .replace('{{GLAVA}}', p.glava || '')
     .replace('{{SIMBOLI}}', simboli)
     .replace('{{IZBORNIK}}', izbornik)
     .replace('{{IZBORNIK_SAVJETI}}', mi(cfg.savjeti))
     .replace('{{IZBORNIK_ALATI}}', ['        <a href="/placamo-li-skupo-struju/#prije-kalk">Račun prije poskupljenja (kalkulator)</a>', mi(cfg.alati), '        <a href="/sastavi-prigovor/">Sastavi prigovor</a>'].join('\n'))
-    .replace('{{SKRIPTE}}', (p.skripte || []).map((x) => '\n<script src="' + x + '?v=' + cfg.datum + '-20"></script>').join(''))
+    .replace('{{SKRIPTE}}', (p.skripte || []).map((x) => '\n<script src="' + x + '?v=' + hashDat(x.replace(/^\//, '')) + '"></script>').join(''))
     .replace('{{ISPIS}}', p.ispis ? '\n<div id="ispis" class="samo-ispis"></div>' : '')
     .replace('{{SADRZAJ}}', () => p.sadrzaj)
     .replace(/{{PROVJERA}}/g, cfg.provjera);
