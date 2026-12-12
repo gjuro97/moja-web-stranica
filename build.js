@@ -68,27 +68,24 @@ const rezultati = '<div class="kartice" id="rezultati" hidden>' + sveStavke.map(
 
 // Blok "Alati i savjeti" na početnoj
 const alatiBlok = '<section id="alati-i-savjeti" class="blok"><div class="omot"><h2>Alati i savjeti</h2>' +
-  '<p class="podnaslov">Izračunajte račun, usporedite tarifne modele i saznajte kako smanjiti potrošnju.</p>' +
-  '<div class="kartice kartice-alati">' + cfg.pocetna_blok.map(([slug, naslov, opis, klasa, sidro]) => {
-    const t = sveStavke.find((x) => x.slug === slug);
-    return '<a class="kartica' + (klasa ? ' ' + klasa : '') + '" href="' + putanja(slug) + (sidro || '') + '"><span class="ikona-krug">' + ikonaSvg(t.ikona) +
+  '<p class="podnaslov">Izračunajte račun, usporedite tarifne modele, saznajte kako smanjiti potrošnju i sastavite prigovor.</p>' +
+  '<div class="kartice kartice-alati">' + cfg.pocetna_blok.map(([slug, naslov, opis, klasa, sidro, ikona]) => {
+    const t = sveStavke.find((x) => x.slug === slug) || {};
+    return '<a class="kartica' + (klasa ? ' ' + klasa : '') + '" href="' + putanja(slug) + (sidro || '') + '"><span class="ikona-krug">' + ikonaSvg(ikona || t.ikona) +
       '</span><span class="kartica-tekst"><strong>' + naslov + '</strong><span>' + opis + '</span></span></a>';
   }).join('') + '</div></div></section>';
 
 // Početna
-const popis = '<section id="teme" class="blok blok-bijeli"><div class="omot"><h2>Problemi i upute</h2>' +
-  '<p class="podnaslov">Svaka tema ima svoju stranicu s propisima, praktičnim savjetima i izvorima.</p>' +
-  popisTema(cfg.teme.map((t) => t.slug)) + '</div></section>';
 stranice.push({
   slug: '', title: cfg.pocetna.title, opis: cfg.pocetna.opis, glava: preusmjerenje,
-  sadrzaj: [citaj('pocetna-uvod.html'), citaj('pocetna-koraci.html'), citaj('pocetna-kartice.html').replace('{{REZULTATI}}', () => rezultati), alatiBlok, citaj('pocetna-rokovi.html'), popis].join('\n\n')
+  sadrzaj: [citaj('pocetna-uvod.html'), citaj('pocetna-koraci.html'), citaj('pocetna-kartice.html').replace('{{REZULTATI}}', () => rezultati), alatiBlok, citaj('pocetna-rokovi.html')].join('\n\n')
 });
 
 // Teme
 for (const t of cfg.teme) {
   const sadrzaj =
     '<section class="blok"><div class="omot">\n' +
-    '<nav class="staza" aria-label="Staza"><a href="/">Početna</a> <span>›</span> <a href="/#teme">Problemi i upute</a> <span>›</span> <span>' + t.kratko + '</span></nav>\n' +
+    '<nav class="staza" aria-label="Staza"><a href="/">Početna</a> <span>›</span> <a href="/#problemi">Problemi i upute</a> <span>›</span> <span>' + t.kratko + '</span></nav>\n' +
     '<h1 class="naslov-teme"><span class="ikona-krug">' + ikonaSvg(t.ikona) + '</span>' + t.naslov + '</h1>\n' +
     '<div class="sadrzaj stranica-teme">\n<p class="datum">' + ikonaSvg('i-cal') + ' Zadnja provjera propisa: {{PROVJERA}}</p>\n' + citaj('sadrzaj', t.slug + '.html') + '\n</div>\n' +
     '<h2 class="povezano-naslov">Povezano</h2>\n' + popisTema(t.srodno) + '\n</div></section>';

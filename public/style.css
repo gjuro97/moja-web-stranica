@@ -654,7 +654,6 @@ html[data-tema="tamna"] .kartica-usp { background:var(--povrsina); }
   #upl-ispis, #upl-ispis * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 }
 
-.kartice.kartice-alati .kartica.siroka { grid-column:1 / -1; border-left:4px solid var(--plava); }
 
 /* ===== Grafovi: Hrvatska puna boja, ostale države izblijeđene (obje teme) ===== */
 :root { --zc-hr:#0B57D0; --zc-SI:#E8743B; --zc-AT:#8E44AD; --zc-DE:#A0522D; --zc-HU:#D4A017; --zc-IT:#D6457A; --zc-EU:#009E73; }
@@ -769,7 +768,12 @@ html[data-tema="tamna"] .trk-t { background:#2a3b4d; } html[data-tema="tamna"] .
 
 .logo-naziv { white-space:nowrap; }
 .tab-naslov { margin:.9rem 0 .2rem; }
-#kartice-osnovne .kartica.siroka { grid-column:1 / -1; border-left:4px solid var(--plava); }
 @media (min-width:640px) and (max-width:839px) { .logo-podnaslov { display:none; } }
 .tab-rez.tab-drzave th, .tab-rez.tab-drzave td { white-space:normal; }
 @media (max-width:480px) { .tab-rez.tab-drzave th, .tab-rez.tab-drzave td { padding:.55rem .5rem; font-size:.95rem; } }
+/* Početna: kartice u redovima; zadnji nepotpuni red je centriran */
+#kartice-osnovne, .kartice.kartice-alati { display:flex; flex-wrap:wrap; justify-content:center; gap:.75rem; }
+#kartice-osnovne[hidden] { display:none; }
+#kartice-osnovne > .kartica, .kartice.kartice-alati > .kartica { flex:0 0 100%; max-width:100%; box-sizing:border-box; }
+@media (min-width:640px) { #kartice-osnovne > .kartica, .kartice.kartice-alati > .kartica { flex-basis:calc((100% - .75rem) / 2); max-width:calc((100% - .75rem) / 2); } }
+@media (min-width:900px) { #kartice-osnovne > .kartica { flex-basis:calc((100% - 1.5rem) / 3); max-width:calc((100% - 1.5rem) / 3); } }

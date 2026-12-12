@@ -268,8 +268,16 @@
       "placamo-li-skupo-struju",
       "Nekad i sad",
       "Račun po staroj cijeni.",
-      "siroka",
+      "",
       "#prije-kalk"
+    ],
+    [
+      "sastavi-prigovor",
+      "Sastavi prigovor",
+      "Generator teksta prigovora na račun.",
+      "",
+      "",
+      "i-send"
     ]
   ]
 }

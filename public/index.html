@@ -31,7 +31,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script>(function(){try{var t=localStorage.getItem("tema");if(t!=="tamna"&&t!=="svijetla"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"tamna":"svijetla";}document.documentElement.setAttribute("data-tema",t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="/style.css?v=13a11c88">
+  <link rel="stylesheet" href="/style.css?v=e1a74db3">
   <script>(function(){var m={"t-racun":"/naglo-povecanje-racuna/","t-naknadni":"/velika-doplata/","t-procjene":"/procijenjena-potrosnja/","t-brojilo":"/neispravno-brojilo/","t-zamjena":"/zamjena-brojila/","t-ocitanje":"/dostava-ocitanja/","t-prigovor":"/podnosenje-prigovora/","t-racun-citanje":"/tumacenje-racuna/","generator":"/sastavi-prigovor/","kontakt":"/kontakt/","o-autoru":"/o-autoru/","izvori":"/izvori/"};var h=location.hash.replace("#","");if(!h)return;if(m[h]){location.replace(m[h]);return;}if(/^iz\d+$/.test(h)){location.replace("/izvori/#"+h);}})();</script>
 </head>
 <body>
@@ -122,10 +122,6 @@
       <p class="oznaka"><svg class="ikona" aria-hidden="true"><use href="#i-shield"/></svg> Neovisni informativni vodič za korisnike električne energije</p>
       <h1>Račun za struju ne mora biti nejasan.</h1>
       <p class="hero-pod">Provjerite obračun, razumijte podatke s brojila te saznajte kada i kako podnijeti prigovor.</p>
-      <div class="hero-gumbi">
-        <a class="gumb gumb-svijetli" href="#problemi">Pronađite odgovor na svoj problem</a>
-        <a class="gumb gumb-obrub" href="/placamo-li-skupo-struju/#prije-kalk">Koliki bi bio moj račun prije poskupljenja?</a>
-      </div>
     </div>
   </section>
 
@@ -177,15 +173,23 @@
           <span class="ikona-krug"><svg class="ikona" aria-hidden="true"><use href="#i-doc"/></svg></span>
           <span class="kartica-tekst"><strong>Podnošenje prigovora</strong><span>Trebam pomoć oko postupka.</span></span>
         </a>
-        <a class="kartica siroka" href="/placamo-li-skupo-struju/#udio-u-placi">
+        <a class="kartica" href="/tumacenje-racuna/">
+          <span class="ikona-krug"><svg class="ikona" aria-hidden="true"><use href="#i-receipt"/></svg></span>
+          <span class="kartica-tekst"><strong>Tumačenje računa</strong><span>Ne razumijem stavke na računu.</span></span>
+        </a>
+        <a class="kartica" href="/placamo-li-skupo-struju/#udio-u-placi">
           <span class="ikona-krug"><svg class="ikona" aria-hidden="true"><use href="#i-scale"/></svg></span>
-          <span class="kartica-tekst"><strong>Skupa struja, mala plaća</strong><span>Koliki dio plaće odlazi na račun za struju.</span></span>
+          <span class="kartica-tekst"><strong>Poskupljenje struje</strong><span>Koliki dio plaće odlazi na račun za struju.</span></span>
+        </a>
+        <a class="kartica" href="/dostava-ocitanja/">
+          <span class="ikona-krug"><svg class="ikona" aria-hidden="true"><use href="#i-clock"/></svg></span>
+          <span class="kartica-tekst"><strong>Dostava očitanja</strong><span>Kako očitati brojilo i dostaviti stanje.</span></span>
         </a>
       </div>
     </div>
   </section>
 
-<section id="alati-i-savjeti" class="blok"><div class="omot"><h2>Alati i savjeti</h2><p class="podnaslov">Izračunajte račun, usporedite tarifne modele i saznajte kako smanjiti potrošnju.</p><div class="kartice kartice-alati"><a class="kartica" href="/informativni-izracun/"><span class="ikona-krug"><svg class="ikona" aria-hidden="true"><use href="#i-gauge"/></svg></span><span class="kartica-tekst"><strong>Informativni izračun</strong><span>Procijenite iznos računa prema stanju brojila ili potrošnji.</span></span></a><a class="kartica" href="/bijeli-ili-plavi-model/"><span class="ikona-krug"><svg class="ikona" aria-hidden="true"><use href="#i-scale"/></svg></span><span class="kartica-tekst"><strong>Usporedba tarifnih modela</strong><span>Isplati li Vam se promijeniti tarifni model?</span></span></a><a class="kartica" href="/kako-smanjiti-racun/"><span class="ikona-krug"><svg class="ikona" aria-hidden="true"><use href="#i-bulb"/></svg></span><span class="kartica-tekst"><strong>Kako smanjiti račun</strong><span>Provjerene mjere i savjeti.</span></span></a><a class="kartica" href="/cijene-struje/"><span class="ikona-krug"><svg class="ikona" aria-hidden="true"><use href="#i-chart"/></svg></span><span class="kartica-tekst"><strong>Pregled cijena</strong><span>Cijene struje kroz godine i u usporedbi s EU-om.</span></span></a><a class="kartica siroka" href="/placamo-li-skupo-struju/#prije-kalk"><span class="ikona-krug"><svg class="ikona" aria-hidden="true"><use href="#i-scale"/></svg></span><span class="kartica-tekst"><strong>Nekad i sad</strong><span>Račun po staroj cijeni.</span></span></a></div></div></section>
+<section id="alati-i-savjeti" class="blok"><div class="omot"><h2>Alati i savjeti</h2><p class="podnaslov">Izračunajte račun, usporedite tarifne modele, saznajte kako smanjiti potrošnju i sastavite prigovor.</p><div class="kartice kartice-alati"><a class="kartica" href="/informativni-izracun/"><span class="ikona-krug"><svg class="ikona" aria-hidden="true"><use href="#i-gauge"/></svg></span><span class="kartica-tekst"><strong>Informativni izračun</strong><span>Procijenite iznos računa prema stanju brojila ili potrošnji.</span></span></a><a class="kartica" href="/bijeli-ili-plavi-model/"><span class="ikona-krug"><svg class="ikona" aria-hidden="true"><use href="#i-scale"/></svg></span><span class="kartica-tekst"><strong>Usporedba tarifnih modela</strong><span>Isplati li Vam se promijeniti tarifni model?</span></span></a><a class="kartica" href="/kako-smanjiti-racun/"><span class="ikona-krug"><svg class="ikona" aria-hidden="true"><use href="#i-bulb"/></svg></span><span class="kartica-tekst"><strong>Kako smanjiti račun</strong><span>Provjerene mjere i savjeti.</span></span></a><a class="kartica" href="/cijene-struje/"><span class="ikona-krug"><svg class="ikona" aria-hidden="true"><use href="#i-chart"/></svg></span><span class="kartica-tekst"><strong>Pregled cijena</strong><span>Cijene struje kroz godine i u usporedbi s EU-om.</span></span></a><a class="kartica" href="/placamo-li-skupo-struju/#prije-kalk"><span class="ikona-krug"><svg class="ikona" aria-hidden="true"><use href="#i-scale"/></svg></span><span class="kartica-tekst"><strong>Nekad i sad</strong><span>Račun po staroj cijeni.</span></span></a><a class="kartica" href="/sastavi-prigovor/"><span class="ikona-krug"><svg class="ikona" aria-hidden="true"><use href="#i-send"/></svg></span><span class="kartica-tekst"><strong>Sastavi prigovor</strong><span>Generator teksta prigovora na račun.</span></span></a></div></div></section>
 
 <section class="blok blok-bijeli" aria-labelledby="rokovi-naslov">
     <div class="omot">
@@ -217,8 +221,6 @@
       <p class="mala datum-provjere"><svg class="ikona" aria-hidden="true"><use href="#i-cal"/></svg> Zadnja provjera propisa: 10. 12. 2026.</p>
     </div>
   </section>
-
-<section id="teme" class="blok blok-bijeli"><div class="omot"><h2>Problemi i upute</h2><p class="podnaslov">Svaka tema ima svoju stranicu s propisima, praktičnim savjetima i izvorima.</p><div class="tema-lista"><a class="tema-link" href="/naglo-povecanje-racuna/"><span class="ikona-krug mali"><svg class="ikona" aria-hidden="true"><use href="#i-trend"/></svg></span><span class="naslov">Naglo povećanje računa</span><svg class="ikona" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="tema-link" href="/velika-doplata/"><span class="ikona-krug mali"><svg class="ikona" aria-hidden="true"><use href="#i-euro"/></svg></span><span class="naslov">Velika doplata na računu</span><svg class="ikona" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="tema-link" href="/procijenjena-potrosnja/"><span class="ikona-krug mali"><svg class="ikona" aria-hidden="true"><use href="#i-chart"/></svg></span><span class="naslov">Procijenjena potrošnja</span><svg class="ikona" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="tema-link" href="/neispravno-brojilo/"><span class="ikona-krug mali"><svg class="ikona" aria-hidden="true"><use href="#i-gauge"/></svg></span><span class="naslov">Sumnja u neispravnost brojila</span><svg class="ikona" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="tema-link" href="/zamjena-brojila/"><span class="ikona-krug mali"><svg class="ikona" aria-hidden="true"><use href="#i-swap"/></svg></span><span class="naslov">Zamjena brojila</span><svg class="ikona" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="tema-link" href="/dostava-ocitanja/"><span class="ikona-krug mali"><svg class="ikona" aria-hidden="true"><use href="#i-gauge"/></svg></span><span class="naslov">Kako dostaviti očitanje brojila</span><svg class="ikona" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="tema-link" href="/podnosenje-prigovora/"><span class="ikona-krug mali"><svg class="ikona" aria-hidden="true"><use href="#i-doc"/></svg></span><span class="naslov">Podnošenje prigovora</span><svg class="ikona" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="tema-link" href="/tumacenje-racuna/"><span class="ikona-krug mali"><svg class="ikona" aria-hidden="true"><use href="#i-receipt"/></svg></span><span class="naslov">Tumačenje računa</span><svg class="ikona" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div></section>
 </main>
 
 <footer class="footer">
