@@ -76,8 +76,13 @@ const alatiBlok = '<section id="alati-i-savjeti" class="blok"><div class="omot">
   }).join('') + '</div></div></section>';
 
 // Početna
+// Oznaka za Google: naziv stranice (prikazuje se uz adresu u rezultatima pretrage), samo na početnoj
+const nazivSjedistaOznaka = '\n  <script type="application/ld+json">' + JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'WebSite', name: cfg.nazivSjedista,
+  alternateName: [cfg.nazivSjedista + ' – vodič za građane', 'racunzastruju.com.hr'], url: cfg.domena + '/'
+}) + '</script>';
 stranice.push({
-  slug: '', title: cfg.pocetna.title, opis: cfg.pocetna.opis, glava: preusmjerenje,
+  slug: '', title: cfg.pocetna.title, opis: cfg.pocetna.opis, glava: preusmjerenje + nazivSjedistaOznaka,
   sadrzaj: [citaj('pocetna-uvod.html'), citaj('pocetna-koraci.html'), citaj('pocetna-kartice.html').replace('{{REZULTATI}}', () => rezultati), alatiBlok, citaj('pocetna-rokovi.html')].join('\n\n')
 });
 
