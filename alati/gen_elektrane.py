@@ -12,12 +12,23 @@ piši('elektrana-koji-obracun', f'''
 <h4>{ik("i-info")} Zašto je ovo prvi korak?</h4>
 <p>Kućanstva sa sunčanom elektranom ne obračunavaju se sva na isti način. Koji se obračun primjenjuje ovisi o tome <strong>kada ste podnijeli zahtjev za priključenje</strong> i <strong>kakav ugovor imate s opskrbljivačem</strong>. Dok ne znate u kojoj ste skupini, ne možete provjeriti je li račun ispravan.</p>
 
+<div class="kutija savjet" id="brzo">
+  <h4>{ik("i-check")} Brzo prepoznajte svoju skupinu</h4>
+  <ul class="brzo-popis">
+    <li><a href="#skupina-1">Imate potvrdu o trajnom pogonu i obračun po ranijim pravilima</a> → skupina 1</li>
+    <li><a href="#skupina-2">Zahtjev za provjeru mogućnosti priključenja predan do 31. 12. 2025. i imate obavijest o mogućnosti priključenja</a> → skupina 2</li>
+    <li><a href="#skupina-3">Zahtjev predan od 1. 1. 2026.</a> → skupina 3</li>
+    <li><a href="/vrijednost-predane-energije/#primjer">Tek planirate ugradnju</a> → primjenjivat će se pravila skupine 3</li>
+  </ul>
+  <p class="mala">Bitan je datum zahtjeva i obavijesti o mogućnosti priključenja, a ne datum ugradnje panela [[32]], čl. 51. st. 21.</p>
+</div>
+
 <div class="kutija propis">
   <h4>{ik("i-book")} Tri skupine kućanstava</h4>
   <ul class="ikonice">
-    <li>{ik("i-clock")}<span><strong>1. Elektrana priključena po ranijim pravilima.</strong> Kupci koji su već ostvarili pravo na obračun po ranijem čl. 51. zadržavaju ta pravila <strong>10 godina od datuma potvrde o trajnom pogonu</strong> [[32]], čl. 18. st. 2. Po ranijem tekstu zakona opskrbljivač kućanstvu izdaje račun za <strong>razliku između preuzete i predane energije po pojedinoj tarifi</strong> [[33]], čl. 51.</span></li>
-    <li>{ik("i-cal")}<span><strong>2. Zahtjev predan do 31. 12. 2025.</strong> Kućanstva koja su do 31. 12. 2025. podnijela uredan zahtjev za provjeru mogućnosti priključenja i dobila obavijest operatora o mogućnosti priključenja plaćaju energiju, mrežarinu, naknade i poreze na <strong>razliku preuzete i predane energije po tarifi</strong>. Ako u obračunskom razdoblju u nekoj tarifi predaju više nego što preuzmu, višak se otkupljuje po <strong>0,8 × cijena preuzete energije</strong> u toj tarifi [[32]], čl. 51. st. 21.</span></li>
-    <li>{ik("i-sun")}<span><strong>3. Novi priključci.</strong> Račun se plaća za svu preuzetu energiju, a opskrbljivač ga <strong>svaki mjesec umanjuje</strong> za vrijednost energije koju ste predali u mrežu [[32]], čl. 51. st. 5.–11. Obrazloženje zakona to naziva <strong>neto-obračunom</strong> i navodi da se mrežarina više ne umanjuje za predanu energiju [[34]]. Kako se računa vrijednost predane energije, pogledajte u temi <a href="/vrijednost-predane-energije/" class="ref">Vrijednost predane energije</a>.</span></li>
+    <li id="skupina-1">{ik("i-clock")}<span><strong>1. Elektrana priključena po ranijim pravilima.</strong> Kupci koji su već ostvarili pravo na obračun po ranijem čl. 51. zadržavaju ta pravila <strong>10 godina od datuma potvrde o trajnom pogonu</strong> [[32]], čl. 18. st. 2. Po ranijem tekstu zakona opskrbljivač kućanstvu izdaje račun za <strong>razliku između preuzete i predane energije po pojedinoj tarifi</strong> [[33]], čl. 51.</span></li>
+    <li id="skupina-2">{ik("i-cal")}<span><strong>2. Zahtjev predan do 31. 12. 2025.</strong> Kućanstva koja su do 31. 12. 2025. podnijela uredan zahtjev za provjeru mogućnosti priključenja i dobila obavijest operatora o mogućnosti priključenja plaćaju energiju, mrežarinu, naknade i poreze na <strong>razliku preuzete i predane energije po tarifi</strong>. Ako u obračunskom razdoblju u nekoj tarifi predaju više nego što preuzmu, višak se otkupljuje po <strong>0,8 × cijena preuzete energije</strong> u toj tarifi [[32]], čl. 51. st. 21.</span></li>
+    <li id="skupina-3">{ik("i-sun")}<span><strong>3. Novi priključci.</strong> Zahtjev za provjeru mogućnosti priključenja predan od 1. 1. 2026. Račun se plaća za svu preuzetu energiju, a opskrbljivač ga <strong>svaki mjesec umanjuje</strong> za vrijednost energije koju ste predali u mrežu [[32]], čl. 51. st. 5.–11.; [[37]] Obrazloženje zakona to naziva <strong>neto-obračunom</strong> i navodi da se mrežarina više ne umanjuje za predanu energiju [[34]]. Kako se računa vrijednost predane energije, pogledajte u temi <a href="/vrijednost-predane-energije/" class="ref">Vrijednost predane energije</a>.</span></li>
   </ul>
 </div>
 
@@ -56,7 +67,20 @@ piši('elektrana-koji-obracun', f'''
 # 2. Kako čitati račun
 piši('racun-sa-suncanom-elektranom', f'''
 <h4>{ik("i-info")} Što je drugačije?</h4>
-<p>Brojilo kupca s elektranom mjeri energiju u oba smjera: <strong>preuzetu</strong> iz mreže (kad elektrana ne proizvodi dovoljno, npr. noću) i <strong>predanu</strong> u mrežu (kad elektrana proizvodi više nego što kuća troši). Energija koju elektrana proizvede i kuća odmah potroši ne prolazi kroz brojilo prema mreži i ne vidi se na računu. Ostale stavke računa iste su kao kod svakog kućanstva (tema <a href="/tumacenje-racuna/" class="ref">Tumačenje računa</a>).</p>
+<p>Brojilo kupca s elektranom mjeri energiju u oba smjera: <strong>preuzetu</strong> iz mreže (kad elektrana ne proizvodi dovoljno, npr. noću) i <strong>predanu</strong> u mrežu (kad elektrana proizvodi više nego što kuća troši). Energija koju elektrana proizvede i kuća odmah potroši ne prolazi kroz brojilo prema mreži i ne vidi se na računu. Na tu energiju zato ne plaćate ni energiju ni mrežarinu; zakon i izričito propisuje da se za energiju za vlastitu potrošnju mrežne naknade ne obračunavaju [[32]], čl. 51. Ostale stavke računa iste su kao kod svakog kućanstva (tema <a href="/tumacenje-racuna/" class="ref">Tumačenje računa</a>).</p>
+
+<div class="kutija upozorenje" id="zasto-placam">
+  <h4>{ik("i-warn")} Zašto plaćate račun iako elektrana proizvodi više nego što trošite?</h4>
+  <p>Kod novih priključaka (skupina 3 u temi <a href="/elektrana-koji-obracun/#skupina-3" class="ref">Koji obračun imate?</a>) to je očekivano, iz pet razloga:</p>
+  <ol>
+    <li><strong>Mrežarina se plaća na svu preuzetu energiju</strong> i ne umanjuje se za predanu [[34]].</li>
+    <li><strong>Predani kWh vrijedi manje od kupljenog.</strong> Vrednuje se samo cijena energije (0,9 × PKC ili kSO × PKC), bez mrežarine i naknada koje plaćate na kupljeni kWh [[32]], čl. 51. st. 5. i 7. Primjer: <a href="/vrijednost-predane-energije/#primjer" class="ref">Vrijednost predane energije</a>.</li>
+    <li><strong>Umanjenje ima gornju granicu.</strong> Ako u mjesecu predate više nego što preuzmete, umanjenje ne može biti veće od vrijednosti preuzete energije [[32]], čl. 51. st. 5. i 7. <span class="oznaka-nase">naš izračun prema formuli</span></li>
+    <li><strong>Obračun je mjesečni.</strong> Ljeti elektrana preda više nego što kuća preuzme, a zimi je obrnuto. Prema formuli ljetni višak ne smanjuje zimske račune [[32]], čl. 51. st. 11. <span class="oznaka-nase">naš izračun prema formuli</span> Opskrbljivač vam smije ponuditi i povoljnije uvjete [[32]], čl. 51.</li>
+    <li><strong>Mjesečne naknade plaćaju se uvijek:</strong> opskrbna naknada i naknada za mjernu uslugu, bez obzira na potrošnju [[17]].</li>
+  </ol>
+  <p class="mala">Izračunajte svoj slučaj: <a href="/informativni-izracun/#elektrana">Informativni izračun, kartica „Sunčana elektrana”</a>.</p>
+</div>
 
 <div class="kutija propis">
   <h4>{ik("i-book")} Što morate pronaći na računu</h4>
@@ -76,6 +100,11 @@ piši('racun-sa-suncanom-elektranom', f'''
     <li>Kod novih priključaka provjerite umanjenje: predana energija × cijena iz formule (tema <a href="/vrijednost-predane-energije/" class="ref">Vrijednost predane energije</a>).</li>
     <li>Provjerite je li mrežarina obračunata na količinu koja odgovara vašoj skupini.</li>
   </ol>
+</div>
+
+<div class="kutija neovisnost" id="inverter">
+  <h4>{ik("i-info")} Zašto se podaci invertera ne poklapaju s računom?</h4>
+  <p>Inverter (ili aplikacija elektrane) pokazuje koliko je elektrana <strong>proizvela</strong>. Brojilo bilježi samo energiju koja prođe kroz priključak: <strong>predanu</strong> u mrežu i <strong>preuzetu</strong> iz mreže. Razlika između proizvedene i predane energije je ono što je kuća potrošila odmah. Zato je proizvodnja s invertera uvijek veća od predane energije na računu i to samo po sebi nije pogreška. Za provjeru računa uspoređujte račun sa stanjima na brojilu, ne s inverterom.</p>
 </div>
 
 <div class="kutija upozorenje">
@@ -110,7 +139,7 @@ piši('vrijednost-predane-energije', f'''
   </ul>
 </div>
 
-<div class="kutija savjet">
+<div class="kutija savjet" id="primjer">
   <h4>{ik("i-bulb")} Primjer (plavi model, cijene bez PDV-a)</h4>
   <p>Cijena energije za kućanstva od 1. 10. 2026.: 0,091324 €/kWh [[12]]. Mrežarina u jednotarifnom modelu (distribucija + prijenos): 0,052324 €/kWh [[17]]. U mjesecu je preuzeto <strong>300 kWh</strong>, a predano <strong>200 kWh</strong>. Za vlastitu proizvodnju faktor je 0,9, a za samoopskrbu kSO = 1.</p>
   <div class="tab-omot"><table class="tab-rez">
@@ -124,6 +153,14 @@ piši('vrijednost-predane-energije', f'''
   <p class="mala">Naš informativni izračun, bez opskrbne naknade, naknade za mjernu uslugu, OIE i solidarne naknade te PDV-a. Za usporedbu: u prijelaznoj skupini plaćala bi se energija i mrežarina samo na razliku od 100 kWh, tj. {e(100*(P+MR))} [[32]], čl. 51. st. 21. Kako se PDV primjenjuje na umanjenje, provjerite na svom računu.</p>
 </div>
 
+<div class="kutija propis" id="prijenos-viska">
+  <h4>{ik("i-book")} Prenosi li se višak u sljedeći mjesec?</h4>
+  <ul class="ikonice">
+    <li>{ik("i-sun")}<span><strong>Skupina 3 (novi priključci):</strong> obračunsko razdoblje je jedan kalendarski mjesec [[32]], čl. 51. st. 11.; [[37]]. Prema formuli umanjenje u mjesecu ne može biti veće od vrijednosti energije preuzete u tom mjesecu, pa novčani višak koji bi se prenio u sljedeći mjesec ne nastaje <span class="oznaka-nase">naš izračun prema formuli</span>.</span></li>
+    <li>{ik("i-cal")}<span><strong>Skupina 2 (prijelazna):</strong> višak u pojedinoj tarifi otkupljuje se po 0,8 × cijena preuzete energije [[32]], čl. 51. st. 21.; [[37]]. HEP Opskrba u svojim uvjetima za kućanstva navodi da vrijednost viška bilježi kao preplatu, odbija je od računa, a ono što preostane prenosi na buduća obračunska razdoblja [[38]]. Kod drugog opskrbljivača provjerite njegove uvjete.</span></li>
+  </ul>
+</div>
+
 <div class="kutija upozorenje">
   <h4>{ik("i-warn")} Važno je znati</h4>
   <ul>
@@ -134,7 +171,8 @@ piši('vrijednost-predane-energije', f'''
 
 <div class="dokumenti">
   <span class="dokumenti-naslov">{ik("i-doc")} Nastavite</span>
-  {cip("/racun-sa-suncanom-elektranom/", "Kako čitati račun s elektranom")}
+  {cip("/informativni-izracun/#elektrana", "Izračunajte svoj račun")}
+  {cip("/racun-sa-suncanom-elektranom/#zasto-placam", "Zašto plaćam iako proizvodim više?")}
   {cip("/elektrana-pogreske-na-racunu/", "Pogreške i prigovor")}
 </div>
 ''')
@@ -158,6 +196,8 @@ piši('elektrana-pogreske-na-racunu', f'''
   <h4>{ik("i-bulb")} Kome se obratiti</h4>
   <ul>
     <li><strong>Količina predane ili preuzete energije je kriva</strong> (ne odgovara brojilu): to su mjerni podaci koje opskrbljivaču dostavlja operator distribucijskog sustava (HEP ODS) [[32]], čl. 51.</li>
+    <li><strong>Višak otkupljuje otkupljivač, a ne vaš opskrbljivač:</strong> zakon dopušta da povremeni višak otkupi opskrbljivač ili otkupljivač s kojim imate ugovor [[32]], čl. 2. Tada se za obračun i isplatu otkupa obraćate otkupljivaču, prema ugovoru o otkupu. Za račun za preuzetu energiju i dalje je nadležan opskrbljivač.</li>
+    <li><strong>Problem s priključenjem elektrane</strong> (obavijest o mogućnosti priključenja, potvrda za trajni pogon): nadležan je HEP ODS, koji izdaje potvrdu za trajni pogon [[37]].</li>
     <li><strong>Količine su točne, ali je krivo umanjenje, cijena ili način obračuna:</strong> obratite se opskrbljivaču.</li>
     <li>Kod jedinstvenog računa prigovor na račun ide opskrbljivaču, a kod odvojenih računa prigovor na račun za mrežu ide operatoru [[1]], čl. 127. st. 2. i 3. (tema <a href="/podnosenje-prigovora/" class="ref">Podnošenje prigovora</a>).</li>
   </ul>

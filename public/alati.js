@@ -102,7 +102,7 @@
       'Uz to se svaki mjesec plaćaju opskrbna i mjerna naknada (' + eur(fix) + '\u00a0€ s PDV-om). Zato 300 kWh u jednom mjesecu ne košta samo ' + eur(r2(300 * C.EN.JT)) + '\u00a0€ (koliko stoji energija), nego ' + eur(uk300) + '\u00a0€. ' +
       'Kad uspoređujete cijene, provjerite uspoređujete li samo energiju ili ukupan iznos na računu.</p></div>';
   }
-  function tablicaRacuna(rez) {
+  function tablicaRacuna(rez, naslovUkupno) {
     var zbroj = { o: 0, m: 0 }, en = 0;
     rez.redovi.forEach(function (r) { zbroj[r.grupa] += r.iznos; if (r.naziv.indexOf('Energija') === 0) { en += r.iznos; } });
     var ostaloO = zbroj.o - en;
@@ -112,8 +112,8 @@
       ['Mreža: distribucija, prijenos i mjerna usluga (HEP ODS i HOPS)', zbroj.m],
       ['PDV 13 %', rez.pdv]
     ];
-    var t = '<div class="racun-ukupno"><span>Ukupno za platiti</span><strong>' + eur(rez.ukupno) + ' €</strong></div>';
-    t += napomenaCijene();
+    var t = '<div class="racun-ukupno"><span>' + (naslovUkupno || 'Ukupno za platiti') + '</span><strong>' + eur(rez.ukupno) + ' €</strong></div>';
+    if (!naslovUkupno) { t += napomenaCijene(); }   // kod elektrane napomena bi samo ponavljala
     t += '<table class="tab-rez racun-sazetak"><tbody>' + sazetak.map(function (z) {
       var udio = rez.ukupno > 0 ? Math.round(z[1] / rez.ukupno * 100) : 0;
       return '<tr><td>' + z[0] + '<span class="udio-traka"><i style="width:' + Math.max(0, Math.min(udio, 100)) + '%"></i></span></td><td class="d">' + eur(z[1]) + ' €<small class="kn">' + udio + ' %</small></td></tr>';
@@ -277,24 +277,115 @@
     prikaziRez(p, h);
   }
 
+  // ---------- kartica "Sunčana elektrana" (ZOIE čl. 51., NN 78/2025) ----------
+  // Prijelazna skupina (st. 21.): sve na razliku preuzeto − predano po tarifi; višak po tarifi otkup 0,8 × cijena energije (naša pretpostavka: cijena iz Uredbe).
+  // Nova skupina (st. 5. i 7.): račun za svu preuzetu energiju, umanjenje = f × PKC × Eii, uz Epi < Eii: f × PKC × Epi. f = 0,9 ili kSO.
+  function formaElektrana() {
+    return '<div class="ploca"><h3>1. Vaša skupina</h3>' +
+      '<span class="polje-oznaka">Kada je predan zahtjev za provjeru mogućnosti priključenja?</span>' +
+      pilule('c-skup', [['nova', 'Od 1. 1. 2026.'], ['prijelazna', 'Do 31. 12. 2025.']], 'nova') +
+      '<div id="c-vrsta-okvir"><span class="polje-oznaka">Vrsta kupca (piše u ugovoru o opskrbi)</span>' +
+      pilule('c-vrsta', [['so', 'Samoopskrba (kSO)'], ['vp', 'Vlastita proizvodnja (0,9)']], 'so') +
+      '<div class="mreza-polja dva" id="c-kso-okvir">' + polje('c-kso', 'Faktor kSO (od 0 do 1)', 'text', '1', 'inputmode="decimal" maxlength="5"') + '</div></div>' +
+      '<p class="bilj">Ne znate skupinu? <a href="/elektrana-koji-obracun/#brzo">Brzo prepoznajte svoju skupinu</a>. Elektrane priključene po ranijim pravilima alat ne obuhvaća.</p>' +
+      '<span class="polje-oznaka">Tarifni model</span>' + pilule('c-mod', [['plavi', 'Plavi (jedna tarifa)'], ['bijeli', 'Bijeli (viša/niža)']], 'bijeli') +
+      '<h3>2. Energija u mjesecu (kWh, s računa ili brojila)</h3>' +
+      '<div class="mreza-polja dva">' + polje('c-pv', 'Preuzeto, viša tarifa', 'number') + polje('c-pn', 'Preuzeto, niža tarifa', 'number') + '</div>' +
+      '<div class="mreza-polja dva">' + polje('c-iv', 'Predano, viša tarifa', 'number') + polje('c-in', 'Predano, niža tarifa', 'number') + '</div>' +
+      '<h3>3. Opskrbna naknada</h3><div class="mreza-polja dva">' + polje('c-opsk', 'Opskrbna naknada, €/mjesec (bez PDV-a)', 'text', '0,982', 'inputmode="decimal" maxlength="8"') + '</div>' +
+      '<p><button type="button" class="gumb" id="c-gumb">Izračunaj</button></p></div><div id="c-rez" aria-live="polite"></div>';
+  }
+  function osvjeziElektranu() {
+    var skup = document.querySelector('input[name="c-skup"]:checked').value, vrsta = document.querySelector('input[name="c-vrsta"]:checked').value;
+    var bijeli = document.querySelector('input[name="c-mod"]:checked').value === 'bijeli';
+    el('c-vrsta-okvir').hidden = skup !== 'nova';
+    el('c-kso-okvir').hidden = vrsta !== 'so';
+    [['c-pv', 'Preuzeto, viša tarifa', 'Preuzeto'], ['c-iv', 'Predano, viša tarifa', 'Predano']].forEach(function (x) {
+      var l = document.querySelector('label[for="' + x[0] + '"]'); if (l) { l.textContent = bijeli ? x[1] : x[2]; }
+    });
+    ['c-pn', 'c-in'].forEach(function (k) { el(k).parentNode.hidden = !bijeli; });
+  }
+  function pokreniElektranu() {
+    Array.prototype.forEach.call(document.querySelectorAll('input[type="radio"][name^="c-"]'), function (r) {
+      r.addEventListener('change', function () { osvjeziElektranu(); el('c-rez').innerHTML = ''; });
+    });
+    el('c-gumb').addEventListener('click', izracunajElektranu);
+    osvjeziElektranu();
+  }
+  function izracunajElektranu() {
+    var C = CIJENE, greske = [];
+    var skup = document.querySelector('input[name="c-skup"]:checked').value, vrsta = document.querySelector('input[name="c-vrsta"]:checked').value;
+    var model = document.querySelector('input[name="c-mod"]:checked').value, bijeli = model === 'bijeli';
+    var pv = cijeliBroj('c-pv', bijeli ? 'Preuzeto u višoj tarifi' : 'Preuzeto', greske), pn = bijeli ? cijeliBroj('c-pn', 'Preuzeto u nižoj tarifi', greske) : 0;
+    var iv = cijeliBroj('c-iv', bijeli ? 'Predano u višoj tarifi' : 'Predano', greske), inn = bijeli ? cijeliBroj('c-in', 'Predano u nižoj tarifi', greske) : 0;
+    var opsk = parseDec(el('c-opsk').value); if (!isFinite(opsk) || opsk < 0 || opsk > 20) { greske.push('Opskrbna naknada: upišite mjesečni iznos u eurima bez PDV-a, između 0 i 20, npr. 0,982.'); }
+    var f = 0.9;
+    if (skup === 'nova' && vrsta === 'so') {
+      f = parseDec(el('c-kso').value);
+      if (!isFinite(f) || f < 0 || f > 1) { greske.push('Faktor kSO: upišite broj od 0 do 1, npr. 1 ili 0,9. Zakon propisuje da ne može biti veći od 1.'); }
+    }
+    if (greske.length) { el('c-rez').innerHTML = poruka('greska', greske.map(esc).join('<br>')); return; }
+    var h = upozorenjaCijena(null) + '<div class="ploca"><h3>Rezultat</h3>', ukupnoPlatiti;
+    if (skup === 'nova') {
+      var rez = izracunaj({ model: model, mjeseci: 1, vt: pv, nt: pn, jt: pv, dosad: 0, opsk: opsk });
+      var epi = pv + pn, eii = iv + inn, en = 0;
+      rez.redovi.forEach(function (r) { if (r.naziv.indexOf('Energija') === 0) { en += r.kol * r.cijena; } });   // PKC iz nezaokruženih iznosa
+      var pkc = epi > 0 ? en / epi : 0;
+      var ci = epi < eii ? f * pkc * epi / eii : f * pkc;
+      var umanj = r2(ci * eii);
+      ukupnoPlatiti = r2(Math.max(rez.ukupno - umanj, 0));
+      h += '<div class="racun-ukupno"><span>Za platiti nakon umanjenja</span><strong>' + eur(ukupnoPlatiti) + '\u00a0€</strong></div>' +
+        '<table class="tab-bez"><tbody>' +
+        '<tr><td>Račun za svu preuzetu energiju (' + broj(epi) + ' kWh), s PDV-om</td><td class="d">' + eur(rez.ukupno) + '\u00a0€</td></tr>' +
+        '<tr><td>Umanjenje za predanu energiju (' + broj(eii) + ' kWh) <a class="iz" href="/izvori/#iz32">[32]</a>' +
+        '<small class="formula">PKC = ' + fmt(en, 4) + ' € / ' + broj(epi) + ' kWh = ' + f6(pkc) + ' €/kWh; cijena predanog kWh = ' + fmt(f, 2) + ' × PKC' + (epi < eii ? ' × ' + broj(epi) + ' / ' + broj(eii) : '') + ' = ' + f6(ci) + ' €/kWh; ' + broj(eii) + ' kWh × ' + f6(ci) + '</small></td><td class="d">−' + eur(umanj) + '\u00a0€</td></tr>' +
+        '<tr class="uk"><td>Za platiti</td><td class="d">' + eur(ukupnoPlatiti) + '\u00a0€</td></tr></tbody></table>' +
+        (epi < eii ? poruka('upozorenje', 'Predali ste više nego što ste preuzeli, pa je cijena predanog kWh umanjena omjerom preuzeto / predano. Umanjenje zato iznosi najviše ' + fmt(f, 2) + ' × vrijednost preuzete energije.') : '') +
+        '<h3>Račun prije umanjenja</h3>' + tablicaRacuna(rez, 'Prije umanjenja');
+    } else {
+      var nv = pv - iv, nn = pn - inn;
+      var rez2 = izracunaj({ model: model, mjeseci: 1, vt: Math.max(nv, 0), nt: Math.max(nn, 0), jt: Math.max(nv, 0), dosad: 0, opsk: opsk });
+      var visV = Math.max(-nv, 0), visN = Math.max(-nn, 0);
+      var cv = bijeli ? C.EN.VT : C.EN.JT, otkV = r2(visV * 0.8 * cv), otkN = r2(visN * 0.8 * C.EN.NT), otk = r2(otkV + otkN);
+      ukupnoPlatiti = r2(rez2.ukupno - otk);
+      h += '<div class="racun-ukupno"><span>' + (ukupnoPlatiti < 0 ? 'Preplata nakon otkupa viška' : 'Za platiti nakon otkupa viška') + '</span><strong>' + eur(Math.abs(ukupnoPlatiti)) + '\u00a0€</strong></div>' +
+        '<table class="tab-bez"><thead><tr><th></th>' + (bijeli ? '<th class="d">Viša tarifa</th><th class="d">Niža tarifa</th>' : '<th class="d">kWh</th>') + '</tr></thead><tbody>' +
+        '<tr><td>Preuzeto − predano</td><td class="d">' + broj(nv) + '</td>' + (bijeli ? '<td class="d">' + broj(nn) + '</td>' : '') + '</tr>' +
+        '<tr><td>Obračunava se (razlika, ako je pozitivna)</td><td class="d">' + broj(Math.max(nv, 0)) + '</td>' + (bijeli ? '<td class="d">' + broj(Math.max(nn, 0)) + '</td>' : '') + '</tr>' +
+        '<tr><td>Višak za otkup</td><td class="d">' + broj(visV) + '</td>' + (bijeli ? '<td class="d">' + broj(visN) + '</td>' : '') + '</tr></tbody></table>' +
+        '<table class="tab-bez"><tbody><tr><td>Račun za razliku, s PDV-om</td><td class="d">' + eur(rez2.ukupno) + '\u00a0€</td></tr>' +
+        (otk > 0 ? '<tr><td>Otkup viška <a class="iz" href="/izvori/#iz32">[32]</a><small class="formula">' +
+          (visV > 0 ? broj(visV) + ' kWh × 0,8 × ' + f6(cv) : '') + (visV > 0 && visN > 0 ? ' + ' : '') + (visN > 0 ? broj(visN) + ' kWh × 0,8 × ' + f6(C.EN.NT) : '') +
+          '</small></td><td class="d">−' + eur(otk) + '\u00a0€</td></tr>' : '') +
+        '<tr class="uk"><td>' + (ukupnoPlatiti < 0 ? 'Preplata' : 'Za platiti') + '</td><td class="d">' + eur(Math.abs(ukupnoPlatiti)) + '\u00a0€</td></tr></tbody></table>' +
+        (ukupnoPlatiti < 0 ? poruka('upozorenje', 'Vrijednost viška veća je od računa. HEP Opskrba u svojim uvjetima navodi da ostatak prenosi na buduća obračunska razdoblja <a class="iz" href="/izvori/#iz38">[38]</a>; kod drugog opskrbljivača provjerite njegove uvjete.') : '') +
+        '<h3>Račun za razliku</h3>' + tablicaRacuna(rez2, 'Prije otkupa viška');
+    }
+    h += '<p class="bilj">Informativni izračun za jedan mjesec, po cijenama koje vrijede od 1. 10. 2026. do 31. 3. 2027. Pretpostavke (cijena za otkup, PDV i umanjenje, prag) opisane su ispod alata u okviru „Kartica Sunčana elektrana: kako računa”. <a href="/vrijednost-predane-energije/">Kako se vrednuje predana energija</a></p></div>';
+    el('c-rez').innerHTML = h;
+  }
+
   function pokreniIzracun() {
     var korijen = el('alat-izracun'); if (!korijen) { return; }
     korijen.innerHTML =
       '<div class="kartice-tab" role="tablist"><button type="button" role="tab" id="tab-a" aria-selected="true" aria-controls="ploca-a">1. Procjena iz stanja brojila</button>' +
-      '<button type="button" role="tab" id="tab-b" aria-selected="false" aria-controls="ploca-b">2. Izračun iz poznate potrošnje</button></div>' +
-      '<div id="ploca-a" role="tabpanel">' + forma('a', 'procjena') + '</div><div id="ploca-b" role="tabpanel" hidden>' + forma('b', 'poznato') + '</div>';
+      '<button type="button" role="tab" id="tab-b" aria-selected="false" aria-controls="ploca-b">2. Izračun iz poznate potrošnje</button>' +
+      '<button type="button" role="tab" id="tab-c" aria-selected="false" aria-controls="ploca-c">3. Sunčana elektrana</button></div>' +
+      '<div id="ploca-a" role="tabpanel">' + forma('a', 'procjena') + '</div><div id="ploca-b" role="tabpanel" hidden>' + forma('b', 'poznato') + '</div>' +
+      '<div id="ploca-c" role="tabpanel" hidden>' + formaElektrana() + '</div>';
     ['a', 'b'].forEach(function (p) {
       var nacin = p === 'a' ? 'procjena' : 'poznato';
       Array.prototype.forEach.call(korijen.querySelectorAll('input[type="radio"][name^="' + p + '-"]'), function (r) { r.addEventListener('change', function () { osvjeziPrikaz(p, nacin); prikaziRez(p, ''); }); });
       el(p + '-gumb').addEventListener('click', function () { (p === 'a' ? pokreniProcjenu : pokreniPoznato)(p); });
       osvjeziPrikaz(p, nacin);
     });
-    function tab(a) {
-      el('tab-a').setAttribute('aria-selected', a ? 'true' : 'false'); el('tab-b').setAttribute('aria-selected', a ? 'false' : 'true');
-      el('ploca-a').hidden = !a; el('ploca-b').hidden = a;
+    function tab(k) {
+      ['a', 'b', 'c'].forEach(function (x) { el('tab-' + x).setAttribute('aria-selected', x === k ? 'true' : 'false'); el('ploca-' + x).hidden = x !== k; });
     }
-    el('tab-a').addEventListener('click', function () { tab(true); });
-    el('tab-b').addEventListener('click', function () { tab(false); });
+    ['a', 'b', 'c'].forEach(function (x) { el('tab-' + x).addEventListener('click', function () { tab(x); }); });
+    pokreniElektranu();
+    if (location.hash === '#elektrana') { tab('c'); }
+    window.addEventListener('hashchange', function () { if (location.hash === '#elektrana') { tab('c'); el('tab-c').scrollIntoView(); } });
   }
 
   // ---------- usporedba tarifnih modela ----------

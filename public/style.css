@@ -897,4 +897,10 @@ html[data-tema="tamna"] .rok-status.greska { background: #3a1a18; border-color: 
 @media print { .trazi-gumb, .trazilica { display: none !important; } }
 
 /* Cjelina "Sunčane elektrane" na početnoj */
-.blok-elektrane h2 .ikona { width: 1.15em; height: 1.15em; vertical-align: -0.18em; margin-right: 0.25rem; color: #d99a00; }
+:root { --sunce: #b35900; --sunce-pozadina: #fff1e0; --sunce-rub: #e08a2e; --sunce-rub-jak: #c46a0a; }
+html[data-tema="tamna"] { --sunce: #f4b46a; --sunce-pozadina: #3a2812; --sunce-rub: #a86a26; --sunce-rub-jak: #e39a4a; }
+.blok-elektrane h2 .ikona { width: 1.15em; height: 1.15em; vertical-align: -0.18em; margin-right: 0.25rem; color: var(--sunce); }
+.blok-elektrane .kartica { border-color: var(--sunce-rub); }
+.blok-elektrane .kartica:hover, .blok-elektrane .kartica:focus-visible { border-color: var(--sunce-rub-jak); box-shadow: 0 4px 14px rgba(196, 106, 10, 0.18); }
+.blok-elektrane .ikona-krug { background: var(--sunce-pozadina); color: var(--sunce); }
+.tab-bez small.formula { display: block; color: var(--prigusen); font-size: 0.85rem; }

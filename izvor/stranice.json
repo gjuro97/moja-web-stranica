@@ -621,6 +621,19 @@
   {
    "iso": "2026-12-13",
    "datum": "13. 12. 2026.",
+   "stranica": "racun-sa-suncanom-elektranom",
+   "stranice": [
+    "elektrana-koji-obracun",
+    "vrijednost-predane-energije",
+    "elektrana-pogreske-na-racunu",
+    "informativni-izracun",
+    "kako-smanjiti-racun"
+   ],
+   "tekst": "Sunčane elektrane: pet razloga zašto se plaća račun, objašnjenje podataka invertera, prijenos viška [37][38], brzo prepoznavanje skupine, savjet o vlastitoj potrošnji i kartica „Sunčana elektrana” u informativnom izračunu."
+  },
+  {
+   "iso": "2026-12-13",
+   "datum": "13. 12. 2026.",
    "stranica": "elektrana-koji-obracun",
    "stranice": [
     "racun-sa-suncanom-elektranom",
@@ -824,16 +837,25 @@
    "slug": "racun-sa-suncanom-elektranom",
    "ikona": "i-receipt",
    "kratko": "Račun s elektranom",
-   "naslov": "Kako čitati račun za struju kad imate sunčanu elektranu",
-   "title": "Kako čitati račun za struju kad imate sunčanu elektranu",
-   "opis": "Preuzeta i predana energija, umanjenje računa i mrežarina: što provjeriti na računu kućanstva sa sunčanom elektranom.",
-   "sazetak": "Preuzeto, predano i umanjenje.",
+   "naslov": "Zašto plaćam struju iako elektrana proizvodi više? Kako čitati račun s elektranom",
+   "title": "Zašto plaćam struju iako sunčana elektrana proizvodi više?",
+   "opis": "Imate sunčanu elektranu, a i dalje plaćate račun? Pet razloga, kako čitati preuzetu i predanu energiju i zašto se inverter ne poklapa s računom.",
+   "sazetak": "Zašto plaćam iako proizvodim više?",
    "srodno": [
     "elektrana-koji-obracun",
     "vrijednost-predane-energije",
     "tumacenje-racuna"
    ],
    "odmah": [
+    {
+     "k": "Provjerite zašto račun nije nula",
+     "p": "Pet razloga za račun",
+     "d": "Mrežarina na svu preuzetu energiju, niža vrijednost predanog kWh, gornja granica umanjenja, mjesečni obračun i fiksne mjesečne naknade. [32], čl. 51.; [34]",
+     "l": [
+      "#zasto-placam",
+      "Pet razloga"
+     ]
+    },
     {
      "k": "Usporedite preuzetu i predanu energiju sa stanjem brojila",
      "p": "Mjesečni obračun",
@@ -879,6 +901,15 @@
      "k": "Pomnožite predanu energiju s cijenom iz formule",
      "p": "PKC",
      "d": "Prosječna jedinična cijena energije koju plaćate opskrbljivaču, bez mrežarine, naknada i davanja. [32], čl. 51."
+    },
+    {
+     "k": "Izračunajte svoj račun",
+     "p": "Prenosi li se višak?",
+     "d": "Kod novih priključaka obračun je mjesečni, a umanjenje ograničeno na vrijednost preuzete energije, pa novčani višak ne nastaje (naš izračun prema formuli). [32], čl. 51. st. 11.",
+     "l": [
+      "/informativni-izracun/#elektrana",
+      "Informativni izračun"
+     ]
     },
     {
      "k": "Usporedite s umanjenjem na računu",
