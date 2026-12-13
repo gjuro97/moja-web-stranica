@@ -11,3 +11,29 @@ RAČUN ZA STRUJU - UPUTE ZA AŽURIRANJE (stranica je na Cloudflare Pages)
    - Cijene u alatima nalaze se na vrhu datoteke public/alati.js (blok CIJENE) i u alati/gen_sadrzaj.py.
      Ako se cijene promijene: izmijenite oba, pokrenite  python3 alati/gen_sadrzaj.py  pa  node build.js.
    - Cijene u alatima vrijede do 31. 3. 2027. Cjenik nestandardnih usluga ODS (NN 108/2022) vrijedi do 31. 12. 2026.: provjerite novi.
+
+3) SIGURNOSNA ZAGLAVLJA (public/_headers)
+   - Stranica ima sigurnosnu politiku (CSP): dopuštene su samo skripte s ove domene i Cloudflare Analytics.
+   - Ne dodavati skripte izravno u HTML (<script>...</script> ili onclick="..."); kod ide u .js datoteke.
+   - Doda li se nova vanjska usluga (npr. druga analitika, karta, video), treba je dopisati u
+     Content-Security-Policy u public/_headers, inače je preglednik blokira.
+   - Nakon objave provjerite zaglavlja na https://securityheaders.com i konzolu preglednika (F12).
+
+4) DNEVNIK IZMJENA I PRIJAVA POGREŠKE
+   - Važnije izmjene sadržaja upisuju se u izvor/stranice.json, u popis "dnevnik"
+     (iso datum, datum za prikaz, slug stranice, kratak opis). build.js ih prikazuje
+     na stranici Izvori (#izmjene) i kao "Zadnja izmjena sadržaja" na vrhu dotične stranice.
+   - Svaka tema ima poveznicu "Prijavite pogrešku na ovoj stranici" koja otvara kontakt
+     s odabranom temom "Prijava pogreške" i upisanom adresom stranice.
+   - Upozorenje "Ovo nije službena stranica" na alatima uključuje se poljem "odluka"
+     u stranice.json ("kalkulator" ili "generator").
+
+5) STRANICA "KOLIKO KOŠTA 100 kWh"
+   - Sadržaj se generira iz cijena u public/alati.js (objekt CIJENE), pa su kalkulator i ta stranica uvijek usklađeni.
+   - Nakon promjene cijena u alati.js pokrenuti: python3 alati/gen_100kwh.py, zatim node build.js,
+     i upisati izmjenu u "dnevnik" u izvor/stranice.json.
+
+6) DATUM IZMJENE U SITEMAP.XML (lastmod)
+   - Računa se sam: za svaku stranicu najnoviji datum iz "dnevnik" (polje "iso") ili opći "datum".
+   - Unos koji se odnosi na više stranica navodi ih poljem "stranice": ["slug1", "slug2"].
+   - Zato svaku sadržajnu izmjenu upišite u dnevnik; bez toga Google ne vidi da je stranica promijenjena.

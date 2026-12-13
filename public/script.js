@@ -90,29 +90,135 @@ var ommPoruka = document.getElementById('g-mjesto-poruka');
 var ommPocetno = ommPoruka ? ommPoruka.innerHTML : '';
 
 // Vraća provjerenu vrijednost ili '' ako je prazno/neispravno; ažurira poruku ispod polja.
+// OMM se prihvaća samo s točno 10 znamenki (razmaci se zanemaruju). Neispravan OMM ne ulazi u tekst,
+// a kopiranje i ispis su blokirani dok se ne ispravi ili obriše.
+var ommGreska = false;
 function provjeriBroj(id, porukaId, jeOmm) {
   var polje = document.getElementById(id);
   var poruka = document.getElementById(porukaId);
   if (!polje) { return ''; }
   var vr = polje.value.trim();
+  if (jeOmm) { vr = vr.replace(/\s+/g, ''); ommGreska = false; }
   polje.classList.remove('nevazece');
   polje.removeAttribute('aria-invalid');
   if (poruka) { poruka.className = 'polje-pomoc'; poruka.innerHTML = jeOmm ? ommPocetno : ''; }
   if (vr === '') { return ''; }
-  if (!samoZnamenke(vr)) {
+  function greska(tekst) {
     polje.classList.add('nevazece');
     polje.setAttribute('aria-invalid', 'true');
-    if (poruka) { poruka.className = 'polje-pomoc greska'; poruka.textContent = 'Mora biti cijeli broj.'; }
+    if (poruka) { poruka.className = 'polje-pomoc greska'; poruka.textContent = tekst; }
     return '';
   }
-  if (jeOmm && vr.length < 10 && poruka) {
-    poruka.className = 'polje-pomoc napomena';
-    poruka.textContent = 'OMM ima 10 znamenki, a upisali ste ih ' + vr.length + '. Provjerite broj na poleđini računa.';
+  if (!samoZnamenke(vr)) {
+    if (jeOmm) { ommGreska = true; return greska('OMM smije sadržavati samo znamenke (točno 10).'); }
+    return greska('Mora biti cijeli broj.');
+  }
+  if (jeOmm && vr.length !== 10) {
+    ommGreska = true;
+    // dok korisnik tipka, samo brojač; nakon izlaska iz polja, greška
+    if (document.activeElement === polje) {
+      if (poruka) { poruka.className = 'polje-pomoc napomena'; poruka.textContent = 'Upisano ' + vr.length + ' od 10 znamenki.'; }
+      return '';
+    }
+    return greska('OMM mora imati točno 10 znamenki, a upisali ste ih ' + vr.length + '. Provjerite broj na poleđini računa.');
   }
   return vr;
 }
 
 var gStvarno = document.getElementById('g-stvarno');
+// ---- Primatelj prigovora (čl. 127. st. 2. i 3. Pravilnika) ----
+function odabrano(ime) { var x = document.querySelector('input[name="' + ime + '"]:checked'); return x ? x.value : ''; }
+function primatelj() {
+  var vrsta = odabrano('g-vrsta'), dio = odabrano('g-dio');
+  var dioSkup = document.getElementById('g-dio-skup'), info = document.getElementById('g-primatelj-info');
+  if (dioSkup) { dioSkup.hidden = vrsta !== 'odvojeni'; }
+  var kome = '', tekst = '';
+  if (vrsta === 'jedinstveni') { kome = 'opskrbljivac'; tekst = 'Kod jedinstvenog računa prigovor šaljete <strong>svom opskrbljivaču</strong>, i kad se odnosi na očitanje ili mrežni dio računa (čl. 127. st. 2.).'; }
+  else if (vrsta === 'odvojeni' && dio === 'opskrba') { kome = 'opskrbljivac'; tekst = 'Prigovor na račun za opskrbu šaljete <strong>svom opskrbljivaču</strong> (čl. 127. st. 3.).'; }
+  else if (vrsta === 'odvojeni' && dio === 'mreza') { kome = 'ods'; tekst = 'Prigovor na račun za korištenje mreže šaljete <strong>operatoru sustava (HEP ODS)</strong> (čl. 127. st. 3.).'; }
+  else if (vrsta === 'odvojeni') { tekst = 'Odaberite na koji se račun prigovor odnosi.'; }
+  var razlog = v('g-razlog');
+  if (tekst && (razlog === 'brojilo' || razlog === 'zamjena' || razlog === 'tarifa')) {
+    tekst += ' Provjeru brojila organizira operator (HEP ODS) na vaš pisani zahtjev (čl. 92.), pa mu takav zahtjev možete uputiti i izravno.';
+  }
+  if (info && tekst) { info.innerHTML = tekst + ' <a class="iz" href="/izvori/#iz1">[1]</a>'; }
+  var polje = document.getElementById('g-primatelj');
+  if (polje) { polje.placeholder = kome === 'ods' ? 'HEP-Operator distribucijskog sustava d.o.o.' : 'npr. naziv opskrbljivača s računa'; }
+  return { kome: kome, zadano: kome === 'ods' ? 'HEP-Operator distribucijskog sustava d.o.o.' : '' };
+}
+
+// ---- Rok za prigovor: 20 dana od izdavanja računa (čl. 127. st. 1.) ----
+function danasUTC() { var d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()); }
+function osvjeziRok() {
+  var box = document.getElementById('g-rok'); if (!box) { return; }
+  var iso = v('g-datum');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) { box.className = 'rok-status'; box.textContent = ''; return; }
+  var d = iso.split('-'), izdan = Date.UTC(+d[0], +d[1] - 1, +d[2]);
+  var rok = izdan + 20 * 86400000, danas = danasUTC(), ostalo = Math.round((rok - danas) / 86400000);
+  var rokTxt = new Date(rok).toISOString().slice(0, 10);
+  var ref = ' <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 127. st. 1.';
+  if (izdan > danas) {
+    box.className = 'rok-status greska';
+    box.innerHTML = '<strong>Datum računa je u budućnosti.</strong> Provjerite datum izdavanja na računu.';
+  } else if (ostalo < 0) {
+    box.className = 'rok-status greska';
+    box.innerHTML = '<strong>Rok za prigovor na ovaj račun istekao je ' + datum(rokTxt) + '</strong> (20 dana od izdavanja računa' + ref + '). ' +
+      'Pravilnik ne propisuje što se događa s prigovorom podnesenim nakon roka, pa računajte s time da može biti odbijen. Ako se ista pogreška ponavlja, prigovor podnesite na sljedeći račun u roku.';
+  } else {
+    box.className = 'rok-status ' + (ostalo <= 5 ? 'upozorenje' : 'u-roku');
+    box.innerHTML = '<strong>Rok za prigovor: do ' + datum(rokTxt) + '</strong> (' + (ostalo === 0 ? 'danas je zadnji dan' : 'još ' + ostalo + (ostalo === 1 ? ' dan' : ' dana')) + ';' + ref + ')';
+  }
+}
+
+// ---- Obavezna polja ----
+var pokusano = false;
+function provjeriObavezna(oznaci) {
+  var nedostaje = [], prvo = null;
+  function trazi(id, naziv, uvjet) {
+    var el = document.getElementById(id); if (!el) { return; }
+    var los = uvjet === undefined ? el.value.trim() === '' : uvjet;
+    el.classList.toggle('nevazece', los && (oznaci || pokusano));
+    if (los) { nedostaje.push(naziv); if (!prvo) { prvo = el; } }
+  }
+  var vrsta = odabrano('g-vrsta');
+  var vrstaSkup = document.getElementById('g-vrsta-skup');
+  if (!vrsta) { nedostaje.push('vrsta računa (jedinstveni ili odvojeni)'); if (!prvo) { prvo = document.querySelector('input[name="g-vrsta"]'); } }
+  else if (vrsta === 'odvojeni' && !odabrano('g-dio')) { nedostaje.push('na koji se račun prigovor odnosi'); if (!prvo) { prvo = document.querySelector('input[name="g-dio"]'); } }
+  if (vrstaSkup) { vrstaSkup.classList.toggle('nevazece', (oznaci || pokusano) && (!vrsta || (vrsta === 'odvojeni' && !odabrano('g-dio')))); }
+  trazi('g-racun', 'broj računa');
+  trazi('g-datum', 'datum računa');
+  var omm = v('g-mjesto').replace(/\s+/g, '');
+  trazi('g-mjesto', 'OMM (točno 10 znamenki)', !/^\d{10}$/.test(omm));
+  trazi('g-od', 'razdoblje od');
+  trazi('g-do', 'razdoblje do', v('g-do') === '' || (v('g-od') !== '' && v('g-do') < v('g-od')));
+  if (v('g-od') && v('g-do') && v('g-do') < v('g-od')) { nedostaje[nedostaje.length - 1] = 'razdoblje: datum „do” ne smije biti prije datuma „od”'; }
+  if (gStvarno && gStvarno.checked) {
+    trazi('g-dat-oc', 'datum očitanja');
+    trazi('g-vt', 'stanje registra 1.8.1 (VT)', !/^\d+$/.test(v('g-vt')));
+  }
+  trazi('g-ime', 'ime i prezime');
+  trazi('g-adresa', 'adresa');
+  var box = document.getElementById('g-nedostaje');
+  if (box) {
+    box.hidden = !(pokusano || oznaci) || !nedostaje.length;
+    box.innerHTML = nedostaje.length ? '<strong>Prije kopiranja ili ispisa ispunite:</strong> ' + nedostaje.join(', ') + '.' : '';
+  }
+  return { ok: !nedostaje.length, prvo: prvo };
+}
+function spremnoZaSlanje() {
+  pokusano = true;
+  sastavi();
+  var r = provjeriObavezna(true);
+  if (!r.ok) {
+    if (r.prvo) { r.prvo.focus(); }
+    poruka('Tekst nije spreman: ispunite označena polja.');
+    var box = document.getElementById('g-nedostaje'); if (box) { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    return false;
+  }
+  return true;
+}
+
+
 var gOcitanje = document.getElementById('g-ocitanje');
 function osvjeziOcitanje() {
   if (gOcitanje && gStvarno) { gOcitanje.hidden = !gStvarno.checked; }
@@ -120,6 +226,9 @@ function osvjeziOcitanje() {
 
 function sastavi() {
   var r = RAZLOZI[v('g-razlog')] || RAZLOZI.visok;
+  var pr = primatelj();
+  osvjeziRok();
+  if (pokusano) { provjeriObavezna(false); }
   var zahtjevi = r.zahtjevi.map(function (z, i) { return (i + 1) + '. ' + z; }).join('\n');
   var opis = v('g-opis');
   var omm = provjeriBroj('g-mjesto', 'g-mjesto-poruka', true);
@@ -136,7 +245,7 @@ function sastavi() {
   }
 
   var tekst =
-    'Primatelj: ' + ili(v('g-primatelj'), 'opskrbljivač ili operator sustava') + '\n\n' +
+    'Primatelj: ' + ili(v('g-primatelj') || pr.zadano, pr.kome ? 'naziv opskrbljivača s računa' : 'opskrbljivač ili operator sustava') + '\n\n' +
     'Predmet: Prigovor na račun br. ' + ili(v('g-racun'), 'broj računa') +
     ' od ' + ili(datum(v('g-datum')), 'datum računa') + '\n\n' +
     'Poštovani,\n\n' +
@@ -152,8 +261,8 @@ function sastavi() {
     'Molim pisanu odluku o prigovoru u roku od 15 dana od primitka urednog prigovora (čl. 127. st. 5. ' + PRAVILNIK + ').\n\n' +
     'S poštovanjem,\n' +
     ili(v('g-ime'), 'ime i prezime') + '\n' +
-    ili(v('g-adresa'), 'adresa') + '\n' +
-    ili(v('g-kontakt'), 'kontakt telefon ili e-pošta');
+    ili(v('g-adresa'), 'adresa') +
+    (v('g-kontakt') ? '\n' + v('g-kontakt') : '');
 
   document.getElementById('g-izlaz').textContent = tekst;
   document.getElementById('ispis').textContent = tekst;
@@ -163,6 +272,8 @@ var obrazacGen = document.getElementById('gen-obrazac');
 if (obrazacGen) {
   obrazacGen.addEventListener('input', sastavi);
   obrazacGen.addEventListener('change', sastavi);
+  obrazacGen.addEventListener('focusout', sastavi);
+  obrazacGen.addEventListener('submit', function (e) { e.preventDefault(); });
   sastavi();
 }
 
@@ -175,6 +286,7 @@ function poruka(tekst) {
 var gKopiraj = document.getElementById('g-kopiraj');
 if (gKopiraj) {
   gKopiraj.addEventListener('click', function () {
+    if (!spremnoZaSlanje()) { return; }
     var tekst = document.getElementById('g-izlaz').textContent;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(tekst).then(
@@ -190,13 +302,28 @@ if (gKopiraj) {
 var gIspis = document.getElementById('g-ispis');
 if (gIspis) {
   gIspis.addEventListener('click', function () {
-    sastavi();
+    if (!spremnoZaSlanje()) { return; }
     window.print(); // u dijalogu odaberite "Spremi kao PDF"
   });
 }
 
 // 3) Slanje kontaktnog obrasca (Formspree), bez napuštanja stranice
 var obrazac = document.getElementById('obrazac');
+// Prijava pogreške: /kontakt/?tema=pogreska&stranica=/adresa/ odabire temu i priprema poruku
+if (obrazac) {
+  try {
+    var par = new URLSearchParams(location.search);
+    if (par.get('tema') === 'pogreska') {
+      var sel = document.getElementById('tema');
+      if (sel) { sel.value = 'Prijava pogreške'; }
+      var stranica = par.get('stranica') || '';
+      var por = document.getElementById('poruka');
+      if (por && !por.value && /^\/[a-z0-9\-\/]*$/.test(stranica)) {
+        por.value = 'Stranica: https://racunzastruju.com.hr' + stranica + '\nŠto je pogrešno: \nIzvor ispravnog podatka (ako ga imate): ';
+      }
+    }
+  } catch (e) {}
+}
 if (obrazac) {
   obrazac.addEventListener('submit', function (e) {
     var status = document.getElementById('status');

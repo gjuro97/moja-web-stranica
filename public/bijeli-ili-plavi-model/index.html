@@ -30,8 +30,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script>(function(){try{var t=localStorage.getItem("tema");if(t!=="tamna"&&t!=="svijetla"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"tamna":"svijetla";}document.documentElement.setAttribute("data-tema",t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="/style.css?v=e1a74db3">
+  <script src="/tema.js?v=548e6151"></script>
+  <link rel="stylesheet" href="/style.css?v=3a10acd9">
 </head>
 <body>
 
@@ -82,6 +82,7 @@
       <summary>Problemi i upute <svg class="ikona" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
       <div class="padajuci-popis">
         <a href="/naglo-povecanje-racuna/">Naglo povećanje računa</a>
+        <a href="/provjera-racuna/">Provjera računa korak po korak</a>
         <a href="/velika-doplata/">Velika doplata na računu</a>
         <a href="/procijenjena-potrosnja/">Procijenjena potrošnja</a>
         <a href="/neispravno-brojilo/">Sumnja u neispravnost brojila</a>
@@ -89,12 +90,14 @@
         <a href="/dostava-ocitanja/">Kako dostaviti očitanje brojila</a>
         <a href="/podnosenje-prigovora/">Podnošenje prigovora</a>
         <a href="/tumacenje-racuna/">Tumačenje računa</a>
+        <a href="/iskljucenje-struje/">Ne mogu platiti ili prijete isključenjem</a>
       </div>
     </details>
     <details class="padajuci">
       <summary>Savjeti i cijene <svg class="ikona" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
       <div class="padajuci-popis">
         <a href="/kako-smanjiti-racun/">Kako smanjiti račun za struju</a>
+        <a href="/koliko-kosta-100-kwh/">Koliko košta 100 kWh struje</a>
         <a href="/cijene-struje/">Pregled cijena struje</a>
         <a href="/placamo-li-skupo-struju/">Plaćamo li skupo struju?</a>
       </div>
@@ -120,6 +123,8 @@
 <h1 class="naslov-teme"><span class="ikona-krug"><svg class="ikona" aria-hidden="true"><use href="#i-scale"/></svg></span>Isplati li Vam se bijeli ili plavi model?</h1>
 <div class="sadrzaj stranica-teme">
 <p class="datum"><svg class="ikona" aria-hidden="true"><use href="#i-cal"/></svg> Zadnja provjera propisa i cijena: 10. 12. 2026.</p>
+<p class="izmjena"><svg class="ikona" aria-hidden="true"><use href="#i-info"/></svg> <span><strong>Zadnja izmjena sadržaja (13. 12. 2026.):</strong> Dodano upozorenje da stranica nije službena i da je izračun informativan. <a href="/izvori/#izmjene">Sve izmjene</a></span></p>
+<div class="kutija upozorenje nesluzbeno"><h4><svg class="ikona" aria-hidden="true"><use href="#i-warn"/></svg> Ovo nije službena stranica HEP-a, HEP ODS-a ni HERA-e</h4><p>Izračun je informativan i ne zamjenjuje račun ni službenu ponudu. Prije odluke (npr. promjene tarifnog modela) provjerite podatke na svom računu i kod svog opskrbljivača. <a href="/o-autoru/">O autoru i načinu rada</a></p></div>
 <p>Usporedite račun po oba tarifna modela za Vašu potrošnju u višoj i nižoj tarifi. <strong>Plavi</strong> model je jedna tarifa (jednotarifno brojilo), a <strong>bijeli</strong> viša i niža tarifa (dvotarifno brojilo).</p>
 <div id="alat-model" class="alat"><p class="bilj">Za rad ovog alata potrebna je uključena JavaScript podrška u pregledniku.</p></div>
 <div class="kutija upozorenje"><h4><svg class="ikona" aria-hidden="true"><use href="#i-warn"/></svg> Što je uključeno u usporedbu</h4>
@@ -127,6 +132,7 @@
 <p><strong>Iznad praga od 3.000 kWh u šest mjeseci</strong> granica se pomiče na oko 20,5 % <span class="oznaka-nase">naš izračun</span>: uz +35 % na energiju iznad praga <a class="iz" href="/izvori/#iz12">[12]</a> i pretpostavku da je višak raspoređen kao ostala potrošnja.</p>
 <p><strong>Promjena modela:</strong> moguća je jedanput godišnje, po isteku 12 mjeseci od zadnje promjene, a naplaćuje se prema cjeniku nestandardnih usluga HEP-Operatora distribucijskog sustava d.o.o. <a class="iz" href="/izvori/#iz19">[19]</a>. Zahtjev podnosite svom opskrbljivaču. Cjenik vrijedi za sve kupce, a iznos naknade potražite u Odluci HERA-e o cjeniku nestandardnih usluga operatora distribucijskog sustava (NN 108/2022) <a class="iz" href="/izvori/#iz18">[18]</a>. Taj cjenik vrijedi do 31. 12. 2026., pa provjerite je li objavljen novi.</p></div>
 <p class="bilj">Izvori: <a class="iz" href="/izvori/#iz12">[12]</a><a class="iz" href="/izvori/#iz17">[17]</a><a class="iz" href="/izvori/#iz18">[18]</a><a class="iz" href="/izvori/#iz19">[19]</a><a class="iz" href="/izvori/#iz10">[10]</a>. Granica = (VT − plavi) / (VT − NT) na zbroju energije i mrežarine.</p>
+<p class="prijava-greske"><svg class="ikona" aria-hidden="true"><use href="#i-warn"/></svg> <span>Uočili ste pogrešku ili zastarjeli podatak? <a href="/kontakt/?tema=pogreska&amp;stranica=%2Fbijeli-ili-plavi-model%2F#obrazac">Prijavite pogrešku na ovoj stranici</a></span></p>
 </div>
 <h2 class="povezano-naslov">Povezano</h2>
 <div class="tema-lista"><a class="tema-link" href="/informativni-izracun/"><span class="ikona-krug mali"><svg class="ikona" aria-hidden="true"><use href="#i-gauge"/></svg></span><span class="naslov">Informativni izračun</span><svg class="ikona" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="tema-link" href="/kako-smanjiti-racun/"><span class="ikona-krug mali"><svg class="ikona" aria-hidden="true"><use href="#i-bulb"/></svg></span><span class="naslov">Kako smanjiti račun za struju</span><svg class="ikona" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="tema-link" href="/cijene-struje/"><span class="ikona-krug mali"><svg class="ikona" aria-hidden="true"><use href="#i-chart"/></svg></span><span class="naslov">Pregled cijena struje</span><svg class="ikona" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
@@ -135,14 +141,14 @@
 
 <footer class="footer">
   <div class="footer-omot">
-    <p class="footer-napomena">Stranica nije službena stranica HEP-a, HERA-e ni drugih navedenih subjekata. Informacije su informativne naravi, ne zamjenjuju račun ni službenu obavijest i nisu pravni savjet. Propisi se mijenjaju, pa prije djelovanja provjerite važeći tekst u Narodnim novinama. Podatke provjeravamo, ali pogreške su moguće; ako uočite pogrešku, javite nam se putem obrasca za kontakt.</p>
+    <p class="footer-napomena">Stranica nije službena stranica HEP-a, HEP ODS-a, HERA-e ni drugih navedenih subjekata. Informacije su informativne naravi, ne zamjenjuju račun ni službenu obavijest i nisu pravni savjet. Propisi se mijenjaju, pa prije djelovanja provjerite važeći tekst u Narodnim novinama. Podatke provjeravamo, ali pogreške su moguće; ako uočite pogrešku, javite nam se putem <a href="/kontakt/?tema=pogreska#obrazac">obrasca za prijavu pogreške</a>.</p>
     <p class="footer-linkovi"><a href="/o-autoru/">O autoru</a> <span>·</span> <a href="/izvori/">Izvori</a> <span>·</span> <a href="/sastavi-prigovor/">Sastavi prigovor</a> <span>·</span> <a href="/kontakt/">Kontakt</a></p>
     <p class="footer-autorska">© 2026. Sva prava pridržana. Sadržaj ove stranice (tekstovi, prikazi, kalkulatori i grafike) zaštićen je autorskim pravom i vlasništvo je autora stranice. Zabranjeno je umnožavanje, objavljivanje, prerada i svako drugo korištenje bez prethodnog pisanog pristanka autora. Zabrana se ne odnosi na tekstove propisa i službene podatke koje stranica navodi uz izvore.</p>
   </div>
 </footer>
 
-<script src="/script.js?v=33b928f4"></script>
-<script src="/alati.js?v=24f0bd6e"></script>
+<script src="/script.js?v=3bc9ed11"></script>
+<script src="/alati.js?v=da52e166"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
   data-cf-beacon='{"token": "fbabf64d8c4d4df8980dca0297f5e22a"}'></script>
 </body>

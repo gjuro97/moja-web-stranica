@@ -122,6 +122,7 @@
     rez.innerHTML = h;
     el('pk-upl').addEventListener('click', function () { el('prije-uplatnica').scrollIntoView({ behavior: 'smooth' }); var i = el('upl-ime'); if (i) { i.focus({ preventScroll: true }); } });
     el('upl-iznos-prije').textContent = eur(aEur); el('upl-iznos-sada').textContent = eur(bEur);
+    [].forEach.call(document.querySelectorAll('.upl-iznos'), function (x) { x.hidden = false; });
     el('upl-info').hidden = true;
   }
 
@@ -198,7 +199,7 @@
       '<p>Upišite ime, prezime i adresu; ostala su polja neutralna. Iznos se preuzima iz kalkulatora iznad. To je <strong>ilustracija, a ne važeća uplatnica</strong>: IBAN, poziv na broj i šifra kupca su izmišljeni, a 2D barkod je samo dekorativan.</p>' +
       '<div class="ploca">' +
       '<div class="mreza-polja">' + polje('upl-ime', 'Ime i prezime', 'maxlength="30" autocomplete="off"') + polje('upl-ulica', 'Ulica i kućni broj', 'maxlength="30" autocomplete="off"') + polje('upl-mjesto', 'Poštanski broj i mjesto', 'maxlength="30" autocomplete="off"') + '</div>' +
-      '<span class="polje-oznaka">Iznos na uplatnici</span>' + pilule('upl-iz', [['prije', 'Po cijenama prije poskupljenja (<span id="upl-iznos-prije">–</span> €)'], ['sada', 'Po današnjim cijenama (<span id="upl-iznos-sada">–</span> €)']], 'prije') +
+      '<span class="polje-oznaka">Iznos na uplatnici</span>' + pilule('upl-iz', [['prije', 'Po cijenama prije poskupljenja<span class="upl-iznos" hidden> (<span id="upl-iznos-prije"></span> €)</span>'], ['sada', 'Po današnjim cijenama<span class="upl-iznos" hidden> (<span id="upl-iznos-sada"></span> €)</span>']], 'prije') +
       '<p class="bilj">Najprije izračunajte račun u kalkulatoru iznad. Razdoblje na uplatnici (01.01.22 – 31.01.22) i datum dospijeća (22.02.2022) samo su primjer.</p>' +
       '<p><button type="button" class="gumb" id="upl-gumb">Prikaži uplatnicu</button> <button type="button" class="gumb gumb-sekundarni" id="upl-ispis-gumb" hidden>Ispiši na A4</button></p>' +
       '<div id="upl-info" class="poruka-upozorenje" hidden></div></div>' +

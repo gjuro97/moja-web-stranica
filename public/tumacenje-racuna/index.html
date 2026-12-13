@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tumačenje računa: tko je tko i što piše na računu | Račun za struju</title>
+  <title>Kako čitati račun za struju: stavke, opskrbljivač i operator mreže | Račun za struju</title>
   <meta name="description" content="Tko je tko na računu za struju (opskrbljivač, operator, HERA, Vlada), što znače stavke računa i što učiniti ako račun ne stigne.">
   <link rel="canonical" href="https://racunzastruju.com.hr/tumacenje-racuna/">
   <meta name="robots" content="index, follow">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="hr_HR">
   <meta property="og:site_name" content="Račun za struju">
-  <meta property="og:title" content="Tumačenje računa: tko je tko i što piše na računu | Račun za struju">
+  <meta property="og:title" content="Kako čitati račun za struju: stavke, opskrbljivač i operator mreže | Račun za struju">
   <meta property="og:description" content="Tko je tko na računu za struju (opskrbljivač, operator, HERA, Vlada), što znače stavke računa i što učiniti ako račun ne stigne.">
   <meta property="og:url" content="https://racunzastruju.com.hr/tumacenje-racuna/">
   <meta property="og:image" content="https://racunzastruju.com.hr/og-image.png">
@@ -20,7 +20,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Račun za struju: neovisni vodič za građane">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Tumačenje računa: tko je tko i što piše na računu | Račun za struju">
+  <meta name="twitter:title" content="Kako čitati račun za struju: stavke, opskrbljivač i operator mreže | Račun za struju">
   <meta name="twitter:description" content="Tko je tko na računu za struju (opskrbljivač, operator, HERA, Vlada), što znače stavke računa i što učiniti ako račun ne stigne.">
   <meta name="twitter:image" content="https://racunzastruju.com.hr/og-image.png">
   <meta name="theme-color" content="#16324F">
@@ -30,8 +30,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script>(function(){try{var t=localStorage.getItem("tema");if(t!=="tamna"&&t!=="svijetla"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"tamna":"svijetla";}document.documentElement.setAttribute("data-tema",t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="/style.css?v=e1a74db3">
+  <script src="/tema.js?v=548e6151"></script>
+  <link rel="stylesheet" href="/style.css?v=3a10acd9">
 </head>
 <body>
 
@@ -82,6 +82,7 @@
       <summary>Problemi i upute <svg class="ikona" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
       <div class="padajuci-popis">
         <a href="/naglo-povecanje-racuna/">Naglo povećanje računa</a>
+        <a href="/provjera-racuna/">Provjera računa korak po korak</a>
         <a href="/velika-doplata/">Velika doplata na računu</a>
         <a href="/procijenjena-potrosnja/">Procijenjena potrošnja</a>
         <a href="/neispravno-brojilo/">Sumnja u neispravnost brojila</a>
@@ -89,12 +90,14 @@
         <a href="/dostava-ocitanja/">Kako dostaviti očitanje brojila</a>
         <a href="/podnosenje-prigovora/">Podnošenje prigovora</a>
         <a href="/tumacenje-racuna/">Tumačenje računa</a>
+        <a href="/iskljucenje-struje/">Ne mogu platiti ili prijete isključenjem</a>
       </div>
     </details>
     <details class="padajuci">
       <summary>Savjeti i cijene <svg class="ikona" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
       <div class="padajuci-popis">
         <a href="/kako-smanjiti-racun/">Kako smanjiti račun za struju</a>
+        <a href="/koliko-kosta-100-kwh/">Koliko košta 100 kWh struje</a>
         <a href="/cijene-struje/">Pregled cijena struje</a>
         <a href="/placamo-li-skupo-struju/">Plaćamo li skupo struju?</a>
       </div>
@@ -117,9 +120,10 @@
 <main id="top">
 <section class="blok"><div class="omot">
 <nav class="staza" aria-label="Staza"><a href="/">Početna</a> <span>›</span> <a href="/#problemi">Problemi i upute</a> <span>›</span> <span>Tumačenje računa</span></nav>
-<h1 class="naslov-teme"><span class="ikona-krug"><svg class="ikona" aria-hidden="true"><use href="#i-receipt"/></svg></span>Tumačenje računa: tko je tko i što piše na računu</h1>
+<h1 class="naslov-teme"><span class="ikona-krug"><svg class="ikona" aria-hidden="true"><use href="#i-receipt"/></svg></span>Kako čitati račun za struju: stavke, opskrbljivač i operator mreže</h1>
 <div class="sadrzaj stranica-teme">
 <p class="datum"><svg class="ikona" aria-hidden="true"><use href="#i-cal"/></svg> Zadnja provjera propisa: 10. 12. 2026.</p>
+<section class="odmah" aria-labelledby="odmah-tumacenje-racuna"><h2 id="odmah-tumacenje-racuna" class="odmah-naslov">Što napraviti odmah</h2><ol class="odmah-koraci"><li><span class="odmah-tekst">Pronađite razdoblje i stanja brojila</span><details class="pojam"><summary>Obvezni podaci računa</summary><div class="pojam-tekst">Razdoblje obračuna, početno i završno stanje brojila i količina u kWh moraju biti na računu. <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 130. st. 1.</div></details></li><li><span class="odmah-tekst">Provjerite piše li očitanje ili procjena</span><details class="pojam"><summary>Tri slučaja kad je procjena dopuštena</summary><div class="pojam-tekst">Brojilo se ne može očitati; kupac sa samoočitanjem nije dostavio očitanje u roku; ili očitanje nije dostavljeno odnosno odstupa više od 30 % od istog razdoblja prethodnih godina. <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 66. st. 1.</div></details></li><li><span class="odmah-tekst">Utvrdite imate li jedinstveni ili odvojene račune</span><details class="pojam"><summary>Jedinstveni i odvojeni računi</summary><div class="pojam-tekst">Kod odvojenih računa operator izdaje račun za mrežu, a opskrbljivač za opskrbu; inače opskrbljivač izdaje jedinstveni račun. <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 69. st. 2. i 3.</div></details></li><li><span class="odmah-tekst">Usporedite jedinične cijene</span><details class="pojam"><summary>Gdje su cijene</summary><div class="pojam-tekst">Sve propisane cijene po kWh i mjesečne naknade navedene su u temi Koliko košta 100 kWh struje.</div></details><a class="odmah-link" href="/koliko-kosta-100-kwh/">Koliko košta 100 kWh ›</a></li></ol><p class="odmah-dalje">Detaljno objašnjenje i propisi ↓</p></section>
 <h4><svg class="ikona" aria-hidden="true"><use href="#i-info"/></svg> Što se dogodilo?</h4>
           <p>Iznos računa ne mora odražavati samo potrošnju. <strong>Jedinstveni račun</strong> izdaje opskrbljivač, a sastoji se od četiri dijela <a class="iz" href="/izvori/#iz6">[6]</a>:</p>
 
@@ -189,6 +193,7 @@
               <li>Koji je rok dospijeća i do kada se može podnijeti prigovor?</li>
             </ol>
           </div>
+<p class="prijava-greske"><svg class="ikona" aria-hidden="true"><use href="#i-warn"/></svg> <span>Uočili ste pogrešku ili zastarjeli podatak? <a href="/kontakt/?tema=pogreska&amp;stranica=%2Ftumacenje-racuna%2F#obrazac">Prijavite pogrešku na ovoj stranici</a></span></p>
 </div>
 <h2 class="povezano-naslov">Povezano</h2>
 <div class="tema-lista"><a class="tema-link" href="/procijenjena-potrosnja/"><span class="ikona-krug mali"><svg class="ikona" aria-hidden="true"><use href="#i-chart"/></svg></span><span class="naslov">Procijenjena potrošnja</span><svg class="ikona" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="tema-link" href="/velika-doplata/"><span class="ikona-krug mali"><svg class="ikona" aria-hidden="true"><use href="#i-euro"/></svg></span><span class="naslov">Velika doplata na računu</span><svg class="ikona" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="tema-link" href="/podnosenje-prigovora/"><span class="ikona-krug mali"><svg class="ikona" aria-hidden="true"><use href="#i-doc"/></svg></span><span class="naslov">Podnošenje prigovora</span><svg class="ikona" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
@@ -197,13 +202,13 @@
 
 <footer class="footer">
   <div class="footer-omot">
-    <p class="footer-napomena">Stranica nije službena stranica HEP-a, HERA-e ni drugih navedenih subjekata. Informacije su informativne naravi, ne zamjenjuju račun ni službenu obavijest i nisu pravni savjet. Propisi se mijenjaju, pa prije djelovanja provjerite važeći tekst u Narodnim novinama. Podatke provjeravamo, ali pogreške su moguće; ako uočite pogrešku, javite nam se putem obrasca za kontakt.</p>
+    <p class="footer-napomena">Stranica nije službena stranica HEP-a, HEP ODS-a, HERA-e ni drugih navedenih subjekata. Informacije su informativne naravi, ne zamjenjuju račun ni službenu obavijest i nisu pravni savjet. Propisi se mijenjaju, pa prije djelovanja provjerite važeći tekst u Narodnim novinama. Podatke provjeravamo, ali pogreške su moguće; ako uočite pogrešku, javite nam se putem <a href="/kontakt/?tema=pogreska#obrazac">obrasca za prijavu pogreške</a>.</p>
     <p class="footer-linkovi"><a href="/o-autoru/">O autoru</a> <span>·</span> <a href="/izvori/">Izvori</a> <span>·</span> <a href="/sastavi-prigovor/">Sastavi prigovor</a> <span>·</span> <a href="/kontakt/">Kontakt</a></p>
     <p class="footer-autorska">© 2026. Sva prava pridržana. Sadržaj ove stranice (tekstovi, prikazi, kalkulatori i grafike) zaštićen je autorskim pravom i vlasništvo je autora stranice. Zabranjeno je umnožavanje, objavljivanje, prerada i svako drugo korištenje bez prethodnog pisanog pristanka autora. Zabrana se ne odnosi na tekstove propisa i službene podatke koje stranica navodi uz izvore.</p>
   </div>
 </footer>
 
-<script src="/script.js?v=33b928f4"></script>
+<script src="/script.js?v=3bc9ed11"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
   data-cf-beacon='{"token": "fbabf64d8c4d4df8980dca0297f5e22a"}'></script>
 </body>

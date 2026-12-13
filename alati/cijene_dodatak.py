@@ -139,7 +139,7 @@ def odluke_blok():
 <p>Prosječni mjesečni račun kućanstva za struju, kako ga je Vlada prikazala uz pakete mjera.</p>
 {primjeri_vlade()}
 
-<div class="kutija"><h4><svg class="ikona" aria-hidden="true"><use href="#i-info"/></svg> Važno za tumačenje</h4>
+<div class="kutija upozorenje"><h4><svg class="ikona" aria-hidden="true"><use href="#i-warn"/></svg> Važno za tumačenje</h4>
 <p>Eurostat prikazuje cijene koje kućanstva stvarno plaćaju. Za Hrvatsku ne iskazuje posebnu stavku subvencije, jer se mjere provode određivanjem cijene i nadoknadom opskrbljivačima iz proračuna.</p>
 <p>Cijena „bez mjera“ postoji samo u Vladinim primjerima; nije službeni statistički niz.</p>
 <p>U Sloveniji su na cijene utjecale vlastite mjere: prepolovljena trošarina od veljače 2022., regulirane najviše cijene od 1. 11. 2024. do 28. 2. 2025. te oslobođenje od doprinosa za OIE i kogeneraciju do kraja lipnja 2025.</p></div>

@@ -20,6 +20,7 @@
           <option>Kako dostaviti očitanje brojila</option>
           <option>Podnošenje prigovora</option>
           <option>Tumačenje računa</option>
+          <option value="Prijava pogreške">Prijava pogreške na stranici</option>
           <option>Nešto drugo</option>
         </select>
 
@@ -32,14 +33,19 @@
           <input type="checkbox" id="_gotcha" name="_gotcha" value="1" tabindex="-1" autocomplete="off">
         </div>
 
-        <div class="kutija neovisnost">
-          <h4><svg class="ikona" aria-hidden="true"><use href="#i-shield"/></svg> Privatnost</h4>
-          <p>Tražim samo podatke potrebne za odgovor. Nemojte slati OIB, brojeve bankovnih računa ni kartica. Podaci iz obrasca koriste se isključivo za odgovor na vaš upit.</p>
+        <div class="kutija neovisnost" id="privatnost">
+          <h4><svg class="ikona" aria-hidden="true"><use href="#i-shield"/></svg> Privatnost: kako se obrađuju podaci iz obrasca</h4>
+          <p><strong>Što se šalje:</strong> ime (ako ga upišete), e-pošta, odabrana tema i poruka. Pri slanju se bilježe i tehnički podaci poput IP adrese i vremena slanja.</p>
+          <p><strong>Tko obrađuje podatke:</strong> voditelj obrade je autor ove stranice. Obrazac tehnički radi preko usluge <strong>Formspree</strong> (Formspree, Inc., SAD), koja djeluje kao <strong>izvršitelj obrade</strong>: prima poruku, šalje je autoru e-poštom i čuva je u svom sustavu. Formspree poslužitelje drži kod Amazon Web Servicesa u SAD-u, a prijenos podataka izvan EU temelji na standardnim ugovornim klauzulama Europske komisije. Više u <a href="https://formspree.io/legal/privacy-policy" rel="noopener">pravilima privatnosti Formspreeja</a> (na engleskom).</p>
+          <p><strong>Svrha i osnova:</strong> isključivo odgovor na vaš upit, na temelju vaše privole (čl. 6. st. 1. t. a) Opće uredbe o zaštiti podataka). Podaci se ne koriste za oglašavanje i ne prodaju se.</p>
+          <p><strong>Koliko dugo:</strong> poruka se čuva dok je potrebna za odgovor i eventualnu daljnju korespondenciju, a najdulje 12 mjeseci, nakon čega se briše iz e-pošte i iz sustava Formspree.</p>
+          <p><strong>Vaša prava:</strong> možete zatražiti pristup, ispravak ili brisanje podataka i u svakom trenutku povući privolu, i to porukom preko ovog obrasca. Povlačenje ne utječe na zakonitost obrade prije povlačenja. Prigovor možete podnijeti Agenciji za zaštitu osobnih podataka (<a href="https://azop.hr" rel="noopener">azop.hr</a>).</p>
+          <p><strong>Ne šaljite</strong> OIB, brojeve bankovnih računa ni kartica, niti preslike računa s osobnim podacima.</p>
         </div>
 
         <label class="privola">
           <input type="checkbox" name="privola" required>
-          <span>Slažem se da se moji podaci koriste isključivo za odgovor na ovaj upit.</span>
+          <span>Pročitao/la sam obavijest o privatnosti i slažem se da se moji podaci, uz posredovanje usluge Formspree, koriste isključivo za odgovor na ovaj upit.</span>
         </label>
 
         <button type="submit" class="gumb"><svg class="ikona" aria-hidden="true"><use href="#i-send"/></svg> Pošalji upit</button>

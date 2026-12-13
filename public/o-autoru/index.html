@@ -30,8 +30,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script>(function(){try{var t=localStorage.getItem("tema");if(t!=="tamna"&&t!=="svijetla"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"tamna":"svijetla";}document.documentElement.setAttribute("data-tema",t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="/style.css?v=e1a74db3">
+  <script src="/tema.js?v=548e6151"></script>
+  <link rel="stylesheet" href="/style.css?v=3a10acd9">
 </head>
 <body>
 
@@ -82,6 +82,7 @@
       <summary>Problemi i upute <svg class="ikona" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
       <div class="padajuci-popis">
         <a href="/naglo-povecanje-racuna/">Naglo povećanje računa</a>
+        <a href="/provjera-racuna/">Provjera računa korak po korak</a>
         <a href="/velika-doplata/">Velika doplata na računu</a>
         <a href="/procijenjena-potrosnja/">Procijenjena potrošnja</a>
         <a href="/neispravno-brojilo/">Sumnja u neispravnost brojila</a>
@@ -89,12 +90,14 @@
         <a href="/dostava-ocitanja/">Kako dostaviti očitanje brojila</a>
         <a href="/podnosenje-prigovora/">Podnošenje prigovora</a>
         <a href="/tumacenje-racuna/">Tumačenje računa</a>
+        <a href="/iskljucenje-struje/">Ne mogu platiti ili prijete isključenjem</a>
       </div>
     </details>
     <details class="padajuci">
       <summary>Savjeti i cijene <svg class="ikona" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
       <div class="padajuci-popis">
         <a href="/kako-smanjiti-racun/">Kako smanjiti račun za struju</a>
+        <a href="/koliko-kosta-100-kwh/">Koliko košta 100 kWh struje</a>
         <a href="/cijene-struje/">Pregled cijena struje</a>
         <a href="/placamo-li-skupo-struju/">Plaćamo li skupo struju?</a>
       </div>
@@ -117,29 +120,40 @@
 <main id="top">
 <section id="o-autoru" class="blok">
     <div class="omot uzak">
-      <h1 class="naslov-stranice"><svg class="ikona naslov-ikona" aria-hidden="true"><use href="#i-user"/></svg> O autoru</h1>
-      <p>Sadržaj portala priprema autor s višegodišnjim iskustvom vezanim uz teme koje portal obrađuje.</p>
-      <p>Portal djeluje neovisno o energetskim subjektima i institucijama.</p>
-      <p>Objavljene informacije temelje se na javno dostupnim propisima, tehničkoj dokumentaciji i drugim provjerljivim izvorima.</p>
+      <h1 class="naslov-stranice"><svg class="ikona naslov-ikona" aria-hidden="true"><use href="#i-user"/></svg> O autoru i načinu rada</h1>
+      <p class="podnaslov">Tko stoji iza portala, kako se informacije provjeravaju i kako prijaviti pogrešku.</p>
 
+      <h2 class="o-naslov">Tko stoji iza portala?</h2>
+      <p>Portal priprema jedan autor s višegodišnjim iskustvom vezanim uz teme koje portal obrađuje. Autor nastupa u osobnom svojstvu i zbog profesionalnih razloga zasad ostaje anoniman. Zato tekstovi ne traže povjerenje u autora, nego se oslanjaju na izvore koje svatko može sam provjeriti.</p>
       <div class="kutija neovisnost">
         <h4><svg class="ikona" aria-hidden="true"><use href="#i-shield"/></svg> Neovisnost</h4>
-        <p>Autor nastupa u osobnom svojstvu. Stranica nije službena stranica HEP-a niti bilo kojeg drugog energetskog subjekta, a objavljeni sadržaj ne predstavlja službeno stajalište tih organizacija.</p>
-        <p>Zbog profesionalnih razloga autor zasad ostaje anoniman. Sve važne informacije nastoji potkrijepiti važećim propisima i javno dostupnim službenim izvorima.</p>
+        <p><strong>Ovo nije službena stranica HEP-a, HEP ODS-a, HERA-e ni bilo koje druge institucije ili energetskog subjekta.</strong> Sadržaj ne predstavlja njihovo službeno stajalište. Portal nema oglase, ne prodaje usluge i ne prima naknadu od energetskih subjekata.</p>
       </div>
+
+      <h2 class="o-naslov">Na temelju čega se provjeravaju informacije?</h2>
+      <ul class="o-popis">
+        <li><strong>Samo službeni izvori.</strong> Propisi iz Narodnih novina, odluke i dokumenti HERA-e, objave HEP-a i HEP ODS-a, statistika DZS-a i Eurostata. Svi su navedeni na stranici <a href="/izvori/">Izvori</a>, s poveznicom na izvorni dokument.</li>
+        <li><strong>Svaka važna tvrdnja ima oznaku izvora</strong> u uglatim zagradama, npr. <a class="iz" href="/izvori/#iz1">[1]</a>, a uz pravila se navodi članak i stavak propisa.</li>
+        <li><strong>Datum provjere.</strong> Svaka tema ima datum zadnje provjere propisa. Kad se propis ili cijena promijene, stranica se ažurira, a izmjena upisuje u <a href="/izvori/#izmjene">dnevnik izmjena</a>.</li>
+        <li><strong>Pretpostavke i izračuni su označeni.</strong> Što nije izravno iz izvora (pretpostavka, naš izračun ili tumačenje) označeno je <span class="oznaka-nase">ovako</span>.</li>
+        <li><strong>Što se ne može službeno provjeriti, ne objavljuje se.</strong></li>
+      </ul>
+
+      <h2 class="o-naslov">Kako prijaviti pogrešku?</h2>
+      <p>Ako uočite pogrešku, zastarjeli podatak ili propis koji se promijenio, javite to preko <a href="/kontakt/?tema=pogreska#obrazac">obrasca za prijavu pogreške</a>. Na dnu svake teme nalazi se i poveznica „Prijavite pogrešku na ovoj stranici”. Navedite stranicu, što je pogrešno i, ako ga imate, izvor ispravnog podatka. Provjerene ispravke objavljuju se s datumom u dnevniku izmjena.</p>
     </div>
   </section>
 </main>
 
 <footer class="footer">
   <div class="footer-omot">
-    <p class="footer-napomena">Stranica nije službena stranica HEP-a, HERA-e ni drugih navedenih subjekata. Informacije su informativne naravi, ne zamjenjuju račun ni službenu obavijest i nisu pravni savjet. Propisi se mijenjaju, pa prije djelovanja provjerite važeći tekst u Narodnim novinama. Podatke provjeravamo, ali pogreške su moguće; ako uočite pogrešku, javite nam se putem obrasca za kontakt.</p>
+    <p class="footer-napomena">Stranica nije službena stranica HEP-a, HEP ODS-a, HERA-e ni drugih navedenih subjekata. Informacije su informativne naravi, ne zamjenjuju račun ni službenu obavijest i nisu pravni savjet. Propisi se mijenjaju, pa prije djelovanja provjerite važeći tekst u Narodnim novinama. Podatke provjeravamo, ali pogreške su moguće; ako uočite pogrešku, javite nam se putem <a href="/kontakt/?tema=pogreska#obrazac">obrasca za prijavu pogreške</a>.</p>
     <p class="footer-linkovi"><a href="/o-autoru/">O autoru</a> <span>·</span> <a href="/izvori/">Izvori</a> <span>·</span> <a href="/sastavi-prigovor/">Sastavi prigovor</a> <span>·</span> <a href="/kontakt/">Kontakt</a></p>
     <p class="footer-autorska">© 2026. Sva prava pridržana. Sadržaj ove stranice (tekstovi, prikazi, kalkulatori i grafike) zaštićen je autorskim pravom i vlasništvo je autora stranice. Zabranjeno je umnožavanje, objavljivanje, prerada i svako drugo korištenje bez prethodnog pisanog pristanka autora. Zabrana se ne odnosi na tekstove propisa i službene podatke koje stranica navodi uz izvore.</p>
   </div>
 </footer>
 
-<script src="/script.js?v=33b928f4"></script>
+<script src="/script.js?v=3bc9ed11"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
   data-cf-beacon='{"token": "fbabf64d8c4d4df8980dca0297f5e22a"}'></script>
 </body>

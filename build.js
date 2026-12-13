@@ -27,10 +27,12 @@ function popisTema(slugovi) {
     '</span><span class="naslov">' + t.kratko + '</span>' + ikonaSvg('i-arrow') + '</a>').join('') + '</div>';
 }
 
-// Preusmjerenje starih adresa tipa /#t-racun na nove stranice (samo početna)
-const preusmjerenje = '\n  <script>(function(){var m=' + JSON.stringify(cfg.stariHashevi) +
+// Preusmjerenje starih adresa tipa /#t-racun na nove stranice (samo početna).
+// Zasebna datoteka, a ne ugrađena skripta, kako bi sigurnosna politika (CSP) mogla zabraniti ugrađene skripte.
+fs.writeFileSync(path.join(JAVNO, 'preusmjerenje.js'), '// Generira build.js, ne mijenjati ručno.\n(function(){var m=' + JSON.stringify(cfg.stariHashevi) +
   ';var h=location.hash.replace("#","");if(!h)return;if(m[h]){location.replace(m[h]);return;}' +
-  'if(/^iz\\d+$/.test(h)){location.replace("/izvori/#"+h);}})();</script>';
+  'if(/^iz\\d+$/.test(h)){location.replace("/izvori/#"+h);}})();\n');
+const preusmjerenje = '\n  <script src="/preusmjerenje.js?v=' + hashDat('preusmjerenje.js') + '"></script>';
 
 function slozi(p) {
   const url = cfg.domena + putanja(p.slug);
@@ -41,7 +43,7 @@ function slozi(p) {
     .replace(/{{OPIS}}/g, esc(p.opis))
     .replace(/{{URL}}/g, url)
     .replace(/{{SLIKA}}/g, cfg.domena + cfg.slika)
-    .replace('{{VERZIJA}}', hashDat('style.css')).replace('{{VJS}}', hashDat('script.js'))
+    .replace('{{VERZIJA}}', hashDat('style.css')).replace('{{VJS}}', hashDat('script.js')).replace('{{VTEMA}}', hashDat('tema.js'))
     .replace('{{GLAVA}}', p.glava || '')
     .replace('{{SIMBOLI}}', simboli)
     .replace('{{IZBORNIK}}', izbornik)
@@ -59,6 +61,43 @@ function zapisi(slug, html) {
   fs.writeFileSync(path.join(mapa, 'index.html'), html);
 }
 
+
+// ---- Dnevnik izmjena, prijava pogreške i upozorenje "nije službena stranica" ----
+const dnevnik = (cfg.dnevnik || []).slice().sort((a, b) => b.iso.localeCompare(a.iso));
+const nazivStranice = (slug) => { if (slug === '') return 'Početna'; const t = sveStavke.concat(cfg.ostale).find((x) => x.slug === slug); return t ? (t.kratko || t.title) : slug; };
+function izmjenaRed(slug) {
+  const z = dnevnik.find((d) => d.stranica === slug);
+  return z ? '<p class="izmjena">' + ikonaSvg('i-info') + ' <span><strong>Zadnja izmjena sadržaja (' + z.datum + '):</strong> ' + z.tekst + ' <a href="/izvori/#izmjene">Sve izmjene</a></span></p>\n' : '';
+}
+function prijavaRed(slug) {
+  return '<p class="prijava-greske">' + ikonaSvg('i-warn') + ' <span>Uočili ste pogrešku ili zastarjeli podatak? <a href="/kontakt/?tema=pogreska&amp;stranica=' + encodeURIComponent(putanja(slug)) + '#obrazac">Prijavite pogrešku na ovoj stranici</a></span></p>\n';
+}
+const NESLUZBENO = {
+  kalkulator: 'Izračun je informativan i ne zamjenjuje račun ni službenu ponudu. Prije odluke (npr. promjene tarifnog modela) provjerite podatke na svom računu i kod svog opskrbljivača.',
+  generator: 'Generator daje predložak teksta, a ne pravni savjet. Prije slanja provjerite podatke s računa, kome šaljete prigovor (opskrbljivaču ili HEP ODS-u) i rok od 20 dana od izdavanja računa.'
+};
+function nesluzbeno(vrsta) {
+  return '<div class="kutija upozorenje nesluzbeno"><h4>' + ikonaSvg('i-warn') + ' Ovo nije službena stranica HEP-a, HEP ODS-a ni HERA-e</h4><p>' + NESLUZBENO[vrsta] + ' <a href="/o-autoru/">O autoru i načinu rada</a></p></div>\n';
+}
+function dnevnikBlok() {
+  if (!dnevnik.length) return '';
+  return '<h2 id="izmjene" class="povezano-naslov">Dnevnik izmjena</h2>\n<p class="mala">Važnije izmjene sadržaja, od najnovije. Ispravci pravopisa i izgleda se ne upisuju.</p>\n<ul class="dnevnik">' +
+    dnevnik.map((d) => '<li><span class="dn-datum">' + d.datum + '</span> <a href="' + putanja(d.stranica) + '">' + nazivStranice(d.stranica) + '</a>: ' + d.tekst + '</li>').join('') + '</ul>';
+}
+
+
+// ---- Okvir "Što napraviti odmah" (polje "odmah" u stranice.json): koraci s pojmovima koji se otvaraju ----
+function izvoriUTekstu(tx) { return tx.replace(/\[(\d+)\]/g, '<a class="iz" href="/izvori/#iz$1">[$1]</a>'); }
+function odmahBlok(t) {
+  if (!t.odmah || !t.odmah.length) return '';
+  return '<section class="odmah" aria-labelledby="odmah-' + t.slug + '"><h2 id="odmah-' + t.slug + '" class="odmah-naslov">Što napraviti odmah</h2><ol class="odmah-koraci">' +
+    t.odmah.map(function (k) {
+      let h = '<li><span class="odmah-tekst">' + k.k + '</span>';
+      if (k.p) h += '<details class="pojam"><summary>' + k.p + '</summary><div class="pojam-tekst">' + izvoriUTekstu(k.d) + '</div></details>';
+      if (k.l) h += '<a class="odmah-link" href="' + k.l[0] + '">' + k.l[1] + ' ›</a>';
+      return h + '</li>';
+    }).join('') + '</ol><p class="odmah-dalje">Detaljno objašnjenje i propisi ↓</p></section>\n';
+}
 const stranice = [];
 
 // Rezultati pretrage (sve teme, skriveno dok korisnik ne počne tipkati)
@@ -83,7 +122,7 @@ const nazivSjedistaOznaka = '\n  <script type="application/ld+json">' + JSON.str
 }) + '</script>';
 stranice.push({
   slug: '', title: cfg.pocetna.title, opis: cfg.pocetna.opis, glava: preusmjerenje + nazivSjedistaOznaka,
-  sadrzaj: [citaj('pocetna-uvod.html'), citaj('pocetna-koraci.html'), citaj('pocetna-kartice.html').replace('{{REZULTATI}}', () => rezultati), alatiBlok, citaj('pocetna-rokovi.html')].join('\n\n')
+  sadrzaj: [citaj('pocetna-uvod.html'), citaj('pocetna-koraci.html'), citaj('pocetna-kartice.html').replace('{{REZULTATI}}', () => rezultati), alatiBlok, citaj('pocetna-rokovi.html'), citaj('pocetna-nadleznost.html')].join('\n\n')
 });
 
 // Teme
@@ -92,7 +131,7 @@ for (const t of cfg.teme) {
     '<section class="blok"><div class="omot">\n' +
     '<nav class="staza" aria-label="Staza"><a href="/">Početna</a> <span>›</span> <a href="/#problemi">Problemi i upute</a> <span>›</span> <span>' + t.kratko + '</span></nav>\n' +
     '<h1 class="naslov-teme"><span class="ikona-krug">' + ikonaSvg(t.ikona) + '</span>' + t.naslov + '</h1>\n' +
-    '<div class="sadrzaj stranica-teme">\n<p class="datum">' + ikonaSvg('i-cal') + ' Zadnja provjera propisa: {{PROVJERA}}</p>\n' + citaj('sadrzaj', t.slug + '.html') + '\n</div>\n' +
+    '<div class="sadrzaj stranica-teme">\n<p class="datum">' + ikonaSvg('i-cal') + ' Zadnja provjera propisa: {{PROVJERA}}</p>\n' + izmjenaRed(t.slug) + odmahBlok(t) + citaj('sadrzaj', t.slug + '.html') + '\n' + prijavaRed(t.slug) + '</div>\n' +
     '<h2 class="povezano-naslov">Povezano</h2>\n' + popisTema(t.srodno) + '\n</div></section>';
   stranice.push({ slug: t.slug, title: t.title + ' | ' + cfg.nazivSjedista, opis: t.opis, sadrzaj });
 }
@@ -105,7 +144,7 @@ for (const grupa of ['savjeti', 'alati']) {
       '<section class="blok"><div class="omot">\n' +
       '<nav class="staza" aria-label="Staza"><a href="/">Početna</a> <span>›</span> <a href="/#alati-i-savjeti">' + nazivGrupe[grupa] + '</a> <span>›</span> <span>' + t.kratko + '</span></nav>\n' +
       '<h1 class="naslov-teme"><span class="ikona-krug">' + ikonaSvg(t.ikona) + '</span>' + t.naslov + '</h1>\n' +
-      '<div class="sadrzaj stranica-teme">\n<p class="datum">' + ikonaSvg('i-cal') + ' Zadnja provjera propisa i cijena: {{PROVJERA}}</p>\n' + citaj('sadrzaj', t.slug + '.html') + '\n</div>\n' +
+      '<div class="sadrzaj stranica-teme">\n<p class="datum">' + ikonaSvg('i-cal') + ' Zadnja provjera propisa i cijena: {{PROVJERA}}</p>\n' + izmjenaRed(t.slug) + (t.odluka ? nesluzbeno(t.odluka) : '') + citaj('sadrzaj', t.slug + '.html') + '\n' + prijavaRed(t.slug) + '</div>\n' +
       '<h2 class="povezano-naslov">Povezano</h2>\n' + popisTema(t.srodno) + '\n</div></section>';
     stranice.push({ slug: t.slug, title: t.title + ' | ' + cfg.nazivSjedista, opis: t.opis, sadrzaj, skripte: t.skripte || (grupa === 'alati' ? ['/alati.js'] : []) });
   }
@@ -113,7 +152,11 @@ for (const grupa of ['savjeti', 'alati']) {
 
 // Ostale stranice
 for (const o of cfg.ostale) {
-  stranice.push({ slug: o.slug, title: o.title + ' | ' + cfg.nazivSjedista, opis: o.opis, ispis: o.ispis, sadrzaj: citaj('sadrzaj', o.datoteka + '.html') });
+  const sad = citaj('sadrzaj', o.datoteka + '.html')
+    .replace('{{IZMJENE}}', () => dnevnikBlok())
+    .replace('{{NESLUZBENO}}', () => (o.odluka ? nesluzbeno(o.odluka) : ''))
+    .replace('{{IZMJENA}}', () => izmjenaRed(o.slug));
+  stranice.push({ slug: o.slug, title: o.title + ' | ' + cfg.nazivSjedista, opis: o.opis, ispis: o.ispis, sadrzaj: sad });
 }
 
 for (const p of stranice) {
@@ -123,8 +166,18 @@ for (const p of stranice) {
 }
 
 // sitemap.xml i robots.txt
+// lastmod = najnoviji od: opći datum provjere (cfg.datum) i unosa u dnevniku izmjena za tu stranicu.
+// Unos može navesti više stranica poljem "stranice"; stranica Izvori prikazuje cijeli dnevnik pa dobiva najnoviji datum.
+function zadnjaIzmjena(slug) {
+  let d = cfg.datum;
+  (cfg.dnevnik || []).forEach((z) => {
+    const pogadja = slug === 'izvori' || z.stranica === slug || (z.stranice || []).indexOf(slug) !== -1;
+    if (pogadja && z.iso > d) d = z.iso;
+  });
+  return d;
+}
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  stranice.map((p) => '  <url><loc>' + cfg.domena + putanja(p.slug) + '</loc><lastmod>' + cfg.datum + '</lastmod></url>').join('\n') + '\n</urlset>\n';
+  stranice.map((p) => '  <url><loc>' + cfg.domena + putanja(p.slug) + '</loc><lastmod>' + zadnjaIzmjena(p.slug) + '</lastmod></url>').join('\n') + '\n</urlset>\n';
 fs.writeFileSync(path.join(JAVNO, 'sitemap.xml'), sitemap);
 fs.writeFileSync(path.join(JAVNO, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + cfg.domena + '/sitemap.xml\n');
 

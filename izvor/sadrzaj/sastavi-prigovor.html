@@ -2,12 +2,14 @@
     <div class="omot">
       <h1 class="naslov-stranice"><svg class="ikona naslov-ikona" aria-hidden="true"><use href="#i-doc"/></svg> Generator prigovora</h1>
       <p class="podnaslov">Odaberite razlog, upišite podatke s računa i dobit ćete gotov tekst koji možete kopirati ili ispisati.</p>
+      {{NESLUZBENO}}
 
       <div class="privatnost-mala"><svg class="ikona" aria-hidden="true"><use href="#i-shield"/></svg> Tekst se sastavlja u vašem pregledniku. Ništa što upišete ne šalje se ni na jedan poslužitelj.</div>
 
       <div class="generator">
-        <form class="generator-polja" id="gen-obrazac" onsubmit="return false">
-          <label for="g-razlog">Razlog prigovora</label>
+        <form class="generator-polja" id="gen-obrazac">
+          <p class="mala obavezno-napomena">Polja označena sa <span class="obavezno">*</span> su obavezna.</p>
+          <label for="g-razlog">Razlog prigovora <span class="obavezno">*</span></label>
           <select id="g-razlog">
             <option value="visok">Račun je znatno veći od uobičajenog</option>
             <option value="procjena">Račun je obračunat po procjeni</option>
@@ -17,31 +19,43 @@
             <option value="tarifa">Tarife se ne prebacuju kako treba (viša i niža)</option>
           </select>
 
-          <label for="g-primatelj">Kome šaljete prigovor</label>
-          <input type="text" id="g-primatelj" placeholder="npr. naziv opskrbljivača ili operatora sustava">
+          <fieldset class="izbor-primatelja" id="g-vrsta-skup">
+            <legend>Kakav račun imate? <span class="obavezno">*</span></legend>
+            <label class="privola"><input type="radio" name="g-vrsta" value="jedinstveni"> <span><strong>Jedinstveni račun</strong>: opskrba i mreža na jednom računu (najčešće kod kućanstava)</span></label>
+            <label class="privola"><input type="radio" name="g-vrsta" value="odvojeni"> <span><strong>Odvojeni računi</strong>: poseban račun za korištenje mreže od operatora</span></label>
+            <div id="g-dio-skup" hidden>
+              <p class="polje-oznaka">Na koji se račun prigovor odnosi? <span class="obavezno">*</span></p>
+              <label class="privola"><input type="radio" name="g-dio" value="opskrba"> <span>Račun za opskrbu (energija, opskrbna naknada)</span></label>
+              <label class="privola"><input type="radio" name="g-dio" value="mreza"> <span>Račun za mrežu (prijenos, distribucija, mjerna usluga)</span></label>
+            </div>
+            <p class="polje-pomoc" id="g-primatelj-info" aria-live="polite">Ne znate? Na <a href="/tumacenje-racuna/" class="ref">primjeru računa</a> provjerite izdaje li račun samo opskrbljivač.</p>
+          </fieldset>
+
+          <label for="g-primatelj">Naziv primatelja (prepišite s računa)</label>
+          <input type="text" id="g-primatelj" placeholder="npr. naziv opskrbljivača s računa">
 
           <div class="red">
             <div>
-              <label for="g-racun">Broj računa</label>
+              <label for="g-racun">Broj računa <span class="obavezno">*</span></label>
               <input type="text" id="g-racun" inputmode="text">
             </div>
             <div>
-              <label for="g-datum">Datum računa</label>
-              <input type="date" id="g-datum">
+              <label for="g-datum">Datum računa <span class="obavezno">*</span></label>
+              <input type="date" id="g-datum" aria-describedby="g-rok">
             </div>
           </div>
 
-          <label for="g-mjesto">Broj obračunskog mjernog mjesta (OMM)</label>
-          <input type="text" id="g-mjesto" inputmode="numeric" maxlength="10" pattern="[0-9]*" autocomplete="off" aria-describedby="g-mjesto-poruka">
+          <label for="g-mjesto">Broj obračunskog mjernog mjesta (OMM) <span class="obavezno">*</span></label>
+          <input type="text" id="g-mjesto" inputmode="numeric" maxlength="14" pattern="[0-9]*" autocomplete="off" aria-describedby="g-mjesto-poruka">
           <p class="polje-pomoc" id="g-mjesto-poruka" aria-live="polite">OMM ima 10 znamenki i nalazi se na poleđini računa. <a href="/dostava-ocitanja/" class="ref">Kako dostaviti očitanje brojila</a></p>
 
           <div class="red">
             <div>
-              <label for="g-od">Razdoblje od</label>
+              <label for="g-od">Razdoblje od <span class="obavezno">*</span></label>
               <input type="date" id="g-od">
             </div>
             <div>
-              <label for="g-do">Razdoblje do</label>
+              <label for="g-do">Razdoblje do <span class="obavezno">*</span></label>
               <input type="date" id="g-do">
             </div>
           </div>
@@ -52,11 +66,11 @@
           </label>
           <div id="g-ocitanje" class="ocitanje" hidden>
             <p class="polje-pomoc">Upišite samo cijele brojeve u kWh. Na digitalnom brojilu pričekajte da se pojavi šifra registra (<a href="/dostava-ocitanja/" class="ref">Kako dostaviti očitanje brojila</a>).</p>
-            <label for="g-dat-oc">Datum očitanja</label>
+            <label for="g-dat-oc">Datum očitanja <span class="obavezno">*</span></label>
             <input type="date" id="g-dat-oc">
             <div class="red">
               <div>
-                <label for="g-vt">Registar 1.8.1 (VT), kWh</label>
+                <label for="g-vt">Registar 1.8.1 (VT), kWh <span class="obavezno">*</span></label>
                 <input type="text" id="g-vt" inputmode="numeric" maxlength="9" pattern="[0-9]*" autocomplete="off" aria-describedby="g-vt-poruka">
                 <p class="polje-pomoc" id="g-vt-poruka" aria-live="polite"></p>
               </div>
@@ -71,10 +85,10 @@
           <label for="g-opis">Dodatno objašnjenje (nije obavezno)</label>
           <textarea id="g-opis" rows="3" placeholder="Kratko opišite što se dogodilo."></textarea>
 
-          <label for="g-ime">Ime i prezime</label>
+          <label for="g-ime">Ime i prezime <span class="obavezno">*</span></label>
           <input type="text" id="g-ime" autocomplete="name">
 
-          <label for="g-adresa">Adresa</label>
+          <label for="g-adresa">Adresa <span class="obavezno">*</span></label>
           <input type="text" id="g-adresa" autocomplete="street-address">
 
           <label for="g-kontakt">Kontakt (telefon ili e-pošta)</label>
@@ -82,16 +96,28 @@
         </form>
 
         <div class="generator-izlaz">
+          <div id="g-rok" class="rok-status" aria-live="polite"></div>
+          <div id="g-nedostaje" class="poruka-upozorenje" aria-live="polite" hidden></div>
           <h3>Vaš prigovor</h3>
           <pre id="g-izlaz" class="predlozak" aria-live="polite"></pre>
+          <div class="kutija upozorenje kutija-mala">
+            <h4><svg class="ikona" aria-hidden="true"><use href="#i-warn"/></svg> Prije slanja provjerite tekst</h4>
+            <ul>
+              <li>Usporedite broj računa, datum, OMM i razdoblje s računom.</li>
+              <li>Provjerite primatelja i je li prigovor u roku od 20 dana od izdavanja računa <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 127. st. 1.</li>
+              <li><strong>Nesporni dio računa morate platiti do dospijeća</strong> <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 127. st. 4. Prigovor se odnosi samo na sporni dio.</li>
+              <li>Pošaljite prigovor pisanim putem i sačuvajte kopiju te dokaz o slanju.</li>
+            </ul>
+          </div>
           <div class="generator-gumbi">
             <button type="button" class="gumb" id="g-kopiraj"><svg class="ikona" aria-hidden="true"><use href="#i-copy"/></svg> Kopiraj tekst</button>
             <button type="button" class="gumb gumb-sekundarni" id="g-ispis"><svg class="ikona" aria-hidden="true"><use href="#i-print"/></svg> Ispiši / spremi kao PDF</button>
           </div>
           <span id="g-kopirano" class="kopirano" role="status" aria-live="polite"></span>
-          <p class="mala">Prije slanja provjerite tekst i prilagodite ga. Rokove provjerite u temi <a href="/podnosenje-prigovora/" class="ref">Podnošenje prigovora</a>.</p>
+          <p class="mala">Više o rokovima i postupku u temi <a href="/podnosenje-prigovora/" class="ref">Podnošenje prigovora</a>.</p>
         </div>
       </div>
+      {{IZMJENA}}
     </div>
   </section>
 

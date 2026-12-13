@@ -151,14 +151,14 @@ zapisi('kako-smanjiti-racun', f'''<p>Ovdje su samo mjere koje možemo potkrijepi
 <p>Ako očitanja nema, potrošnja se procjenjuje {ref(12, 1)}, pa račun može odstupati od stvarne potrošnje. Kako dostaviti stanje brojila opisano je u temi <a href="/dostava-ocitanja/">Kako dostaviti očitanje brojila</a>.</p></div>
 
 <div class="ploca"><h3>5. Provjerite račun i po potrebi ga osporite</h3>
-<p>Usporedite stanje na računu sa stanjem na brojilu i provjerite je li očitanje stvarno ili procijenjeno (vidi <a href="/tumacenje-racuna/">Tumačenje računa</a>). Ako se ne slažete, račun možete osporiti u roku navedenom na računu; <a href="/sastavi-prigovor/">generator prigovora</a> pomaže sastaviti tekst.</p></div>
+<p>Usporedite stanje na računu sa stanjem na brojilu i provjerite je li očitanje stvarno ili procijenjeno (vidi <a href="/tumacenje-racuna/">Tumačenje računa</a>). Ako se ne slažete, podnesite pisani prigovor u roku od 20 dana od izdavanja računa {ref(1)}, čl. 127. st. 1.; <a href="/sastavi-prigovor/">generator prigovora</a> pomaže sastaviti tekst i sam računa rok.</p></div>
 
 <p class="bilj">Izvori: {ref(12, 13, 1, 17, 10, 19)}. Izračuni uštede temelje se na cijenama koje vrijede od 1. 10. 2026. do 31. 3. 2027.</p>''')
 
 # ======================= INFORMATIVNI IZRAČUN =======================
 zapisi('informativni-izracun', f'''<p>Procijenite potrošnju do kraja mjeseca iz stanja brojila ili upišite poznatu potrošnju, pa dobijete iznos računa po službenim cijenama.</p>
-<div class="kutija upozorenje"><h4><svg class="ikona" aria-hidden="true"><use href="#i-warn"/></svg> Informativni izračun</h4>
-<p>Stranica nije službena i izračun ne zamjenjuje račun. Cijene vrijede od 1. 10. 2026. do 31. 3. 2027. (cijena energije: Uredba NN 101/2026 {ref(12)}; mrežne tarife: HERA, NN 150/2025 {ref(17)}). Podaci provjereni: 10. 12. 2026. Nakon 31. 3. 2027. alat će upozoriti da ove cijene više ne vrijede.</p>
+<div class="kutija upozorenje"><h4><svg class="ikona" aria-hidden="true"><use href="#i-warn"/></svg> Ovo nije službena stranica HEP-a, HEP ODS-a ni HERA-e</h4>
+<p>Izračun je informativan i ne zamjenjuje račun ni službenu ponudu; prije odluke provjerite podatke na svom računu. Ispod rezultata možete otvoriti formulu i sve stavke računa. Cijene vrijede od 1. 10. 2026. do 31. 3. 2027. (cijena energije: Uredba NN 101/2026 {ref(12)}; mrežne tarife: HERA, NN 150/2025 {ref(17)}). Podaci provjereni: 10. 12. 2026. Nakon 31. 3. 2027. alat će upozoriti da ove cijene više ne vrijede.</p>
 <p><strong>Opskrbljivači:</strong> cijene energije (Uredba) i mrežne tarife isti su za sve kupce kategorije kućanstvo. Opskrbna naknada ovisi o opskrbljivaču: unaprijed je upisan iznos s primjera računa HEP Opskrbe (Hepi), a ako imate drugog opskrbljivača, upišite iznos sa svog računa.</p></div>
 <div id="alat-izracun" class="alat"><p class="bilj">Za rad ovog alata potrebna je uključena JavaScript podrška u pregledniku.</p></div>
 <div class="kutija propis"><h4><svg class="ikona" aria-hidden="true"><use href="#i-book"/></svg> Prag od 3.000 kWh u šest mjeseci</h4>

@@ -30,8 +30,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script>(function(){try{var t=localStorage.getItem("tema");if(t!=="tamna"&&t!=="svijetla"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"tamna":"svijetla";}document.documentElement.setAttribute("data-tema",t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="/style.css?v=e1a74db3">
+  <script src="/tema.js?v=548e6151"></script>
+  <link rel="stylesheet" href="/style.css?v=3a10acd9">
 </head>
 <body>
 
@@ -82,6 +82,7 @@
       <summary>Problemi i upute <svg class="ikona" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
       <div class="padajuci-popis">
         <a href="/naglo-povecanje-racuna/">Naglo povećanje računa</a>
+        <a href="/provjera-racuna/">Provjera računa korak po korak</a>
         <a href="/velika-doplata/">Velika doplata na računu</a>
         <a href="/procijenjena-potrosnja/">Procijenjena potrošnja</a>
         <a href="/neispravno-brojilo/">Sumnja u neispravnost brojila</a>
@@ -89,12 +90,14 @@
         <a href="/dostava-ocitanja/">Kako dostaviti očitanje brojila</a>
         <a href="/podnosenje-prigovora/">Podnošenje prigovora</a>
         <a href="/tumacenje-racuna/">Tumačenje računa</a>
+        <a href="/iskljucenje-struje/">Ne mogu platiti ili prijete isključenjem</a>
       </div>
     </details>
     <details class="padajuci">
       <summary>Savjeti i cijene <svg class="ikona" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
       <div class="padajuci-popis">
         <a href="/kako-smanjiti-racun/">Kako smanjiti račun za struju</a>
+        <a href="/koliko-kosta-100-kwh/">Koliko košta 100 kWh struje</a>
         <a href="/cijene-struje/">Pregled cijena struje</a>
         <a href="/placamo-li-skupo-struju/">Plaćamo li skupo struju?</a>
       </div>
@@ -120,6 +123,7 @@
 <h1 class="naslov-teme"><span class="ikona-krug"><svg class="ikona" aria-hidden="true"><use href="#i-bulb"/></svg></span>Kako smanjiti račun za struju</h1>
 <div class="sadrzaj stranica-teme">
 <p class="datum"><svg class="ikona" aria-hidden="true"><use href="#i-cal"/></svg> Zadnja provjera propisa i cijena: 10. 12. 2026.</p>
+<p class="izmjena"><svg class="ikona" aria-hidden="true"><use href="#i-info"/></svg> <span><strong>Zadnja izmjena sadržaja (13. 12. 2026.):</strong> Ispravljen rok za osporavanje računa: 20 dana od izdavanja računa (čl. 127. st. 1.) umjesto „roka navedenog na računu”. <a href="/izvori/#izmjene">Sve izmjene</a></span></p>
 <p>Ovdje su samo mjere koje možemo potkrijepiti službenim izvorima. Alati na stranici pomažu da svaku provjerite na svom primjeru.</p>
 
 <div class="ploca"><h3>1. Provjerite je li Vaš tarifni model povoljan</h3>
@@ -135,9 +139,10 @@
 <p>Ako očitanja nema, potrošnja se procjenjuje <a class="iz" href="/izvori/#iz12">[12]</a><a class="iz" href="/izvori/#iz1">[1]</a>, pa račun može odstupati od stvarne potrošnje. Kako dostaviti stanje brojila opisano je u temi <a href="/dostava-ocitanja/">Kako dostaviti očitanje brojila</a>.</p></div>
 
 <div class="ploca"><h3>5. Provjerite račun i po potrebi ga osporite</h3>
-<p>Usporedite stanje na računu sa stanjem na brojilu i provjerite je li očitanje stvarno ili procijenjeno (vidi <a href="/tumacenje-racuna/">Tumačenje računa</a>). Ako se ne slažete, račun možete osporiti u roku navedenom na računu; <a href="/sastavi-prigovor/">generator prigovora</a> pomaže sastaviti tekst.</p></div>
+<p>Usporedite stanje na računu sa stanjem na brojilu i provjerite je li očitanje stvarno ili procijenjeno (vidi <a href="/tumacenje-racuna/">Tumačenje računa</a>). Ako se ne slažete, podnesite pisani prigovor u roku od 20 dana od izdavanja računa <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 127. st. 1.; <a href="/sastavi-prigovor/">generator prigovora</a> pomaže sastaviti tekst i sam računa rok.</p></div>
 
 <p class="bilj">Izvori: <a class="iz" href="/izvori/#iz12">[12]</a><a class="iz" href="/izvori/#iz13">[13]</a><a class="iz" href="/izvori/#iz1">[1]</a><a class="iz" href="/izvori/#iz17">[17]</a><a class="iz" href="/izvori/#iz10">[10]</a><a class="iz" href="/izvori/#iz19">[19]</a>. Izračuni uštede temelje se na cijenama koje vrijede od 1. 10. 2026. do 31. 3. 2027.</p>
+<p class="prijava-greske"><svg class="ikona" aria-hidden="true"><use href="#i-warn"/></svg> <span>Uočili ste pogrešku ili zastarjeli podatak? <a href="/kontakt/?tema=pogreska&amp;stranica=%2Fkako-smanjiti-racun%2F#obrazac">Prijavite pogrešku na ovoj stranici</a></span></p>
 </div>
 <h2 class="povezano-naslov">Povezano</h2>
 <div class="tema-lista"><a class="tema-link" href="/informativni-izracun/"><span class="ikona-krug mali"><svg class="ikona" aria-hidden="true"><use href="#i-gauge"/></svg></span><span class="naslov">Informativni izračun</span><svg class="ikona" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="tema-link" href="/bijeli-ili-plavi-model/"><span class="ikona-krug mali"><svg class="ikona" aria-hidden="true"><use href="#i-scale"/></svg></span><span class="naslov">Usporedba tarifnih modela</span><svg class="ikona" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="tema-link" href="/cijene-struje/"><span class="ikona-krug mali"><svg class="ikona" aria-hidden="true"><use href="#i-chart"/></svg></span><span class="naslov">Pregled cijena struje</span><svg class="ikona" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
@@ -146,13 +151,13 @@
 
 <footer class="footer">
   <div class="footer-omot">
-    <p class="footer-napomena">Stranica nije službena stranica HEP-a, HERA-e ni drugih navedenih subjekata. Informacije su informativne naravi, ne zamjenjuju račun ni službenu obavijest i nisu pravni savjet. Propisi se mijenjaju, pa prije djelovanja provjerite važeći tekst u Narodnim novinama. Podatke provjeravamo, ali pogreške su moguće; ako uočite pogrešku, javite nam se putem obrasca za kontakt.</p>
+    <p class="footer-napomena">Stranica nije službena stranica HEP-a, HEP ODS-a, HERA-e ni drugih navedenih subjekata. Informacije su informativne naravi, ne zamjenjuju račun ni službenu obavijest i nisu pravni savjet. Propisi se mijenjaju, pa prije djelovanja provjerite važeći tekst u Narodnim novinama. Podatke provjeravamo, ali pogreške su moguće; ako uočite pogrešku, javite nam se putem <a href="/kontakt/?tema=pogreska#obrazac">obrasca za prijavu pogreške</a>.</p>
     <p class="footer-linkovi"><a href="/o-autoru/">O autoru</a> <span>·</span> <a href="/izvori/">Izvori</a> <span>·</span> <a href="/sastavi-prigovor/">Sastavi prigovor</a> <span>·</span> <a href="/kontakt/">Kontakt</a></p>
     <p class="footer-autorska">© 2026. Sva prava pridržana. Sadržaj ove stranice (tekstovi, prikazi, kalkulatori i grafike) zaštićen je autorskim pravom i vlasništvo je autora stranice. Zabranjeno je umnožavanje, objavljivanje, prerada i svako drugo korištenje bez prethodnog pisanog pristanka autora. Zabrana se ne odnosi na tekstove propisa i službene podatke koje stranica navodi uz izvore.</p>
   </div>
 </footer>
 
-<script src="/script.js?v=33b928f4"></script>
+<script src="/script.js?v=3bc9ed11"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
   data-cf-beacon='{"token": "fbabf64d8c4d4df8980dca0297f5e22a"}'></script>
 </body>

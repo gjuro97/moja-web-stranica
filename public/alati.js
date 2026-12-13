@@ -51,47 +51,78 @@
     var visak = ul.mjeseci === 6 ? iznadPraga : 0;
     var visakV = ukupno > 0 ? Math.round(visak * v / ukupno) : 0, visakN = visak - visakV;
     var redovi = [];
-    function dodaj(naziv, kol, cijena, iznos, jedinica) {
-      redovi.push({ naziv: naziv, kol: kol, cijena: cijena, iznos: iznos === undefined ? r2(kol * cijena) : iznos, jedinica: jedinica || 'kWh' });
+    // grupa: 'o' = opskrba (račun opskrbljivača), 'm' = mreža (HEP ODS / HOPS); iz = broj izvora na stranici Izvori
+    function dodaj(naziv, kol, cijena, iznos, jedinica, grupa, iz) {
+      redovi.push({ naziv: naziv, kol: kol, cijena: cijena, iznos: iznos === undefined ? r2(kol * cijena) : iznos, jedinica: jedinica || 'kWh', grupa: grupa || 'o', iz: iz || [] });
     }
     if (bijeli) {
-      dodaj('Energija, viša tarifa', v - visakV, C.EN.VT);
-      if (visakV > 0) { dodaj('Energija, viša tarifa, iznad praga (+35 %)', visakV, C.EN.VT * C.UVECANJE); }
-      dodaj('Energija, niža tarifa', n - visakN, C.EN.NT);
-      if (visakN > 0) { dodaj('Energija, niža tarifa, iznad praga (+35 %)', visakN, C.EN.NT * C.UVECANJE); }
+      dodaj('Energija, viša tarifa', v - visakV, C.EN.VT, undefined, 'kWh', 'o', [12]);
+      if (visakV > 0) { dodaj('Energija, viša tarifa, iznad praga (+35 %)', visakV, C.EN.VT * C.UVECANJE, undefined, 'kWh', 'o', [12]); }
+      dodaj('Energija, niža tarifa', n - visakN, C.EN.NT, undefined, 'kWh', 'o', [12]);
+      if (visakN > 0) { dodaj('Energija, niža tarifa, iznad praga (+35 %)', visakN, C.EN.NT * C.UVECANJE, undefined, 'kWh', 'o', [12]); }
     } else {
-      dodaj('Energija', v - visakV, C.EN.JT);
-      if (visakV > 0) { dodaj('Energija, iznad praga (+35 %)', visakV, C.EN.JT * C.UVECANJE); }
+      dodaj('Energija', v - visakV, C.EN.JT, undefined, 'kWh', 'o', [12]);
+      if (visakV > 0) { dodaj('Energija, iznad praga (+35 %)', visakV, C.EN.JT * C.UVECANJE, undefined, 'kWh', 'o', [12]); }
     }
     var sol = r2(ukupno * C.SOL);
-    dodaj('Solidarna naknada', ukupno, C.SOL);
-    dodaj('Naknada za OIE', ukupno, C.OIE);
-    dodaj('Opskrbna naknada', ul.mjeseci, ul.opsk, r2(ul.mjeseci * ul.opsk), 'mj.');
-    dodaj('Popust na solidarnu naknadu', 1, 0, -sol, '');
+    dodaj('Solidarna naknada', ukupno, C.SOL, undefined, 'kWh', 'o', [14, 15]);
+    dodaj('Naknada za OIE', ukupno, C.OIE, undefined, 'kWh', 'o', [16]);
+    dodaj('Opskrbna naknada', ul.mjeseci, ul.opsk, r2(ul.mjeseci * ul.opsk), 'mj.', 'o', []);
+    dodaj('Popust na solidarnu naknadu', 1, 0, -sol, '', 'o', [14]);
     if (bijeli) {
-      dodaj('Distribucija, viša tarifa', v, C.DIS.VT);
-      dodaj('Distribucija, niža tarifa', n, C.DIS.NT);
-    } else { dodaj('Distribucija', v, C.DIS.JT); }
-    dodaj('Naknada za mjernu uslugu', ul.mjeseci, C.MJ, r2(ul.mjeseci * C.MJ), 'mj.');
+      dodaj('Distribucija, viša tarifa', v, C.DIS.VT, undefined, 'kWh', 'm', [17]);
+      dodaj('Distribucija, niža tarifa', n, C.DIS.NT, undefined, 'kWh', 'm', [17]);
+    } else { dodaj('Distribucija', v, C.DIS.JT, undefined, 'kWh', 'm', [17]); }
+    dodaj('Naknada za mjernu uslugu', ul.mjeseci, C.MJ, r2(ul.mjeseci * C.MJ), 'mj.', 'm', [17]);
     if (bijeli) {
-      dodaj('Prijenos, viša tarifa', v, C.PRI.VT);
-      dodaj('Prijenos, niža tarifa', n, C.PRI.NT);
-    } else { dodaj('Prijenos', v, C.PRI.JT); }
+      dodaj('Prijenos, viša tarifa', v, C.PRI.VT, undefined, 'kWh', 'm', [17]);
+      dodaj('Prijenos, niža tarifa', n, C.PRI.NT, undefined, 'kWh', 'm', [17]);
+    } else { dodaj('Prijenos', v, C.PRI.JT, undefined, 'kWh', 'm', [17]); }
     var bez = 0; redovi.forEach(function (r) { bez += r.iznos; }); bez = r2(bez);
     var pdv = r2(bez * C.PDV);
     return { redovi: redovi, bez: bez, pdv: pdv, ukupno: r2(bez + pdv), kwh: ukupno, visak: visak, iznadPraga: iznadPraga, dosad: dosad };
   }
 
+  // Rezultat: ukupni iznos, sažetak po skupinama i (na klik) formula za svaku stavku računa
+  function izv(niz) { return niz.map(function (i) { return '<a class="iz" href="/izvori/#iz' + i + '">[' + i + ']</a>'; }).join(''); }
+  function formulaReda(r) {
+    if (r.naziv.indexOf('Popust') === 0) { return 'jednako solidarnoj naknadi, oduzima se'; }
+    var kol = broj(r.kol) + (r.jedinica === 'mj.' ? ' mj.' : ' kWh');
+    var cij = r.jedinica === 'mj.' ? fmt(r.cijena, 3) + ' €/mj.' : f6(r.cijena) + ' €/kWh';
+    return kol + ' × ' + cij;
+  }
   function tablicaRacuna(rez) {
-    var t = '<table class="tab-rez"><thead><tr><th>Stavka</th><th class="d">Količina</th><th class="d">Cijena</th><th class="d">Iznos €</th></tr></thead><tbody>';
-    rez.redovi.forEach(function (r) {
-      var cij = r.naziv.indexOf('Popust') === 0 ? '–' : (r.jedinica === 'mj.' ? fmt(r.cijena, 3) : f6(r.cijena));
-      var kol = r.naziv.indexOf('Popust') === 0 ? '' : broj(r.kol) + (r.jedinica === 'mj.' ? ' mj.' : ' kWh');
-      t += '<tr><td>' + r.naziv + '</td><td class="d">' + kol + '</td><td class="d">' + cij + '</td><td class="d">' + eur(r.iznos) + '</td></tr>';
-    });
-    t += '<tr class="zb"><td colspan="3">Ukupno bez PDV-a</td><td class="d">' + eur(rez.bez) + '</td></tr>';
-    t += '<tr><td colspan="3">PDV 13 %</td><td class="d">' + eur(rez.pdv) + '</td></tr>';
-    t += '<tr class="uk"><td colspan="3">Ukupno za platiti</td><td class="d">' + eur(rez.ukupno) + ' €</td></tr></tbody></table>';
+    var zbroj = { o: 0, m: 0 }, en = 0;
+    rez.redovi.forEach(function (r) { zbroj[r.grupa] += r.iznos; if (r.naziv.indexOf('Energija') === 0) { en += r.iznos; } });
+    var ostaloO = zbroj.o - en;
+    var sazetak = [
+      ['Energija (cijena po Uredbi)', en],
+      ['Ostale stavke opskrbljivača (OIE, opskrbna naknada, solidarna naknada i popust)', ostaloO],
+      ['Mreža: distribucija, prijenos i mjerna usluga (HEP ODS i HOPS)', zbroj.m],
+      ['PDV 13 %', rez.pdv]
+    ];
+    var t = '<div class="racun-ukupno"><span>Ukupno za platiti</span><strong>' + eur(rez.ukupno) + ' €</strong></div>';
+    t += '<table class="tab-rez racun-sazetak"><tbody>' + sazetak.map(function (z) {
+      var udio = rez.ukupno > 0 ? Math.round(z[1] / rez.ukupno * 100) : 0;
+      return '<tr><td>' + z[0] + '<span class="udio-traka"><i style="width:' + Math.max(0, Math.min(udio, 100)) + '%"></i></span></td><td class="d">' + eur(z[1]) + ' €<small class="kn">' + udio + ' %</small></td></tr>';
+    }).join('') + '</tbody></table>';
+    var red = function (r) {
+      return '<tr><td>' + r.naziv + (r.iz.length ? ' ' + izv(r.iz) : (r.naziv === 'Opskrbna naknada' ? ' <span class="oznaka-nase">vaš unos</span>' : '')) +
+        '<small class="formula">' + formulaReda(r) + '</small></td><td class="d">' + eur(r.iznos) + '</td></tr>';
+    };
+    var sek = function (naziv, g) {
+      var rr = rez.redovi.filter(function (r) { return r.grupa === g; });
+      return '<tr class="sek"><td colspan="2">' + naziv + '</td></tr>' + rr.map(red).join('') +
+        '<tr class="zb"><td>Zbroj</td><td class="d">' + eur(r2(zbroj[g])) + '</td></tr>';
+    };
+    t += '<details class="racun-detalji"><summary>Prikaži formulu i sve stavke računa</summary>' +
+      '<p class="bilj">Svaka stavka = količina × jedinična cijena (bez PDV-a), zaokruženo na cent. Broj u zagradi vodi na službeni izvor cijene.</p>' +
+      '<div class="tab-omot"><table class="tab-rez racun-stavke"><thead><tr><th>Stavka i formula</th><th class="d">Iznos €</th></tr></thead><tbody>' +
+      sek('Obračun opskrbe (opskrbljivač)', 'o') + sek('Obračun mreže (HEP ODS i HOPS)', 'm') +
+      '<tr class="zb"><td>Ukupno bez PDV-a<small class="formula">' + eur(r2(zbroj.o)) + ' + ' + eur(r2(zbroj.m)) + '</small></td><td class="d">' + eur(rez.bez) + '</td></tr>' +
+      '<tr><td>PDV 13 %<small class="formula">' + eur(rez.bez) + ' × 0,13</small></td><td class="d">' + eur(rez.pdv) + '</td></tr>' +
+      '<tr class="uk"><td>Ukupno za platiti<small class="formula">' + eur(rez.bez) + ' + ' + eur(rez.pdv) + '</small></td><td class="d">' + eur(rez.ukupno) + ' €</td></tr>' +
+      '</tbody></table></div></details>';
     return t;
   }
 

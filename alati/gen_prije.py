@@ -94,7 +94,9 @@ pt = (sep('Opskrba električnom energijom (opskrbljivač)') + pr_('Električna e
   + '<tr><td>PDV</td><td class="c">%</td><td class="d">13 %</td><td class="d">13 %</td><td class="d">13 %</td><td class="d">bez promjene</td></tr>')
 
 wp = [('Prosječna neto plaća', '6.457', '856,99', '7.607', '1.009,62', '1.542', '+79,9 %', '+52,7 %'), ('Medijalna neto plaća', '5.569', '739,13', '6.352', '843,06', '1.324', '+79,1 %', '+57,0 %'), ('Minimalna neto plaća (približno)', '3.000', '398,17', '3.750', '497,71', '≈ 810', '+103,4 %', '+62,7 %')]
-wt = ''.join('<tr><td>' + r[0] + '</td>' + ''.join(f'<td class="d">{x}</td>' for x in r[1:]) + '</tr>' for r in wp)
+# Opcija A: iznosi u eurima, kune manjim slovima ispod; stupci rasta na mobitelu idu u zasebnu malu tablicu
+wt = ''.join(f'<tr><td>{r[0]}</td><td class="d">{r[2]}<small class="kn">{r[1]} kn</small></td><td class="d">{r[4]}<small class="kn">{r[3]} kn</small></td><td class="d">{r[5]}</td><td class="d sir">{r[6]}</td><td class="d sir">{r[7]}</td></tr>' for r in wp)
+wr = ''.join(f'<tr><td>{r[0]}</td><td class="d">{r[6]}</td><td class="d">{r[7]}</td></tr>' for r in wp)
 def tr_(l, w, st, v): return f'<div class="trk"><span class="trk-l">{l}</span><span class="trk-t"><i class="{st}" style="width:{w:.1f}%"></i></span><span class="trk-v">{v}</span></div>'
 trake = ('<div class="trake">' + tr_('Račun 100 kWh (Bijeli)', 36.5/80*100, 'rc', '+36,5 %') + tr_('Račun 260 kWh (Bijeli)', 37.5/80*100, 'rc', '+37,5 %') + tr_('Račun 260 kWh (Plavi)', 34.6/80*100, 'rc', '+34,6 %')
          + tr_('Račun iznad praga (3.600 kWh/6 mj.)', 42.2/80*100, 'rc', '+42,2 %') + tr_('Prosječna neto plaća od 2019.', 79.9/80*100, 'pl', '+79,9 %') + tr_('Prosječna neto plaća od 3/2022.', 52.7/80*100, 'pl', '+52,7 %')
@@ -124,8 +126,9 @@ html = f'''<p>Cijene za kućanstva u okviru univerzalne usluge HEP Elektre bile 
 <div class="ploca">{''.join(K)}</div></div>
 
 <h2>4. Plaće u Hrvatskoj: 2019., ožujak 2022. i 2026.</h2>
-<div class="tab-omot"><table class="tab-rez place-tab"><thead><tr><th>Plaća</th><th class="d">2019. (kn)</th><th class="d">2019. (€)</th><th class="d">3/2022. (kn)</th><th class="d">3/2022. (€)</th><th class="d">2026. (€)</th><th class="d">Rast od 2019.</th><th class="d">Rast od 3/2022.</th></tr></thead><tbody>{wt}</tbody></table></div>
-<p class="bilj">Plaće 2019.: DZS (godišnji prosjek i medijan). Ožujak 2022.: DZS, prosječna neto plaća 7.607 kn i medijalna 6.352 kn (zadnji mjesec prije poskupljenja) {ref(25)}. 2026.: prosječna neto za prvo polugodište i medijalna za svibanj 2026. Neto minimalna plaća: 3.000 kn (2019.) i 3.750 kn (2022.) {ref(29)}; za 2026. je <span class="oznaka-nase">naša procjena</span> jer ovisi o stopi poreza u mjestu prebivališta. Za cijelu 2021. prosječna neto plaća bila je 7.129 kn, a neto minimalna 3.400 kn.</p>
+<div class="tab-omot"><table class="tab-rez place-tab"><thead><tr><th>Plaća</th><th class="d">2019. (€)</th><th class="d">3/2022. (€)</th><th class="d">2026. (€)</th><th class="d sir">Rast od 2019.</th><th class="d sir">Rast od 3/2022.</th></tr></thead><tbody>{wt}</tbody></table></div>
+<table class="tab-rez place-rast samo-mob"><thead><tr><th>Rast plaće do 2026.</th><th class="d">od 2019.</th><th class="d">od 3/2022.</th></tr></thead><tbody>{wr}</tbody></table>
+<p class="bilj">Plaće 2019.: DZS, prosječna neto plaća 6.457 kn i medijalna 5.569 kn za cijelu 2019. {ref(30)} Ožujak 2022.: DZS, prosječna neto plaća 7.607 kn i medijalna 6.352 kn (zadnji mjesec prije poskupljenja) {ref(25)}. 2026.: DZS, prosječna neto plaća za prvo polugodište 2026. (1.542 €) i medijalna neto plaća za svibanj 2026. (1.324 €) {ref(31)}. Minimalna plaća: Uredbe propisuju bruto iznos {ref(29)}; neto iznosi (3.000 kn za 2019., 3.750 kn za 2022., oko 810 € za 2026.) su <span class="oznaka-nase">naš izračun</span> jer neto ovisi o porezu u mjestu prebivališta. Kune su preračunate fiksnim tečajem 1 € = 7,5345 kn.</p>
 
 <h2>5. Što to znači?</h2>
 <div class="kutija savjet"><p>Račun za istu potrošnju porastao je od 34,6 % (Plavi, 260 kWh) do 42,2 % (iznad praga). Prosječna plaća od 2019. porasla je oko 80 %, a od ožujka 2022. oko 53 %. Zato udio računa u plaći u primjerima nije porastao, ali je smanjenje manje ako se gleda od ožujka 2022.</p></div>
@@ -150,7 +153,7 @@ html = f'''<p>Cijene za kućanstva u okviru univerzalne usluge HEP Elektre bile 
 <div id="prije-kalk" class="alat"></div>
 <div id="prije-uplatnica" class="alat"></div>
 
-<div class="kutija"><h4><svg class="ikona" aria-hidden="true"><use href="#i-info"/></svg> Napomena</h4>
+<div class="kutija upozorenje"><h4><svg class="ikona" aria-hidden="true"><use href="#i-warn"/></svg> Napomena</h4>
 <p>Ovo je informativni izračun, a ne račun ni službena uplatnica. Stvarni iznos ovisi o Vašem računu, tarifnom modelu i opskrbljivaču. Računa se jedan stvarni račun jednog kućanstva uz fiksni tečaj. Sve se računa u Vašem pregledniku; ništa se ne šalje niti sprema.</p></div>
 '''
 open(OUT, 'w', encoding='utf8').write(html)
