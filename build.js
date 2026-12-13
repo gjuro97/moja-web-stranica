@@ -128,7 +128,8 @@ const SINONIMI = {
   'sastavi-prigovor': 'generator prigovor obrazac predložak pismo',
   'kontakt': 'kontakt pitanje poruka prijava pogreške',
   'izvori': 'izvori propisi pravilnik narodne novine',
-  'o-autoru': 'autor tko stoji iza'
+  'o-autoru': 'autor tko stoji iza',
+  'za-poduzetnike': 'poduzetnik poduzetništvo obrt tvrtka firma poslovni prostor opg ustanova udruga 250.000 kwh oib jalova snaga elektrana'
 };
 const pojamId = (p) => 'pojam-' + p.toLowerCase().replace(/[čć]/g, 'c').replace(/š/g, 's').replace(/ž/g, 'z').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const bezRef = (t) => String(t || '').replace(/\s*\[\d+\],?/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();

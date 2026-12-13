@@ -465,6 +465,15 @@
    "ispis": false
   },
   {
+   "slug": "za-poduzetnike",
+   "title": "Račun za struju za poduzetnike: što vrijedi, a što ne",
+   "opis": "Za obrte i tvrtke: koja pravila iz vodiča za kućanstva vrijede i za vas (prigovor, brojilo, obustava), a što se razlikuje (prag od 250.000 kWh, mrežarina, elektrane).",
+   "datoteka": "za-poduzetnike",
+   "ispis": false,
+   "kratko": "Za poduzetnike",
+   "naslov": "Za poduzetnike: što od ovog vodiča vrijedi i za vas"
+  },
+  {
    "slug": "izvori",
    "title": "Izvori",
    "opis": "Popis službenih izvora na kojima se temelje podaci na stranici Račun za struju.",
@@ -618,6 +627,12 @@
   ]
  ],
  "dnevnik": [
+  {
+   "iso": "2026-12-13",
+   "datum": "13. 12. 2026.",
+   "stranica": "za-poduzetnike",
+   "tekst": "Nova stranica „Za poduzetnike”: što od vodiča vrijedi i za kupce koji nisu kućanstva, uključujući poduzetnike sa sunčanom elektranom."
+  },
   {
    "iso": "2026-12-13",
    "datum": "13. 12. 2026.",
