@@ -31,7 +31,7 @@
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script src="/tema.js?v=548e6151"></script>
-  <link rel="stylesheet" href="/style.css?v=3a10acd9">
+  <link rel="stylesheet" href="/style.css?v=9d1d935e">
 </head>
 <body>
 
@@ -76,6 +76,7 @@
     <span class="logo-naziv">Račun za struju</span>
   </a>
   <span class="logo-podnaslov">Vodič za građane</span>
+  <button type="button" class="trazi-gumb" id="trazi-gumb" aria-label="Pretraži stranicu" aria-expanded="false" aria-controls="trazilica" hidden><svg class="ikona" aria-hidden="true"><use href="#i-search"/></svg></button>
   <button type="button" class="izbornik-gumb" id="izbornik-gumb" aria-expanded="false" aria-controls="glavni-nav">Izbornik <svg class="ikona" aria-hidden="true"><use href="#i-chevron"/></svg></button>
   <nav class="nav" id="glavni-nav" aria-label="Glavni izbornik">
     <details class="padajuci">
@@ -115,6 +116,15 @@
     <button type="button" class="tema-gumb" id="tema-gumb" aria-label="Prebaci na tamnu temu" title="Tamna / svijetla tema"><svg class="ikona i-mjesec" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ikona i-sunce" aria-hidden="true"><use href="#i-sun"/></svg></button>
   </nav>
 </header>
+<div class="trazilica" id="trazilica" role="dialog" aria-modal="false" aria-label="Pretraživanje" hidden>
+  <div class="trazilica-unutra">
+    <label for="trazi-polje" class="trazi-oznaka">Pretražite teme i pojmove</label>
+    <div class="trazi-red"><input type="search" id="trazi-polje" maxlength="60" autocomplete="off" placeholder="npr. rok za prigovor, OMM, isključenje" aria-describedby="trazi-broj"><button type="button" class="trazi-zatvori" id="trazi-zatvori" aria-label="Zatvori pretraživanje">×</button></div>
+    <div class="trazi-prijedlozi" id="trazi-prijedlozi"></div>
+    <p class="trazi-broj" id="trazi-broj" aria-live="polite"></p>
+    <ul class="trazi-rezultati" id="trazi-rezultati"></ul>
+  </div>
+</div>
 
 
 <main id="top">
@@ -123,7 +133,7 @@
 <h1 class="naslov-teme"><span class="ikona-krug"><svg class="ikona" aria-hidden="true"><use href="#i-gauge"/></svg></span>Kako očitati digitalno brojilo i dostaviti stanje</h1>
 <div class="sadrzaj stranica-teme">
 <p class="datum"><svg class="ikona" aria-hidden="true"><use href="#i-cal"/></svg> Zadnja provjera propisa: 10. 12. 2026.</p>
-<section class="odmah" aria-labelledby="odmah-dostava-ocitanja"><h2 id="odmah-dostava-ocitanja" class="odmah-naslov">Što napraviti odmah</h2><ol class="odmah-koraci"><li><span class="odmah-tekst">Pronađite broj OMM na računu</span><details class="pojam"><summary>Što je OMM</summary><div class="pojam-tekst">Broj obračunskog mjernog mjesta od 10 znamenki; na računu HEP Elektre nalazi se na poleđini. <a class="iz" href="/izvori/#iz8">[8]</a></div></details></li><li><span class="odmah-tekst">Očitajte registre 1.8.1 i 1.8.2</span><details class="pojam"><summary>Registri 1.8.1 i 1.8.2</summary><div class="pojam-tekst">1.8.1 je potrošnja u višoj, a 1.8.2 u nižoj tarifi, u kWh. Upisuje se samo cijeli dio broja. <a class="iz" href="/izvori/#iz7">[7]</a></div></details></li><li><span class="odmah-tekst">Pošaljite stanje u roku</span><details class="pojam"><summary>Do kada: zadnji dan mjeseca</summary><div class="pojam-tekst">Samoočitanje se dostavlja za zadnji dan mjeseca, dopušteno od 6 dana prije do 2 dana poslije. <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 65. st. 3.</div></details></li><li><span class="odmah-tekst">Sačuvajte fotografiju brojila i dokaz o slanju</span><details class="pojam"><summary>Zašto</summary><div class="pojam-tekst">Ako račun ipak stigne po procjeni, dokaz prilažete prigovoru.</div></details></li></ol><p class="odmah-dalje">Detaljno objašnjenje i propisi ↓</p></section>
+<section class="odmah" aria-labelledby="odmah-dostava-ocitanja"><h2 id="odmah-dostava-ocitanja" class="odmah-naslov">Što napraviti odmah</h2><ol class="odmah-koraci"><li><span class="odmah-tekst">Pronađite broj OMM na računu</span><details class="pojam" id="pojam-sto-je-omm"><summary>Što je OMM</summary><div class="pojam-tekst">Broj obračunskog mjernog mjesta od 10 znamenki; na računu HEP Elektre nalazi se na poleđini. <a class="iz" href="/izvori/#iz8">[8]</a></div></details></li><li><span class="odmah-tekst">Očitajte registre 1.8.1 i 1.8.2</span><details class="pojam" id="pojam-registri-1-8-1-i-1-8-2"><summary>Registri 1.8.1 i 1.8.2</summary><div class="pojam-tekst">1.8.1 je potrošnja u višoj, a 1.8.2 u nižoj tarifi, u kWh. Upisuje se samo cijeli dio broja. <a class="iz" href="/izvori/#iz7">[7]</a></div></details></li><li><span class="odmah-tekst">Pošaljite stanje u roku</span><details class="pojam" id="pojam-do-kada-zadnji-dan-mjeseca"><summary>Do kada: zadnji dan mjeseca</summary><div class="pojam-tekst">Samoočitanje se dostavlja za zadnji dan mjeseca, dopušteno od 6 dana prije do 2 dana poslije. <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 65. st. 3.</div></details></li><li><span class="odmah-tekst">Sačuvajte fotografiju brojila i dokaz o slanju</span><details class="pojam" id="pojam-zasto-cuvati-dokaz-o-ocitanju"><summary>Zašto čuvati dokaz o očitanju</summary><div class="pojam-tekst">Ako račun ipak stigne po procjeni, dokaz prilažete prigovoru.</div></details></li></ol><p class="odmah-dalje">Detaljno objašnjenje i propisi ↓</p></section>
 <h4><svg class="ikona" aria-hidden="true"><use href="#i-info"/></svg> 1. Pronađite broj obračunskog mjernog mjesta (OMM)</h4>
           <p><strong>OMM</strong> je jedinstveni identifikacijski broj obračunskog mjernog mjesta. Sastoji se od <strong>10 znamenki</strong>, a na računu HEP Elektre nalazi se na <strong>poleđini računa</strong> <a class="iz" href="/izvori/#iz8">[8]</a>. Oznaka obračunskog mjernog mjesta mora biti prikazana na svim ispravama koje se na njega odnose <a class="iz" href="/izvori/#iz7">[7]</a>, pa je potražite i na računu drugog opskrbljivača.</p>
           <p class="mala">Objašnjenje: <a href="https://www.hep.hr/elektra/kupci/cesta-pitanja/podaci-o-kupcu-utvrdjivanje-identiteta-kupca-hep-elektre/1531" target="_blank" rel="noopener">HEP Elektra, Podaci o kupcu</a> · <a href="https://www.hep.hr/elektra/UserDocsImages/dokumenti/cesta-pitanja/Pojasnjenje_racuna_kucanstvo_polugodisnji_2024.pdf" target="_blank" rel="noopener">primjer računa s objašnjenjem (PDF)</a></p>
@@ -188,7 +198,7 @@
   </div>
 </footer>
 
-<script src="/script.js?v=3bc9ed11"></script>
+<script src="/trazilica.js?v=c1a80eee"></script><script src="/script.js?v=86741c36"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
   data-cf-beacon='{"token": "fbabf64d8c4d4df8980dca0297f5e22a"}'></script>
 </body>

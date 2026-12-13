@@ -31,7 +31,7 @@
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script src="/tema.js?v=548e6151"></script>
-  <link rel="stylesheet" href="/style.css?v=3a10acd9">
+  <link rel="stylesheet" href="/style.css?v=9d1d935e">
 </head>
 <body>
 
@@ -76,6 +76,7 @@
     <span class="logo-naziv">Račun za struju</span>
   </a>
   <span class="logo-podnaslov">Vodič za građane</span>
+  <button type="button" class="trazi-gumb" id="trazi-gumb" aria-label="Pretraži stranicu" aria-expanded="false" aria-controls="trazilica" hidden><svg class="ikona" aria-hidden="true"><use href="#i-search"/></svg></button>
   <button type="button" class="izbornik-gumb" id="izbornik-gumb" aria-expanded="false" aria-controls="glavni-nav">Izbornik <svg class="ikona" aria-hidden="true"><use href="#i-chevron"/></svg></button>
   <nav class="nav" id="glavni-nav" aria-label="Glavni izbornik">
     <details class="padajuci">
@@ -115,6 +116,15 @@
     <button type="button" class="tema-gumb" id="tema-gumb" aria-label="Prebaci na tamnu temu" title="Tamna / svijetla tema"><svg class="ikona i-mjesec" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ikona i-sunce" aria-hidden="true"><use href="#i-sun"/></svg></button>
   </nav>
 </header>
+<div class="trazilica" id="trazilica" role="dialog" aria-modal="false" aria-label="Pretraživanje" hidden>
+  <div class="trazilica-unutra">
+    <label for="trazi-polje" class="trazi-oznaka">Pretražite teme i pojmove</label>
+    <div class="trazi-red"><input type="search" id="trazi-polje" maxlength="60" autocomplete="off" placeholder="npr. rok za prigovor, OMM, isključenje" aria-describedby="trazi-broj"><button type="button" class="trazi-zatvori" id="trazi-zatvori" aria-label="Zatvori pretraživanje">×</button></div>
+    <div class="trazi-prijedlozi" id="trazi-prijedlozi"></div>
+    <p class="trazi-broj" id="trazi-broj" aria-live="polite"></p>
+    <ul class="trazi-rezultati" id="trazi-rezultati"></ul>
+  </div>
+</div>
 
 
 <main id="top">
@@ -147,8 +157,8 @@
   </div>
 </footer>
 
-<script src="/script.js?v=3bc9ed11"></script>
-<script src="/alati.js?v=da52e166"></script>
+<script src="/trazilica.js?v=c1a80eee"></script><script src="/script.js?v=86741c36"></script>
+<script src="/alati.js?v=8723d37d"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
   data-cf-beacon='{"token": "fbabf64d8c4d4df8980dca0297f5e22a"}'></script>
 </body>

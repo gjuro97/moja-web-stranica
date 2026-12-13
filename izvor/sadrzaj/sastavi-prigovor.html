@@ -32,12 +32,13 @@
           </fieldset>
 
           <label for="g-primatelj">Naziv primatelja (prepišite s računa)</label>
-          <input type="text" id="g-primatelj" placeholder="npr. naziv opskrbljivača s računa">
+          <input type="text" id="g-primatelj" maxlength="120" placeholder="npr. naziv opskrbljivača s računa">
 
           <div class="red">
             <div>
               <label for="g-racun">Broj računa <span class="obavezno">*</span></label>
-              <input type="text" id="g-racun" inputmode="text">
+              <input type="text" id="g-racun" inputmode="numeric" maxlength="20" pattern="[0-9]*" autocomplete="off" placeholder="npr. 0123456789" aria-describedby="g-racun-pomoc">
+              <span class="polje-pomoc" id="g-racun-pomoc">Samo znamenke, kako piše na računu.</span>
             </div>
             <div>
               <label for="g-datum">Datum računa <span class="obavezno">*</span></label>
@@ -71,28 +72,28 @@
             <div class="red">
               <div>
                 <label for="g-vt">Registar 1.8.1 (VT), kWh <span class="obavezno">*</span></label>
-                <input type="text" id="g-vt" inputmode="numeric" maxlength="9" pattern="[0-9]*" autocomplete="off" aria-describedby="g-vt-poruka">
+                <input type="text" id="g-vt" inputmode="numeric" maxlength="7" pattern="[0-9]*" autocomplete="off" aria-describedby="g-vt-poruka">
                 <p class="polje-pomoc" id="g-vt-poruka" aria-live="polite"></p>
               </div>
               <div>
                 <label for="g-nt">Registar 1.8.2 (NT), kWh</label>
-                <input type="text" id="g-nt" inputmode="numeric" maxlength="9" pattern="[0-9]*" autocomplete="off" aria-describedby="g-nt-poruka">
+                <input type="text" id="g-nt" inputmode="numeric" maxlength="7" pattern="[0-9]*" autocomplete="off" aria-describedby="g-nt-poruka">
                 <p class="polje-pomoc" id="g-nt-poruka" aria-live="polite"></p>
               </div>
             </div>
           </div>
 
           <label for="g-opis">Dodatno objašnjenje (nije obavezno)</label>
-          <textarea id="g-opis" rows="3" placeholder="Kratko opišite što se dogodilo."></textarea>
+          <textarea id="g-opis" rows="3" maxlength="1000" placeholder="Kratko opišite što se dogodilo."></textarea>
 
           <label for="g-ime">Ime i prezime <span class="obavezno">*</span></label>
-          <input type="text" id="g-ime" autocomplete="name">
+          <input type="text" id="g-ime" maxlength="60" autocomplete="name" placeholder="npr. Ivo Ivić">
 
           <label for="g-adresa">Adresa <span class="obavezno">*</span></label>
-          <input type="text" id="g-adresa" autocomplete="street-address">
+          <input type="text" id="g-adresa" maxlength="120" autocomplete="street-address" placeholder="Ulica i broj, poštanski broj i mjesto">
 
           <label for="g-kontakt">Kontakt (telefon ili e-pošta)</label>
-          <input type="text" id="g-kontakt">
+          <input type="text" id="g-kontakt" maxlength="60" placeholder="telefon ili e-pošta">
         </form>
 
         <div class="generator-izlaz">

@@ -31,7 +31,7 @@
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script src="/tema.js?v=548e6151"></script>
-  <link rel="stylesheet" href="/style.css?v=3a10acd9">
+  <link rel="stylesheet" href="/style.css?v=9d1d935e">
 </head>
 <body>
 
@@ -76,6 +76,7 @@
     <span class="logo-naziv">Račun za struju</span>
   </a>
   <span class="logo-podnaslov">Vodič za građane</span>
+  <button type="button" class="trazi-gumb" id="trazi-gumb" aria-label="Pretraži stranicu" aria-expanded="false" aria-controls="trazilica" hidden><svg class="ikona" aria-hidden="true"><use href="#i-search"/></svg></button>
   <button type="button" class="izbornik-gumb" id="izbornik-gumb" aria-expanded="false" aria-controls="glavni-nav">Izbornik <svg class="ikona" aria-hidden="true"><use href="#i-chevron"/></svg></button>
   <nav class="nav" id="glavni-nav" aria-label="Glavni izbornik">
     <details class="padajuci">
@@ -115,6 +116,15 @@
     <button type="button" class="tema-gumb" id="tema-gumb" aria-label="Prebaci na tamnu temu" title="Tamna / svijetla tema"><svg class="ikona i-mjesec" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ikona i-sunce" aria-hidden="true"><use href="#i-sun"/></svg></button>
   </nav>
 </header>
+<div class="trazilica" id="trazilica" role="dialog" aria-modal="false" aria-label="Pretraživanje" hidden>
+  <div class="trazilica-unutra">
+    <label for="trazi-polje" class="trazi-oznaka">Pretražite teme i pojmove</label>
+    <div class="trazi-red"><input type="search" id="trazi-polje" maxlength="60" autocomplete="off" placeholder="npr. rok za prigovor, OMM, isključenje" aria-describedby="trazi-broj"><button type="button" class="trazi-zatvori" id="trazi-zatvori" aria-label="Zatvori pretraživanje">×</button></div>
+    <div class="trazi-prijedlozi" id="trazi-prijedlozi"></div>
+    <p class="trazi-broj" id="trazi-broj" aria-live="polite"></p>
+    <ul class="trazi-rezultati" id="trazi-rezultati"></ul>
+  </div>
+</div>
 
 
 <main id="top">
@@ -124,7 +134,7 @@
 <div class="sadrzaj stranica-teme">
 <p class="datum"><svg class="ikona" aria-hidden="true"><use href="#i-cal"/></svg> Zadnja provjera propisa: 10. 12. 2026.</p>
 <p class="izmjena"><svg class="ikona" aria-hidden="true"><use href="#i-info"/></svg> <span><strong>Zadnja izmjena sadržaja (13. 12. 2026.):</strong> Dopunjeno: treći slučaj kada je procjena dopuštena (čl. 66. st. 1.) i na čemu se procjena temelji kod polugodišnjeg obračuna (čl. 66. st. 5.). <a href="/izvori/#izmjene">Sve izmjene</a></span></p>
-<section class="odmah" aria-labelledby="odmah-procijenjena-potrosnja"><h2 id="odmah-procijenjena-potrosnja" class="odmah-naslov">Što napraviti odmah</h2><ol class="odmah-koraci"><li><span class="odmah-tekst">Očitajte brojilo i dostavite stanje</span><details class="pojam"><summary>Do kada: zadnji dan mjeseca</summary><div class="pojam-tekst">Samoočitanje se dostavlja za zadnji dan mjeseca, dopušteno od 6 dana prije do 2 dana poslije. <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 65. st. 3.</div></details><a class="odmah-link" href="/dostava-ocitanja/">Kako dostaviti očitanje ›</a></li><li><span class="odmah-tekst">Provjerite je li procjena bila dopuštena</span><details class="pojam"><summary>Tri slučaja kad je procjena dopuštena</summary><div class="pojam-tekst">Brojilo se ne može očitati; kupac sa samoočitanjem nije dostavio očitanje u roku; ili očitanje nije dostavljeno odnosno odstupa više od 30 % od istog razdoblja prethodnih godina. <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 66. st. 1.</div></details></li><li><span class="odmah-tekst">Sačuvajte dokaz o slanju očitanja</span><details class="pojam"><summary>Gubitak prava na samoočitanje</summary><div class="pojam-tekst">Tri uzastopna mjeseca bez očitanja u roku i propisanom obliku, nakon pisane obavijesti, znače privremeni gubitak prava do isteka sljedećeg polugodišnjeg razdoblja. <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 65. st. 5.</div></details></li><li><span class="odmah-tekst">Ponavlja se? Podnesite prigovor</span><details class="pojam"><summary>Rok za prigovor: 20 dana</summary><div class="pojam-tekst">Računa se od datuma izdavanja na računu, ne od dana primitka. Primjer: račun izdan 1. 12., rok ističe 21. 12. <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 127. st. 1.</div></details><a class="odmah-link" href="/sastavi-prigovor/">Sastavi prigovor ›</a></li></ol><p class="odmah-dalje">Detaljno objašnjenje i propisi ↓</p></section>
+<section class="odmah" aria-labelledby="odmah-procijenjena-potrosnja"><h2 id="odmah-procijenjena-potrosnja" class="odmah-naslov">Što napraviti odmah</h2><ol class="odmah-koraci"><li><span class="odmah-tekst">Očitajte brojilo i dostavite stanje</span><details class="pojam" id="pojam-do-kada-zadnji-dan-mjeseca"><summary>Do kada: zadnji dan mjeseca</summary><div class="pojam-tekst">Samoočitanje se dostavlja za zadnji dan mjeseca, dopušteno od 6 dana prije do 2 dana poslije. <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 65. st. 3.</div></details><a class="odmah-link" href="/dostava-ocitanja/">Kako dostaviti očitanje ›</a></li><li><span class="odmah-tekst">Provjerite je li procjena bila dopuštena</span><details class="pojam" id="pojam-tri-slucaja-kad-je-procjena-dopustena"><summary>Tri slučaja kad je procjena dopuštena</summary><div class="pojam-tekst">Brojilo se ne može očitati; kupac sa samoočitanjem nije dostavio očitanje u roku; ili očitanje nije dostavljeno odnosno odstupa više od 30 % od istog razdoblja prethodnih godina. <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 66. st. 1.</div></details></li><li><span class="odmah-tekst">Sačuvajte dokaz o slanju očitanja</span><details class="pojam" id="pojam-gubitak-prava-na-samoocitanje"><summary>Gubitak prava na samoočitanje</summary><div class="pojam-tekst">Tri uzastopna mjeseca bez očitanja u roku i propisanom obliku, nakon pisane obavijesti, znače privremeni gubitak prava do isteka sljedećeg polugodišnjeg razdoblja. <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 65. st. 5.</div></details></li><li><span class="odmah-tekst">Ponavlja se? Podnesite prigovor</span><details class="pojam" id="pojam-rok-za-prigovor-20-dana"><summary>Rok za prigovor: 20 dana</summary><div class="pojam-tekst">Računa se od datuma izdavanja na računu, ne od dana primitka. Primjer: račun izdan 1. 12., rok ističe 21. 12. <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 127. st. 1.</div></details><a class="odmah-link" href="/sastavi-prigovor/">Sastavi prigovor ›</a></li></ol><p class="odmah-dalje">Detaljno objašnjenje i propisi ↓</p></section>
 <h4><svg class="ikona" aria-hidden="true"><use href="#i-info"/></svg> Što se dogodilo?</h4>
           <p>Osjećaj da nemate kontrolu nad obračunom je razumljiv. Evo što propis dopušta i što se od koga traži.</p>
 
@@ -177,7 +187,7 @@
   </div>
 </footer>
 
-<script src="/script.js?v=3bc9ed11"></script>
+<script src="/trazilica.js?v=c1a80eee"></script><script src="/script.js?v=86741c36"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
   data-cf-beacon='{"token": "fbabf64d8c4d4df8980dca0297f5e22a"}'></script>
 </body>

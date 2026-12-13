@@ -388,7 +388,11 @@
   // ---------- ograničenje unosa: najviše 7 znamenki u svim poljima za kWh ----------
   document.addEventListener('input', function (e) {
     var t = e.target;
-    if (t && t.getAttribute && t.getAttribute('inputmode') === 'numeric' && t.value.length > 7) { t.value = t.value.slice(0, 7); }
+    if (!t || !t.getAttribute) { return; }
+    var im = t.getAttribute('inputmode'), v = t.value, n = v;
+    if (im === 'numeric') { n = v.replace(/\D/g, '').slice(0, 7); }                       // stanje brojila i kWh: samo znamenke, najviše 7
+    else if (im === 'decimal') { n = v.replace(/[^0-9,.]/g, ''); }                     // iznosi: samo znamenke, točka i zarez else if (t.id === 'upl-ime') { n = v.replace(/[^A-Za-zČĆŽŠĐčćžšđÀ-ÖØ-öø-ÿ' .-]/g, ''); }
+    if (n !== v) { t.value = n; }
   });
 
   // ---------- pokretanje i izvoz za testove ----------

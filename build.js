@@ -43,7 +43,7 @@ function slozi(p) {
     .replace(/{{OPIS}}/g, esc(p.opis))
     .replace(/{{URL}}/g, url)
     .replace(/{{SLIKA}}/g, cfg.domena + cfg.slika)
-    .replace('{{VERZIJA}}', hashDat('style.css')).replace('{{VJS}}', hashDat('script.js')).replace('{{VTEMA}}', hashDat('tema.js'))
+    .replace('{{VERZIJA}}', hashDat('style.css')).replace('{{VJS}}', hashDat('script.js')).replace('{{VTRAZI}}', hashDat('trazilica.js')).replace('{{VTEMA}}', hashDat('tema.js'))
     .replace('{{GLAVA}}', p.glava || '')
     .replace('{{SIMBOLI}}', simboli)
     .replace('{{IZBORNIK}}', izbornik)
@@ -93,11 +93,50 @@ function odmahBlok(t) {
   return '<section class="odmah" aria-labelledby="odmah-' + t.slug + '"><h2 id="odmah-' + t.slug + '" class="odmah-naslov">Što napraviti odmah</h2><ol class="odmah-koraci">' +
     t.odmah.map(function (k) {
       let h = '<li><span class="odmah-tekst">' + k.k + '</span>';
-      if (k.p) h += '<details class="pojam"><summary>' + k.p + '</summary><div class="pojam-tekst">' + izvoriUTekstu(k.d) + '</div></details>';
+      if (k.p) h += '<details class="pojam" id="' + pojamId(k.p) + '"><summary>' + k.p + '</summary><div class="pojam-tekst">' + izvoriUTekstu(k.d) + '</div></details>';
       if (k.l) h += '<a class="odmah-link" href="' + k.l[0] + '">' + k.l[1] + ' ›</a>';
       return h + '</li>';
     }).join('') + '</ol><p class="odmah-dalje">Detaljno objašnjenje i propisi ↓</p></section>\n';
 }
+
+// ---- Indeks za tražilicu u zaglavlju (public/trazilica.js) ----
+// Stranice (naslov, opis, koraci) i ključni pojmovi iz okvira "Što napraviti odmah"; sinonimi pomažu kad korisnik upiše svoj izraz.
+const SINONIMI = {
+  'naglo-povecanje-racuna': 'visok račun veći skup dvostruko povećanje',
+  'provjera-racuna': 'provjera kontrola pogreška greška obračun stavke',
+  'velika-doplata': 'doplata naknadni obračun razlika ponovni obračun dug',
+  'procijenjena-potrosnja': 'procjena akontacija nije očitano',
+  'neispravno-brojilo': 'brojilo kvar neispravno vaga sat plomba tarife ne prebacuje',
+  'zamjena-brojila': 'zamjena novo brojilo potvrda staro brojilo',
+  'dostava-ocitanja': 'očitanje stanje brojila slanje sms aplikacija 1.8.1 1.8.2 omm',
+  'podnosenje-prigovora': 'prigovor žalba reklamacija rok 20 dana hera',
+  'tumacenje-racuna': 'stavke računa mrežarina opskrbna naknada solidarna oie',
+  'iskljucenje-struje': 'isključenje iskljucenje opomena ne mogu platiti dug obustava',
+  'kako-smanjiti-racun': 'ušteda smanjiti štednja niža tarifa',
+  'koliko-kosta-100-kwh': 'cijena kwh koliko košta 100 kwh',
+  'cijene-struje': 'cijene povijest eurostat europa',
+  'placamo-li-skupo-struju': 'skupo plaće usporedba 2019 2022',
+  'informativni-izracun': 'kalkulator izračun računa',
+  'bijeli-ili-plavi-model': 'bijeli plavi model tarifni model dvotarifno jednotarifno',
+  'sastavi-prigovor': 'generator prigovor obrazac predložak pismo',
+  'kontakt': 'kontakt pitanje poruka prijava pogreške',
+  'izvori': 'izvori propisi pravilnik narodne novine',
+  'o-autoru': 'autor tko stoji iza'
+};
+const pojamId = (p) => 'pojam-' + p.toLowerCase().replace(/[čć]/g, 'c').replace(/š/g, 's').replace(/ž/g, 'z').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const bezRef = (t) => String(t || '').replace(/\s*\[\d+\],?/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const indeks = [];
+const vidjeni = {};
+sveStavke.concat(cfg.ostale).forEach((t) => {
+  indeks.push({ n: t.naslov || t.title, u: putanja(t.slug), s: bezRef(t.opis || t.sazetak || ''),
+    k: [t.kratko || '', SINONIMI[t.slug] || '', (t.odmah || []).map((o) => o.k + ' ' + (o.p || '')).join(' ')].join(' ') });
+  (t.odmah || []).forEach((o) => {
+    if (!o.p || vidjeni[o.p]) return;
+    vidjeni[o.p] = 1;
+    indeks.push({ n: o.p, u: putanja(t.slug) + '#' + pojamId(o.p), s: bezRef(o.d).slice(0, 160), k: o.k + ' ' + (t.kratko || ''), p: 1, iz: t.kratko || t.title });
+  });
+});
+fs.writeFileSync(path.join(JAVNO, 'trazilica.js'), '// Generira build.js, ne mijenjati ručno.\nwindow.TRAZILICA=' + JSON.stringify(indeks) + ';\n');
 const stranice = [];
 
 // Rezultati pretrage (sve teme, skriveno dok korisnik ne počne tipkati)

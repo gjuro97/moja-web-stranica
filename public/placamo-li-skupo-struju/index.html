@@ -31,7 +31,7 @@
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script src="/tema.js?v=548e6151"></script>
-  <link rel="stylesheet" href="/style.css?v=3a10acd9">
+  <link rel="stylesheet" href="/style.css?v=9d1d935e">
 </head>
 <body>
 
@@ -76,6 +76,7 @@
     <span class="logo-naziv">Račun za struju</span>
   </a>
   <span class="logo-podnaslov">Vodič za građane</span>
+  <button type="button" class="trazi-gumb" id="trazi-gumb" aria-label="Pretraži stranicu" aria-expanded="false" aria-controls="trazilica" hidden><svg class="ikona" aria-hidden="true"><use href="#i-search"/></svg></button>
   <button type="button" class="izbornik-gumb" id="izbornik-gumb" aria-expanded="false" aria-controls="glavni-nav">Izbornik <svg class="ikona" aria-hidden="true"><use href="#i-chevron"/></svg></button>
   <nav class="nav" id="glavni-nav" aria-label="Glavni izbornik">
     <details class="padajuci">
@@ -115,6 +116,15 @@
     <button type="button" class="tema-gumb" id="tema-gumb" aria-label="Prebaci na tamnu temu" title="Tamna / svijetla tema"><svg class="ikona i-mjesec" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ikona i-sunce" aria-hidden="true"><use href="#i-sun"/></svg></button>
   </nav>
 </header>
+<div class="trazilica" id="trazilica" role="dialog" aria-modal="false" aria-label="Pretraživanje" hidden>
+  <div class="trazilica-unutra">
+    <label for="trazi-polje" class="trazi-oznaka">Pretražite teme i pojmove</label>
+    <div class="trazi-red"><input type="search" id="trazi-polje" maxlength="60" autocomplete="off" placeholder="npr. rok za prigovor, OMM, isključenje" aria-describedby="trazi-broj"><button type="button" class="trazi-zatvori" id="trazi-zatvori" aria-label="Zatvori pretraživanje">×</button></div>
+    <div class="trazi-prijedlozi" id="trazi-prijedlozi"></div>
+    <p class="trazi-broj" id="trazi-broj" aria-live="polite"></p>
+    <ul class="trazi-rezultati" id="trazi-rezultati"></ul>
+  </div>
+</div>
 
 
 <main id="top">
@@ -136,8 +146,13 @@
 <figure class="slika-primjer"><img src="/slike/racun-2019-obracun-po-mjestu-primjer.png" alt="Obračun po mjestu potrošnje, raščlamba na prijenos, distribuciju i opskrbu, s izmišljenim podacima" loading="lazy">
 <figcaption>Obračun po mjestu potrošnje – raščlamba na prijenos, distribuciju i opskrbu. Oznake: 1 – broj obračunskog mjesta (izmišljen), 2 – broj brojila (izmišljen).</figcaption></figure>
 
+<h3>Za usporedbu: stvarni račun iz studenoga 2026.</h3>
+<figure class="slika-primjer"><img src="/slike/poledina-racuna-hep-opskrba-primjer.png" alt="Račun za studeni 2026., obračun opskrbe i obračun mreže, model bijeli, 102 kWh VT i 23 kWh NT, s izmišljenim podacima o kupcu" loading="lazy">
+<figcaption>Račun za razdoblje 1. 11. – 30. 11. 2026. (model bijeli, potrošnja 102 kWh VT + 23 kWh NT, ukupno 25,97 € s PDV-om). Broj obračunskog mjesta, broj brojila i podaci o osobi su izmišljeni, iznosi i jedinične cijene su s originalnog računa.</figcaption></figure>
+<p>Usporedba se temelji na ova dva stvarna računa istog kućanstva: cijene „do 3/2022.” preuzete su s računa iz siječnja 2019., a cijene „2026.” s računa iz studenoga 2026. Cijene s računa iz 2026. podudaraju se s propisanima: energija prema Uredbi <a class="iz" href="/izvori/#iz12">[12]</a>, mrežarina prema odlukama HERA-e <a class="iz" href="/izvori/#iz17">[17]</a>, naknada za OIE <a class="iz" href="/izvori/#iz16">[16]</a>. Opskrbna naknada (0,982 €/mj.) preuzeta je s računa i kod drugih opskrbljivača može biti drukčija.</p>
+
 <h2>2. Cijene pojedinih stavki: do 31. 3. 2022. i 2026.</h2>
-<p class="bilj">Sve cijene su bez PDV-a. Kune su preračunate fiksnim tečajem 1 € = 7,53450 kn i zaokružene na 3 decimale. Za razdoblje do 31. 3. 2022. korištene su jedinične cijene kako su ispisane na računu iz 2019. (cijene su u tom razdoblju bile iste).</p>
+<p class="bilj">Sve cijene su bez PDV-a. Kune su preračunate fiksnim tečajem 1 € = 7,53450 kn i zaokružene na 3 decimale. Za razdoblje do 31. 3. 2022. korištene su jedinične cijene kako su ispisane na računu iz 2019. (cijene su u tom razdoblju bile iste), a za 2026. jedinične cijene s računa iz studenoga 2026.</p>
 <div class="tab-omot"><table class="tab-rez cijene-tab"><thead><tr><th>Stavka</th><th class="c">Jed.</th><th class="d">Do 3/2022. (kn)</th><th class="d">Do 3/2022. (€)</th><th class="d">2026. (€)</th><th class="d">Promjena</th></tr></thead><tbody><tr class="sek"><td colspan="6">Opskrba električnom energijom (opskrbljivač)</td></tr><tr class=""><td>Električna energija – viša tarifa (VT)</td><td class="c">kWh</td><td class="d">0,49</td><td class="d">0,065</td><td class="d">0,097</td><td class="d prom">+49,4 %</td></tr><tr class=""><td>Električna energija – niža tarifa (NT)</td><td class="c">kWh</td><td class="d">0,24</td><td class="d">0,032</td><td class="d">0,048</td><td class="d prom">+49,7 %</td></tr><tr class=""><td>Naknada za opskrbu</td><td class="c">mj.</td><td class="d">7,40</td><td class="d">0,982</td><td class="d">0,982</td><td class="d prom">−0,0 %</td></tr><tr class="sek"><td colspan="6">Korištenje prijenosne mreže (HOPS)</td></tr><tr class=""><td>Prijenos – VT</td><td class="c">kWh</td><td class="d">0,11</td><td class="d">0,015</td><td class="d">0,021</td><td class="d prom">+45,6 %</td></tr><tr class=""><td>Prijenos – NT</td><td class="c">kWh</td><td class="d">0,05</td><td class="d">0,007</td><td class="d">0,008</td><td class="d prom">+23,2 %</td></tr><tr class="sek"><td colspan="6">Korištenje distribucijske mreže (HEP ODS)</td></tr><tr class=""><td>Distribucija – VT</td><td class="c">kWh</td><td class="d">0,24</td><td class="d">0,032</td><td class="d">0,044</td><td class="d prom">+39,5 %</td></tr><tr class=""><td>Distribucija – NT</td><td class="c">kWh</td><td class="d">0,12</td><td class="d">0,016</td><td class="d">0,021</td><td class="d prom">+28,8 %</td></tr><tr class=""><td>Naknada za obračunsko mjerno mjesto</td><td class="c">mj.</td><td class="d">10,00</td><td class="d">1,327</td><td class="d">1,983</td><td class="d prom">+49,4 %</td></tr><tr class="sek"><td colspan="6">Naknade propisane posebnim propisima</td></tr><tr class=""><td>Naknada za poticanje proizvodnje iz OIE</td><td class="c">kWh</td><td class="d">0,1050</td><td class="d">0,014</td><td class="d">0,013</td><td class="d prom">−5,0 %</td></tr><tr><td>Solidarna naknada (u 2019. poništena popustom)</td><td class="c">kWh</td><td class="d">0,03</td><td class="d">0,004</td><td class="d">–</td><td class="d">–</td></tr><tr class="sek"><td colspan="6">Zbirne stavke (kako ih prikazuje zbirni dio računa)</td></tr><tr class="zb"><td>Ukupna cijena kWh – VT (opskrba + prijenos + distribucija)</td><td class="c">kWh</td><td class="d">0,84</td><td class="d">0,111</td><td class="d">0,163</td><td class="d prom">+46,1 %</td></tr><tr class="zb"><td>Ukupna cijena kWh – NT</td><td class="c">kWh</td><td class="d">0,41</td><td class="d">0,054</td><td class="d">0,076</td><td class="d prom">+40,4 %</td></tr><tr class="zb"><td>Naknada za obračunsko mjerno mjesto i opskrbu</td><td class="c">mj.</td><td class="d">17,40</td><td class="d">2,309</td><td class="d">2,965</td><td class="d prom">+28,4 %</td></tr><tr class="zb"><td>Plavi model: ukupna cijena kWh (energija + mreža)</td><td class="c">kWh</td><td class="d">0,77</td><td class="d">0,102</td><td class="d">0,144</td><td class="d prom">+40,6 %</td></tr><tr><td>PDV</td><td class="c">%</td><td class="d">13 %</td><td class="d">13 %</td><td class="d">13 %</td><td class="d">bez promjene</td></tr></tbody></table></div>
 <p class="bilj">Postotna promjena računata je iz neokruglih iznosa (npr. VT opskrba 2026.: 0,097189 €/kWh). Cijena energije za 2026. vrijedi za potrošnju do 3.000 kWh u šest mjeseci (razdoblje 1. 10. 2026. – 31. 3. 2027.); iznad toga energija je skuplja za 35 % <a class="iz" href="/izvori/#iz12">[12]</a>. Mrežne naknade vrijede od 1. 1. 2026. <a class="iz" href="/izvori/#iz17">[17]</a> Cijene do 31. 3. 2022.: <a class="iz" href="/izvori/#iz21">[21]</a><a class="iz" href="/izvori/#iz22">[22]</a><a class="iz" href="/izvori/#iz23">[23]</a><a class="iz" href="/izvori/#iz24">[24]</a> Dio cijene energije u kunama izveden je iz zbroja stavki (<span class="oznaka-nase">naš izračun</span>).</p>
 <div class="kutija savjet"><h4><svg class="ikona" aria-hidden="true"><use href="#i-info"/></svg> Što se najviše promijenilo?</h4>
@@ -213,8 +228,8 @@
   </div>
 </footer>
 
-<script src="/script.js?v=3bc9ed11"></script>
-<script src="/prije.js?v=018e5a3a"></script>
+<script src="/trazilica.js?v=c1a80eee"></script><script src="/script.js?v=86741c36"></script>
+<script src="/prije.js?v=f95dac92"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
   data-cf-beacon='{"token": "fbabf64d8c4d4df8980dca0297f5e22a"}'></script>
 </body>

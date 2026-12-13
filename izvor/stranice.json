@@ -246,7 +246,7 @@
       "odmah": [
         {
           "k": "Na dan zamjene zapišite stanja oba brojila",
-          "p": "Što zapisati",
+          "p": "Što zapisati pri zamjeni brojila",
           "d": "Završno stanje starog i početno stanje novog brojila, za višu i nižu tarifu, s datumom; najbolje uz fotografiju."
         },
         {
@@ -305,7 +305,7 @@
         },
         {
           "k": "Sačuvajte fotografiju brojila i dokaz o slanju",
-          "p": "Zašto",
+          "p": "Zašto čuvati dokaz o očitanju",
           "d": "Ako račun ipak stigne po procjeni, dokaz prilažete prigovoru."
         }
       ]
@@ -386,7 +386,7 @@
         },
         {
           "k": "Usporedite jedinične cijene",
-          "p": "Gdje su cijene",
+          "p": "Gdje su propisane cijene",
           "d": "Sve propisane cijene po kWh i mjesečne naknade navedene su u temi Koliko košta 100 kWh struje.",
           "l": [
             "/koliko-kosta-100-kwh/",
@@ -737,6 +737,34 @@
       "datum": "13. 12. 2026.",
       "stranica": "bijeli-ili-plavi-model",
       "tekst": "Dodano upozorenje da stranica nije službena i da je izračun informativan."
+    },
+    {
+      "iso": "2026-12-13",
+      "datum": "13. 12. 2026.",
+      "stranica": "placamo-li-skupo-struju",
+      "tekst": "Dodan stvarni račun iz studenoga 2026. i napomena da su cijene „2026.” preuzete s tog računa (podudaraju se s propisanima)."
+    },
+    {
+      "iso": "2026-12-13",
+      "datum": "13. 12. 2026.",
+      "stranica": "sastavi-prigovor",
+      "tekst": "Stroža provjera unosa: broj računa i stanja brojila samo znamenke (stanje do 7 znamenki), ime bez brojki, provjera kontakta, datumi ne smiju biti u budućnosti."
+    },
+    {
+      "iso": "2026-12-13",
+      "datum": "13. 12. 2026.",
+      "stranica": "informativni-izracun",
+      "tekst": "U polja za stanje brojila i kWh mogu se upisati samo znamenke, najviše 7.",
+      "stranice": [
+        "informativni-izracun",
+        "bijeli-ili-plavi-model"
+      ]
+    },
+    {
+      "iso": "2026-12-13",
+      "datum": "13. 12. 2026.",
+      "stranica": "",
+      "tekst": "U zaglavlje dodana tražilica tema i ključnih pojmova (ikona povećala)."
     }
   ]
 }

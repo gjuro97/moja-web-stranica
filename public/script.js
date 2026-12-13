@@ -125,6 +125,38 @@ function provjeriBroj(id, porukaId, jeOmm) {
   return vr;
 }
 
+
+// ---- Ograničenje unosa u generatoru: dopušteni znakovi po polju (ostali se uklanjaju dok se tipka) ----
+var FILTRI_UNOSA = {
+  'g-racun': /[^0-9]/g,
+  'g-mjesto': /[^0-9 ]/g,
+  'g-vt': /[^0-9]/g,
+  'g-nt': /[^0-9]/g,
+  'g-ime': /[^A-Za-zČĆŽŠĐčćžšđÀ-ÖØ-öø-ÿ' .-]/g,
+  'ime': /[^A-Za-zČĆŽŠĐčćžšđÀ-ÖØ-öø-ÿ' .-]/g,
+  'g-adresa': /[<>{}]/g,
+  'g-primatelj': /[<>{}]/g,
+  'g-kontakt': /[^0-9A-Za-z@.+_\/ -]/g
+};
+document.addEventListener('input', function (e) {
+  var t = e.target, f = t && t.id && FILTRI_UNOSA[t.id];
+  if (!f) { return; }
+  var cist = t.value.replace(f, '');
+  if (cist !== t.value) {
+    var poz = t.selectionStart - (t.value.length - cist.length);
+    t.value = cist;
+    try { t.setSelectionRange(Math.max(0, poz), Math.max(0, poz)); } catch (x) {}
+  }
+}, true);
+// Datumi ne smiju biti u budućnosti ni stariji od 5 godina
+(function () {
+  var d = new Date(), z = function (n) { return n < 10 ? '0' + n : '' + n; };
+  var danas = d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
+  var min = (d.getFullYear() - 5) + '-01-01';
+  ['g-datum', 'g-od', 'g-do', 'g-dat-oc'].forEach(function (id) {
+    var el = document.getElementById(id); if (el) { el.max = danas; el.min = min; }
+  });
+})();
 var gStvarno = document.getElementById('g-stvarno');
 // ---- Primatelj prigovora (čl. 127. st. 2. i 3. Pravilnika) ----
 function odabrano(ime) { var x = document.querySelector('input[name="' + ime + '"]:checked'); return x ? x.value : ''; }
@@ -185,7 +217,7 @@ function provjeriObavezna(oznaci) {
   if (!vrsta) { nedostaje.push('vrsta računa (jedinstveni ili odvojeni)'); if (!prvo) { prvo = document.querySelector('input[name="g-vrsta"]'); } }
   else if (vrsta === 'odvojeni' && !odabrano('g-dio')) { nedostaje.push('na koji se račun prigovor odnosi'); if (!prvo) { prvo = document.querySelector('input[name="g-dio"]'); } }
   if (vrstaSkup) { vrstaSkup.classList.toggle('nevazece', (oznaci || pokusano) && (!vrsta || (vrsta === 'odvojeni' && !odabrano('g-dio')))); }
-  trazi('g-racun', 'broj računa');
+  trazi('g-racun', 'broj računa (samo znamenke, 6 do 20)', !/^\d{6,20}$/.test(v('g-racun')));
   trazi('g-datum', 'datum računa');
   var omm = v('g-mjesto').replace(/\s+/g, '');
   trazi('g-mjesto', 'OMM (točno 10 znamenki)', !/^\d{10}$/.test(omm));
@@ -194,10 +226,16 @@ function provjeriObavezna(oznaci) {
   if (v('g-od') && v('g-do') && v('g-do') < v('g-od')) { nedostaje[nedostaje.length - 1] = 'razdoblje: datum „do” ne smije biti prije datuma „od”'; }
   if (gStvarno && gStvarno.checked) {
     trazi('g-dat-oc', 'datum očitanja');
-    trazi('g-vt', 'stanje registra 1.8.1 (VT)', !/^\d+$/.test(v('g-vt')));
+    trazi('g-vt', 'stanje registra 1.8.1 (VT), do 7 znamenki', !/^\d{1,7}$/.test(v('g-vt')));
   }
-  trazi('g-ime', 'ime i prezime');
-  trazi('g-adresa', 'adresa');
+  trazi('g-ime', 'ime i prezime (najmanje dvije riječi)', !/^\S{2,}(\s+\S{2,})+$/.test(v('g-ime')));
+  trazi('g-adresa', 'adresa (ulica, broj i mjesto)', v('g-adresa').length < 5 || !/[A-Za-zČĆŽŠĐčćžšđ]/.test(v('g-adresa')));
+  var kont = v('g-kontakt');
+  if (kont) {
+    var mail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(kont);
+    var tel = /^\+?[\d\s\/-]{6,20}$/.test(kont) && kont.replace(/\D/g, '').length >= 6;
+    trazi('g-kontakt', 'kontakt (telefon ili ispravna e-pošta)', !(mail || tel));
+  } else { var kEl = document.getElementById('g-kontakt'); if (kEl) { kEl.classList.remove('nevazece'); } }
   var box = document.getElementById('g-nedostaje');
   if (box) {
     box.hidden = !(pokusano || oznaci) || !nedostaje.length;
@@ -406,4 +444,66 @@ if (obrazac) {
       info.innerHTML = 'Nema rezultata. Pokušajte drugu riječ ili otvorite <a href="/sastavi-prigovor/">Sastavi prigovor</a>.';
     }
   });
+})();
+
+// ---------- Tražilica u zaglavlju (indeks: trazilica.js, generira build.js) ----------
+(function () {
+  var gumb = document.getElementById('trazi-gumb'), ploca = document.getElementById('trazilica');
+  if (!gumb || !ploca || !window.TRAZILICA) { return; }
+  gumb.hidden = false;
+  var polje = document.getElementById('trazi-polje'), popis = document.getElementById('trazi-rezultati');
+  var broj = document.getElementById('trazi-broj'), prijedlozi = document.getElementById('trazi-prijedlozi');
+  var norm = function (t) { return String(t || '').toLowerCase().replace(/[čć]/g, 'c').replace(/š/g, 's').replace(/ž/g, 'z').replace(/đ/g, 'd').normalize('NFD').replace(/[̀-ͯ]/g, ''); };
+  var INDEKS = window.TRAZILICA.map(function (e) { return { e: e, n: norm(e.n), sve: norm(e.n + ' ' + e.s + ' ' + e.k) }; });
+  var PRIJ = ['Rok za prigovor', 'OMM', 'Procjena', 'Nesporni dio', 'Isključenje', 'Cijena kWh', 'Zamjena brojila'];
+  prijedlozi.innerHTML = PRIJ.map(function (p) { return '<button type="button" class="trazi-cip">' + p + '</button>'; }).join('');
+  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  function trazi() {
+    var q = norm(polje.value).trim();
+    prijedlozi.hidden = q !== '';
+    if (q.length < 2) { popis.innerHTML = ''; broj.textContent = ''; return; }
+    var rijeci = q.split(/\s+/).filter(function (r) { return r.length > 1; });
+    var rez = [];
+    INDEKS.forEach(function (x) {
+      var bod = 0;
+      for (var i = 0; i < rijeci.length; i++) {
+        var r = rijeci[i];
+        if (x.n.indexOf(r) !== -1) { bod += 3; }
+        else if (x.sve.indexOf(r) !== -1) { bod += 1; }
+        else if (r.length > 4 && x.sve.indexOf(r.slice(0, -1)) !== -1) { bod += 1; }   // padeži: "brojila" → "brojil"
+        else { return; }
+      }
+      rez.push({ x: x, bod: bod + (x.e.p ? 0 : 0.5) });
+    });
+    rez.sort(function (a, b) { return b.bod - a.bod; });
+    rez = rez.slice(0, 8);
+    broj.textContent = rez.length ? 'Pronađeno: ' + rez.length : 'Nema rezultata. Pokušajte drugom riječju ili otvorite Izbornik.';
+    popis.innerHTML = rez.map(function (r) {
+      var e = r.x.e;
+      return '<li><a href="' + esc(e.u) + '"><span class="trazi-vrsta">' + (e.p ? 'Pojam · ' + esc(e.iz) : 'Tema') + '</span><strong>' + esc(e.n) + '</strong>' +
+        (e.s ? '<span class="trazi-opis">' + esc(e.s) + '</span>' : '') + '</a></li>';
+    }).join('');
+  }
+  function otvori() { ploca.hidden = false; gumb.setAttribute('aria-expanded', 'true'); polje.focus(); }
+  function zatvori() { ploca.hidden = true; gumb.setAttribute('aria-expanded', 'false'); gumb.focus(); }
+  gumb.addEventListener('click', function () { if (ploca.hidden) { otvori(); } else { zatvori(); } });
+  document.getElementById('trazi-zatvori').addEventListener('click', zatvori);
+  polje.addEventListener('input', trazi);
+  prijedlozi.addEventListener('click', function (e) { var b = e.target.closest('.trazi-cip'); if (b) { polje.value = b.textContent; trazi(); polje.focus(); } });
+  ploca.addEventListener('keydown', function (e) { if (e.key === 'Escape') { zatvori(); } });
+  popis.addEventListener('click', function (e) { if (e.target.closest('a')) { ploca.hidden = true; gumb.setAttribute('aria-expanded', 'false'); } });
+  document.addEventListener('click', function (e) { if (!ploca.hidden && !ploca.contains(e.target) && !gumb.contains(e.target)) { ploca.hidden = true; gumb.setAttribute('aria-expanded', 'false'); } });
+})();
+
+// Poveznica na pojam (#pojam-...) otvara taj pojam u okviru "Što napraviti odmah"
+(function () {
+  function otvoriPojam() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (id.indexOf('pojam-') !== 0) { return; }
+    var d = document.getElementById(id);
+    if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView({ block: 'center' }); }
+  }
+  window.addEventListener('hashchange', otvoriPojam);
+  otvoriPojam();
 })();

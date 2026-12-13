@@ -31,7 +31,7 @@
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script src="/tema.js?v=548e6151"></script>
-  <link rel="stylesheet" href="/style.css?v=3a10acd9">
+  <link rel="stylesheet" href="/style.css?v=9d1d935e">
 </head>
 <body>
 
@@ -76,6 +76,7 @@
     <span class="logo-naziv">Račun za struju</span>
   </a>
   <span class="logo-podnaslov">Vodič za građane</span>
+  <button type="button" class="trazi-gumb" id="trazi-gumb" aria-label="Pretraži stranicu" aria-expanded="false" aria-controls="trazilica" hidden><svg class="ikona" aria-hidden="true"><use href="#i-search"/></svg></button>
   <button type="button" class="izbornik-gumb" id="izbornik-gumb" aria-expanded="false" aria-controls="glavni-nav">Izbornik <svg class="ikona" aria-hidden="true"><use href="#i-chevron"/></svg></button>
   <nav class="nav" id="glavni-nav" aria-label="Glavni izbornik">
     <details class="padajuci">
@@ -115,6 +116,15 @@
     <button type="button" class="tema-gumb" id="tema-gumb" aria-label="Prebaci na tamnu temu" title="Tamna / svijetla tema"><svg class="ikona i-mjesec" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ikona i-sunce" aria-hidden="true"><use href="#i-sun"/></svg></button>
   </nav>
 </header>
+<div class="trazilica" id="trazilica" role="dialog" aria-modal="false" aria-label="Pretraživanje" hidden>
+  <div class="trazilica-unutra">
+    <label for="trazi-polje" class="trazi-oznaka">Pretražite teme i pojmove</label>
+    <div class="trazi-red"><input type="search" id="trazi-polje" maxlength="60" autocomplete="off" placeholder="npr. rok za prigovor, OMM, isključenje" aria-describedby="trazi-broj"><button type="button" class="trazi-zatvori" id="trazi-zatvori" aria-label="Zatvori pretraživanje">×</button></div>
+    <div class="trazi-prijedlozi" id="trazi-prijedlozi"></div>
+    <p class="trazi-broj" id="trazi-broj" aria-live="polite"></p>
+    <ul class="trazi-rezultati" id="trazi-rezultati"></ul>
+  </div>
+</div>
 
 
 <main id="top">
@@ -153,12 +163,13 @@
           </fieldset>
 
           <label for="g-primatelj">Naziv primatelja (prepišite s računa)</label>
-          <input type="text" id="g-primatelj" placeholder="npr. naziv opskrbljivača s računa">
+          <input type="text" id="g-primatelj" maxlength="120" placeholder="npr. naziv opskrbljivača s računa">
 
           <div class="red">
             <div>
               <label for="g-racun">Broj računa <span class="obavezno">*</span></label>
-              <input type="text" id="g-racun" inputmode="text">
+              <input type="text" id="g-racun" inputmode="numeric" maxlength="20" pattern="[0-9]*" autocomplete="off" placeholder="npr. 0123456789" aria-describedby="g-racun-pomoc">
+              <span class="polje-pomoc" id="g-racun-pomoc">Samo znamenke, kako piše na računu.</span>
             </div>
             <div>
               <label for="g-datum">Datum računa <span class="obavezno">*</span></label>
@@ -192,28 +203,28 @@
             <div class="red">
               <div>
                 <label for="g-vt">Registar 1.8.1 (VT), kWh <span class="obavezno">*</span></label>
-                <input type="text" id="g-vt" inputmode="numeric" maxlength="9" pattern="[0-9]*" autocomplete="off" aria-describedby="g-vt-poruka">
+                <input type="text" id="g-vt" inputmode="numeric" maxlength="7" pattern="[0-9]*" autocomplete="off" aria-describedby="g-vt-poruka">
                 <p class="polje-pomoc" id="g-vt-poruka" aria-live="polite"></p>
               </div>
               <div>
                 <label for="g-nt">Registar 1.8.2 (NT), kWh</label>
-                <input type="text" id="g-nt" inputmode="numeric" maxlength="9" pattern="[0-9]*" autocomplete="off" aria-describedby="g-nt-poruka">
+                <input type="text" id="g-nt" inputmode="numeric" maxlength="7" pattern="[0-9]*" autocomplete="off" aria-describedby="g-nt-poruka">
                 <p class="polje-pomoc" id="g-nt-poruka" aria-live="polite"></p>
               </div>
             </div>
           </div>
 
           <label for="g-opis">Dodatno objašnjenje (nije obavezno)</label>
-          <textarea id="g-opis" rows="3" placeholder="Kratko opišite što se dogodilo."></textarea>
+          <textarea id="g-opis" rows="3" maxlength="1000" placeholder="Kratko opišite što se dogodilo."></textarea>
 
           <label for="g-ime">Ime i prezime <span class="obavezno">*</span></label>
-          <input type="text" id="g-ime" autocomplete="name">
+          <input type="text" id="g-ime" maxlength="60" autocomplete="name" placeholder="npr. Ivo Ivić">
 
           <label for="g-adresa">Adresa <span class="obavezno">*</span></label>
-          <input type="text" id="g-adresa" autocomplete="street-address">
+          <input type="text" id="g-adresa" maxlength="120" autocomplete="street-address" placeholder="Ulica i broj, poštanski broj i mjesto">
 
           <label for="g-kontakt">Kontakt (telefon ili e-pošta)</label>
-          <input type="text" id="g-kontakt">
+          <input type="text" id="g-kontakt" maxlength="60" placeholder="telefon ili e-pošta">
         </form>
 
         <div class="generator-izlaz">
@@ -253,7 +264,7 @@
 </footer>
 
 <div id="ispis" class="samo-ispis"></div>
-<script src="/script.js?v=3bc9ed11"></script>
+<script src="/trazilica.js?v=c1a80eee"></script><script src="/script.js?v=86741c36"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
   data-cf-beacon='{"token": "fbabf64d8c4d4df8980dca0297f5e22a"}'></script>
 </body>
