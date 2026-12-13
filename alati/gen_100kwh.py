@@ -36,6 +36,12 @@ fix_bez = r2(r2(OPSK) + r2(MJ)); fix = r2(fix_bez*(1+PDV))
 mj_pl = r2(r2(pl[1] + fix_bez) * (1+PDV)); mj_bi = r2(r2(bi[1] + fix_bez) * (1+PDV))
 kwh_pl = (EN['JT']+DIS['JT']+PRI['JT']+OIE)*(1+PDV); kwh_vt = (EN['VT']+DIS['VT']+PRI['VT']+OIE)*(1+PDV); kwh_nt = (EN['NT']+DIS['NT']+PRI['NT']+OIE)*(1+PDV)
 
+# Napomena "Cijena energije nije isto što i cijena struje" (isti tekst računa i alati.js iz istih cijena)
+p300 = stavke('plavi', 300, 0)
+uk300 = r2(r2(p300[1] + fix_bez) * (1 + PDV))
+NAPOMENA = f'''<div class="kutija upozorenje napomena-cijena"><h4><svg class="ikona" aria-hidden="true"><use href="#i-info"/></svg> Cijena energije nije isto što i cijena struje</h4>
+          <p>Kad se kaže da struja košta toliko eura po kWh, obično se misli samo na energiju, jednu od stavki računa. Za plavi model energija stoji {e(EN["JT"], 3)} €/kWh, a s mrežarinom, naknadom za obnovljive izvore i PDV-om jedan kWh stoji {e(kwh_pl, 3)} €. Uz to se svaki mjesec plaćaju opskrbna i mjerna naknada ({e(fix)} € s PDV-om). Zato 300 kWh u jednom mjesecu ne košta samo {e(r2(300*EN["JT"]))} € (koliko stoji energija), nego {e(uk300)} €. Kad uspoređujete cijene, provjerite uspoređujete li samo energiju ili ukupan iznos na računu.</p></div>'''
+
 def tablica(s):
     r, bez, pdv, uk = s
     t = '<div class="tab-omot"><table class="tab-rez racun-stavke"><thead><tr><th>Stavka i formula (bez PDV-a)</th><th class="d">€</th></tr></thead><tbody>'
@@ -64,8 +70,13 @@ html = f'''          <div class="kutija savjet">
           </tbody></table>
           <p class="bilj">Zbroj energije, distribucije, prijenosa i naknade za OIE po kWh, uvećan za PDV {iz(12, 16, 17)}. Mjesečne naknade nisu uključene jer ne ovise o potrošnji.</p>
 
-          <h3 class="podnaslov-teme">Kako je izračunato: plavi model, 100 kWh</h3>
+          {NAPOMENA}
+
+          <h3 class="podnaslov-teme">Kako je izračunato</h3>
+          <p class="bilj">Otvorite primjer koji vas zanima.</p>
+          <details class="racun-detalji"><summary>Plavi model: 100 kWh</summary>
           {tablica(pl)}
+          </details>
 
           <details class="racun-detalji"><summary>Bijeli model: 65 kWh u višoj i 35 kWh u nižoj tarifi</summary>
           {tablica(bi)}

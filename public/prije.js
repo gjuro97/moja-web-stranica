@@ -98,8 +98,8 @@
     var n = bij ? cijeli('pk-n', 'niža tarifa', g) : 0;
     var pt = el('pk-pt').value.trim() === '' ? NaN : parseDec(el('pk-pt').value);
     var ps = el('pk-ps').value.trim() === '' ? NaN : parseDec(el('pk-ps').value);
-    if (el('pk-pt').value.trim() !== '' && !(pt > 0 && pt < 1e6)) { g.push('Plaća tada: upišite pozitivan iznos u eurima.'); }
-    if (el('pk-ps').value.trim() !== '' && !(ps > 0 && ps < 1e6)) { g.push('Plaća sada: upišite pozitivan iznos u eurima.'); }
+    if (el('pk-pt').value.trim() !== '' && !(pt >= 100 && pt <= 50000)) { g.push('Plaća tada: upišite mjesečni neto iznos u eurima, između 100 i 50.000.'); }
+    if (el('pk-ps').value.trim() !== '' && !(ps >= 100 && ps <= 50000)) { g.push('Plaća sada: upišite mjesečni neto iznos u eurima, između 100 i 50.000.'); }
     if (!g.length && v + n === 0) { g.push('Potrošnja ne može biti nula.'); }
     var rez = el('pk-rez');
     if (g.length) { rez.innerHTML = '<div class="poruka-greska">' + g.map(esc).join('<br>') + '</div>'; return; }
@@ -198,7 +198,7 @@
     k.innerHTML = '<h2>Uplatnica za Vaš primjer</h2>' +
       '<p>Upišite ime, prezime i adresu; ostala su polja neutralna. Iznos se preuzima iz kalkulatora iznad. To je <strong>ilustracija, a ne važeća uplatnica</strong>: IBAN, poziv na broj i šifra kupca su izmišljeni, a 2D barkod je samo dekorativan.</p>' +
       '<div class="ploca">' +
-      '<div class="mreza-polja">' + polje('upl-ime', 'Ime i prezime', 'maxlength="30" autocomplete="off"') + polje('upl-ulica', 'Ulica i kućni broj', 'maxlength="30" autocomplete="off"') + polje('upl-mjesto', 'Poštanski broj i mjesto', 'maxlength="30" autocomplete="off"') + '</div>' +
+      '<div class="mreza-polja">' + polje('upl-ime', 'Ime i prezime', 'maxlength="30" autocomplete="off"') + polje('upl-ulica', 'Ulica i kućni broj', 'maxlength="30" autocomplete="off"') + polje('upl-mjesto', 'Poštanski broj i mjesto', 'maxlength="30" autocomplete="off" placeholder="10000 Zagreb"') + '</div>' +
       '<span class="polje-oznaka">Iznos na uplatnici</span>' + pilule('upl-iz', [['prije', 'Po cijenama prije poskupljenja<span class="upl-iznos" hidden> (<span id="upl-iznos-prije"></span> €)</span>'], ['sada', 'Po današnjim cijenama<span class="upl-iznos" hidden> (<span id="upl-iznos-sada"></span> €)</span>']], 'prije') +
       '<p class="bilj">Najprije izračunajte račun u kalkulatoru iznad. Razdoblje na uplatnici (01.01.22 – 31.01.22) i datum dospijeća (22.02.2022) samo su primjer.</p>' +
       '<p><button type="button" class="gumb" id="upl-gumb">Prikaži uplatnicu</button> <button type="button" class="gumb gumb-sekundarni" id="upl-ispis-gumb" hidden>Ispiši na A4</button></p>' +
@@ -210,9 +210,9 @@
   function podaciUpl() {
     var info = el('upl-info'), g = [];
     var ime = el('upl-ime').value.trim().toUpperCase(), ulica = el('upl-ulica').value.trim().toUpperCase(), mjesto = el('upl-mjesto').value.trim().toUpperCase();
-    if (!ime) { g.push('Upišite ime i prezime.'); }
-    if (!ulica) { g.push('Upišite ulicu i kućni broj.'); }
-    if (!mjesto) { g.push('Upišite poštanski broj i mjesto.'); }
+    if (!/^\S{2,}(\s+\S{2,})+$/.test(ime)) { g.push('Upišite ime i prezime (najmanje dvije riječi).'); }
+    if (ulica.length < 3 || !/[A-ZČĆŽŠĐ]/.test(ulica)) { g.push('Upišite ulicu i kućni broj.'); }
+    if (!/^\d{5}\s+\S{2,}/.test(mjesto)) { g.push('Upišite poštanski broj (5 znamenki) i mjesto, npr. 10000 Zagreb.'); }
     if (!zadnji) { g.push('Najprije izračunajte račun u kalkulatoru iznad.'); }
     if (g.length) { info.hidden = false; info.innerHTML = g.map(esc).join('<br>'); return null; }
     info.hidden = true;

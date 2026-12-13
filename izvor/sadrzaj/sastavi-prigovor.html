@@ -17,6 +17,7 @@
             <option value="brojilo">Sumnja u ispravnost brojila</option>
             <option value="naknadni">Neočekivani naknadni obračun (doplata)</option>
             <option value="tarifa">Tarife se ne prebacuju kako treba (viša i niža)</option>
+            <option value="elektrana">Sunčana elektrana: predana energija nije ispravno obračunata</option>
           </select>
 
           <fieldset class="izbor-primatelja" id="g-vrsta-skup">
@@ -47,7 +48,7 @@
           </div>
 
           <label for="g-mjesto">Broj obračunskog mjernog mjesta (OMM) <span class="obavezno">*</span></label>
-          <input type="text" id="g-mjesto" inputmode="numeric" maxlength="14" pattern="[0-9]*" autocomplete="off" aria-describedby="g-mjesto-poruka">
+          <input type="text" id="g-mjesto" inputmode="numeric" maxlength="10" pattern="[0-9]*" autocomplete="off" aria-describedby="g-mjesto-poruka">
           <p class="polje-pomoc" id="g-mjesto-poruka" aria-live="polite">OMM ima 10 znamenki i nalazi se na poleđini računa. <a href="/dostava-ocitanja/" class="ref">Kako dostaviti očitanje brojila</a></p>
 
           <div class="red">

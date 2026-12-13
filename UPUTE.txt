@@ -37,3 +37,10 @@ RAČUN ZA STRUJU - UPUTE ZA AŽURIRANJE (stranica je na Cloudflare Pages)
    - Računa se sam: za svaku stranicu najnoviji datum iz "dnevnik" (polje "iso") ili opći "datum".
    - Unos koji se odnosi na više stranica navodi ih poljem "stranice": ["slug1", "slug2"].
    - Zato svaku sadržajnu izmjenu upišite u dnevnik; bez toga Google ne vidi da je stranica promijenjena.
+
+7. Cjelina "Sunčane elektrane" (od verzije 49)
+   Teme su u stranice.json pod "elektrane" (kao i teme: polje "odmah", "srodno").
+   Polje "provjera" na temi zamjenjuje opći datum provjere samo za tu temu.
+   Sadržaj generira alati/gen_elektrane.py (python3 alati/gen_elektrane.py, pa node build.js).
+   Generator prigovora prima ?razlog=elektrana u adresi.
+   Otvoreno: kad HERA objavi pravilnik o dijeljenju energije, proširiti okvir "Dijeljenje energije".

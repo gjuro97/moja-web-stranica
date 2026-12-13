@@ -19,7 +19,7 @@ const putanja = (slug) => (slug ? '/' + slug + '/' : '/');
 
 function ikonaSvg(id) { return '<svg class="ikona" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
 
-const sveStavke = [].concat(cfg.teme, cfg.savjeti, cfg.alati);
+const sveStavke = [].concat(cfg.teme, cfg.elektrane, cfg.savjeti, cfg.alati);
 function popisTema(slugovi) {
   const teme = slugovi.map((s) => sveStavke.find((t) => t.slug === s));
   return '<div class="tema-lista">' + teme.map((t) =>
@@ -47,6 +47,7 @@ function slozi(p) {
     .replace('{{GLAVA}}', p.glava || '')
     .replace('{{SIMBOLI}}', simboli)
     .replace('{{IZBORNIK}}', izbornik)
+    .replace('{{IZBORNIK_ELEKTRANE}}', mi(cfg.elektrane))
     .replace('{{IZBORNIK_SAVJETI}}', mi(cfg.savjeti))
     .replace('{{IZBORNIK_ALATI}}', ['        <a href="/placamo-li-skupo-struju/#prije-kalk">Račun prije poskupljenja (kalkulator)</a>', mi(cfg.alati), '        <a href="/sastavi-prigovor/">Sastavi prigovor</a>'].join('\n'))
     .replace('{{SKRIPTE}}', (p.skripte || []).map((x) => '\n<script src="' + x + '?v=' + hashDat(x.replace(/^\//, '')) + '"></script>').join(''))
@@ -66,6 +67,7 @@ function zapisi(slug, html) {
 const dnevnik = (cfg.dnevnik || []).slice().sort((a, b) => b.iso.localeCompare(a.iso));
 const nazivStranice = (slug) => { if (slug === '') return 'Početna'; const t = sveStavke.concat(cfg.ostale).find((x) => x.slug === slug); return t ? (t.kratko || t.title) : slug; };
 function izmjenaRed(slug) {
+  if (!cfg.prikaziIzmjene) return '';   // dok je stranica u izradi, izmjene se ne prikazuju (dnevnik se i dalje koristi za sitemap i priručnik)
   const z = dnevnik.find((d) => d.stranica === slug);
   return z ? '<p class="izmjena">' + ikonaSvg('i-info') + ' <span><strong>Zadnja izmjena sadržaja (' + z.datum + '):</strong> ' + z.tekst + ' <a href="/izvori/#izmjene">Sve izmjene</a></span></p>\n' : '';
 }
@@ -80,6 +82,7 @@ function nesluzbeno(vrsta) {
   return '<div class="kutija upozorenje nesluzbeno"><h4>' + ikonaSvg('i-warn') + ' Ovo nije službena stranica HEP-a, HEP ODS-a ni HERA-e</h4><p>' + NESLUZBENO[vrsta] + ' <a href="/o-autoru/">O autoru i načinu rada</a></p></div>\n';
 }
 function dnevnikBlok() {
+  if (!cfg.prikaziIzmjene) return '';
   if (!dnevnik.length) return '';
   return '<h2 id="izmjene" class="povezano-naslov">Dnevnik izmjena</h2>\n<p class="mala">Važnije izmjene sadržaja, od najnovije. Ispravci pravopisa i izgleda se ne upisuju.</p>\n<ul class="dnevnik">' +
     dnevnik.map((d) => '<li><span class="dn-datum">' + d.datum + '</span> <a href="' + putanja(d.stranica) + '">' + nazivStranice(d.stranica) + '</a>: ' + d.tekst + '</li>').join('') + '</ul>';
@@ -112,6 +115,10 @@ const SINONIMI = {
   'podnosenje-prigovora': 'prigovor žalba reklamacija rok 20 dana hera',
   'tumacenje-racuna': 'stavke računa mrežarina opskrbna naknada solidarna oie',
   'iskljucenje-struje': 'isključenje iskljucenje opomena ne mogu platiti dug obustava',
+  'elektrana-koji-obracun': 'sunčana solarna elektrana solari fotonapon samoopskrba vlastita proizvodnja neto mjerenje neto obračun prosumer kućanstvo s elektranom',
+  'racun-sa-suncanom-elektranom': 'račun elektrana solari predana preuzeta energija višak umanjenje mrežarina',
+  'vrijednost-predane-energije': 'otkup viška cijena viška predana energija kso pkc 0,9 solari elektrana',
+  'elektrana-pogreske-na-racunu': 'prigovor elektrana solari višak nije obračunat pogreška predana energija',
   'kako-smanjiti-racun': 'ušteda smanjiti štednja niža tarifa',
   'koliko-kosta-100-kwh': 'cijena kwh koliko košta 100 kwh',
   'cijene-struje': 'cijene povijest eurostat europa',
@@ -144,6 +151,13 @@ const rezultati = '<div class="kartice" id="rezultati" hidden>' + sveStavke.map(
   '<a class="kartica" href="' + putanja(t.slug) + '" data-trazi="' + esc([t.kratko, t.sazetak, t.naslov, t.opis].join(' ')) + '">' +
   '<span class="ikona-krug">' + ikonaSvg(t.ikona) + '</span><span class="kartica-tekst"><strong>' + t.kratko + '</strong><span>' + t.sazetak + '</span></span></a>').join('') + '</div>';
 
+// Blok "Sunčane elektrane" na početnoj (zasebna cjelina, ispod problema)
+const elektraneBlok = '<section id="suncane-elektrane" class="blok blok-elektrane"><div class="omot"><h2>' + ikonaSvg('i-sun') + ' Imate sunčanu elektranu?</h2>' +
+  '<p class="podnaslov">Račun kućanstva s elektranom obračunava se po posebnim pravilima. Krenite od prve teme: koji se obračun primjenjuje na vas.</p>' +
+  '<div class="kartice kartice-alati">' + cfg.elektrane.map((t) =>
+    '<a class="kartica" href="' + putanja(t.slug) + '"><span class="ikona-krug">' + ikonaSvg(t.ikona) + '</span><span class="kartica-tekst"><strong>' + t.kratko + '</strong><span>' + t.sazetak + '</span></span></a>').join('') +
+  '</div></div></section>';
+
 // Blok "Alati i savjeti" na početnoj
 const alatiBlok = '<section id="alati-i-savjeti" class="blok"><div class="omot"><h2>Alati i savjeti</h2>' +
   '<p class="podnaslov">Izračunajte račun, usporedite tarifne modele, saznajte kako smanjiti potrošnju i sastavite prigovor.</p>' +
@@ -161,7 +175,7 @@ const nazivSjedistaOznaka = '\n  <script type="application/ld+json">' + JSON.str
 }) + '</script>';
 stranice.push({
   slug: '', title: cfg.pocetna.title, opis: cfg.pocetna.opis, glava: preusmjerenje + nazivSjedistaOznaka,
-  sadrzaj: [citaj('pocetna-uvod.html'), citaj('pocetna-koraci.html'), citaj('pocetna-kartice.html').replace('{{REZULTATI}}', () => rezultati), alatiBlok, citaj('pocetna-rokovi.html'), citaj('pocetna-nadleznost.html')].join('\n\n')
+  sadrzaj: [citaj('pocetna-uvod.html'), citaj('pocetna-koraci.html'), citaj('pocetna-kartice.html').replace('{{REZULTATI}}', () => rezultati), elektraneBlok, alatiBlok, citaj('pocetna-rokovi.html'), citaj('pocetna-nadleznost.html')].join('\n\n')
 });
 
 // Teme
@@ -171,6 +185,17 @@ for (const t of cfg.teme) {
     '<nav class="staza" aria-label="Staza"><a href="/">Početna</a> <span>›</span> <a href="/#problemi">Problemi i upute</a> <span>›</span> <span>' + t.kratko + '</span></nav>\n' +
     '<h1 class="naslov-teme"><span class="ikona-krug">' + ikonaSvg(t.ikona) + '</span>' + t.naslov + '</h1>\n' +
     '<div class="sadrzaj stranica-teme">\n<p class="datum">' + ikonaSvg('i-cal') + ' Zadnja provjera propisa: {{PROVJERA}}</p>\n' + izmjenaRed(t.slug) + odmahBlok(t) + citaj('sadrzaj', t.slug + '.html') + '\n' + prijavaRed(t.slug) + '</div>\n' +
+    '<h2 class="povezano-naslov">Povezano</h2>\n' + popisTema(t.srodno) + '\n</div></section>';
+  stranice.push({ slug: t.slug, title: t.title + ' | ' + cfg.nazivSjedista, opis: t.opis, sadrzaj });
+}
+
+// Sunčane elektrane (kao teme: okvir "Što napraviti odmah", staza vodi na blok na početnoj)
+for (const t of cfg.elektrane) {
+  const sadrzaj =
+    '<section class="blok"><div class="omot">\n' +
+    '<nav class="staza" aria-label="Staza"><a href="/">Početna</a> <span>›</span> <a href="/#suncane-elektrane">Sunčane elektrane</a> <span>›</span> <span>' + t.kratko + '</span></nav>\n' +
+    '<h1 class="naslov-teme"><span class="ikona-krug">' + ikonaSvg(t.ikona) + '</span>' + t.naslov + '</h1>\n' +
+    '<div class="sadrzaj stranica-teme">\n<p class="datum">' + ikonaSvg('i-cal') + ' Zadnja provjera propisa: ' + (t.provjera || '{{PROVJERA}}') + '</p>\n' + izmjenaRed(t.slug) + odmahBlok(t) + citaj('sadrzaj', t.slug + '.html') + '\n' + prijavaRed(t.slug) + '</div>\n' +
     '<h2 class="povezano-naslov">Povezano</h2>\n' + popisTema(t.srodno) + '\n</div></section>';
   stranice.push({ slug: t.slug, title: t.title + ' | ' + cfg.nazivSjedista, opis: t.opis, sadrzaj });
 }

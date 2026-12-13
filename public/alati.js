@@ -91,6 +91,17 @@
     var cij = r.jedinica === 'mj.' ? fmt(r.cijena, 3) + ' €/mj.' : f6(r.cijena) + ' €/kWh';
     return kol + ' × ' + cij;
   }
+  // Napomena "Cijena energije nije isto što i cijena struje": brojke iz istih cijena kao stranica 100 kWh (gen_100kwh.py)
+  function napomenaCijene() {
+    var C = CIJENE, kwh = (C.EN.JT + C.DIS.JT + C.PRI.JT + C.OIE) * (1 + C.PDV);
+    var fixBez = r2(C.OPSK) + r2(C.MJ), fix = r2(fixBez * (1 + C.PDV));
+    var bez300 = r2(r2(300 * C.EN.JT) + r2(300 * C.DIS.JT) + r2(300 * C.PRI.JT) + r2(300 * C.OIE));
+    var uk300 = r2(r2(bez300 + fixBez) * (1 + C.PDV));
+    return '<div class="kutija upozorenje napomena-cijena"><h4>Cijena energije nije isto što i cijena struje</h4><p>Kad se kaže da struja košta toliko eura po kWh, obično se misli samo na energiju, jednu od stavki računa. ' +
+      'Za plavi model energija stoji ' + fmt(C.EN.JT, 3) + '\u00a0€/kWh, a s mrežarinom, naknadom za obnovljive izvore i PDV-om jedan kWh stoji ' + fmt(kwh, 3) + '\u00a0€. ' +
+      'Uz to se svaki mjesec plaćaju opskrbna i mjerna naknada (' + eur(fix) + '\u00a0€ s PDV-om). Zato 300 kWh u jednom mjesecu ne košta samo ' + eur(r2(300 * C.EN.JT)) + '\u00a0€ (koliko stoji energija), nego ' + eur(uk300) + '\u00a0€. ' +
+      'Kad uspoređujete cijene, provjerite uspoređujete li samo energiju ili ukupan iznos na računu.</p></div>';
+  }
   function tablicaRacuna(rez) {
     var zbroj = { o: 0, m: 0 }, en = 0;
     rez.redovi.forEach(function (r) { zbroj[r.grupa] += r.iznos; if (r.naziv.indexOf('Energija') === 0) { en += r.iznos; } });
@@ -102,6 +113,7 @@
       ['PDV 13 %', rez.pdv]
     ];
     var t = '<div class="racun-ukupno"><span>Ukupno za platiti</span><strong>' + eur(rez.ukupno) + ' €</strong></div>';
+    t += napomenaCijene();
     t += '<table class="tab-rez racun-sazetak"><tbody>' + sazetak.map(function (z) {
       var udio = rez.ukupno > 0 ? Math.round(z[1] / rez.ukupno * 100) : 0;
       return '<tr><td>' + z[0] + '<span class="udio-traka"><i style="width:' + Math.max(0, Math.min(udio, 100)) + '%"></i></span></td><td class="d">' + eur(z[1]) + ' €<small class="kn">' + udio + ' %</small></td></tr>';
@@ -222,7 +234,7 @@
     var v1 = cijeliBroj(p + '-v1', 'Stanje brojila na zadnjem obračunu', greske), v2 = cijeliBroj(p + '-v2', 'Današnje stanje brojila', greske);
     var n1 = 0, n2 = 0;
     if (bijeli) { n1 = cijeliBroj(p + '-n1', 'Stanje niže tarife na zadnjem obračunu', greske); n2 = cijeliBroj(p + '-n2', 'Današnje stanje niže tarife', greske); }
-    var opsk = parseDec(el(p + '-opsk').value); if (!isFinite(opsk) || opsk < 0 || opsk > 100) { greske.push('Opskrbna naknada: upišite iznos u eurima, npr. 0,982.'); }
+    var opsk = parseDec(el(p + '-opsk').value); if (!isFinite(opsk) || opsk < 0 || opsk > 20) { greske.push('Opskrbna naknada: upišite mjesečni iznos u eurima bez PDV-a, između 0 i 20, npr. 0,982.'); }
     var dosad = o.mjeseci === 1 ? cijeliBroj(p + '-dosad', 'Potrošnja od 1. 10. do zadnjeg obračuna', greske) : 0;
     if (d1 && d2 && d3 && !(d1 < d2 && d2 <= d3)) { greske.push('Datumi su u pogrešnom redoslijedu: zadnji obračun mora biti prije današnjeg datuma, a današnji datum ne smije biti nakon sljedećeg obračuna.'); }
     if (!greske.length && (v2 < v1 || (bijeli && n2 < n1))) {
@@ -254,7 +266,7 @@
   function pokreniPoznato(p) {
     var o = procitajOpce(p), greske = [], bijeli = o.model === 'bijeli';
     var v = cijeliBroj(p + '-v', bijeli ? 'Potrošnja u višoj tarifi' : 'Potrošnja', greske), n = bijeli ? cijeliBroj(p + '-n', 'Potrošnja u nižoj tarifi', greske) : 0;
-    var opsk = parseDec(el(p + '-opsk').value); if (!isFinite(opsk) || opsk < 0 || opsk > 100) { greske.push('Opskrbna naknada: upišite iznos u eurima, npr. 0,982.'); }
+    var opsk = parseDec(el(p + '-opsk').value); if (!isFinite(opsk) || opsk < 0 || opsk > 20) { greske.push('Opskrbna naknada: upišite mjesečni iznos u eurima bez PDV-a, između 0 i 20, npr. 0,982.'); }
     var dosad = o.mjeseci === 1 ? cijeliBroj(p + '-dosad', 'Potrošnja od 1. 10. do zadnjeg obračuna', greske) : 0;
     if (!greske.length && v + n === 0) { greske.push('Upišite potrošnju veću od nule.'); }
     if (greske.length) { prikaziRez(p, poruka('greska', greske.map(esc).join('<br>'))); return; }

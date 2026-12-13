@@ -63,6 +63,14 @@ var RAZLOZI = {
       'pregled očitanja i procjena za to razdoblje'
     ]
   },
+  elektrana: {
+    tekst: 'imam sunčanu elektranu i sumnjam da predana energija nije obračunata ili nije obračunata na način propisan člankom 51. Zakona o obnovljivim izvorima energije i visokoučinkovitoj kogeneraciji',
+    zahtjevi: [
+      'pregled preuzete i predane energije po tarifama za navedeno razdoblje',
+      'podatak koji se način obračuna na mene primjenjuje i od kojeg datuma',
+      'izračun umanjenja računa, odnosno otkupa viška, s cijenom po kojoj je predana energija vrednovana'
+    ]
+  },
   tarifa: {
     tekst: 'sumnjam da se tarife (viša i niža) ne prebacuju kako treba i da su količine pogrešno obračunate',
     zahtjevi: [
@@ -129,7 +137,7 @@ function provjeriBroj(id, porukaId, jeOmm) {
 // ---- Ograničenje unosa u generatoru: dopušteni znakovi po polju (ostali se uklanjaju dok se tipka) ----
 var FILTRI_UNOSA = {
   'g-racun': /[^0-9]/g,
-  'g-mjesto': /[^0-9 ]/g,
+  'g-mjesto': /[^0-9]/g,
   'g-vt': /[^0-9]/g,
   'g-nt': /[^0-9]/g,
   'g-ime': /[^A-Za-zČĆŽŠĐčćžšđÀ-ÖØ-öø-ÿ' .-]/g,
@@ -158,6 +166,13 @@ document.addEventListener('input', function (e) {
   });
 })();
 var gStvarno = document.getElementById('g-stvarno');
+// Predodabir razloga iz adrese, npr. /sastavi-prigovor/?razlog=elektrana (samo postojeće opcije)
+(function () {
+  try {
+    var r = new URLSearchParams(location.search).get('razlog'), sel = document.getElementById('g-razlog');
+    if (r && sel && RAZLOZI[r] && sel.querySelector('option[value="' + r + '"]')) { sel.value = r; }
+  } catch (e) {}
+})();
 // ---- Primatelj prigovora (čl. 127. st. 2. i 3. Pravilnika) ----
 function odabrano(ime) { var x = document.querySelector('input[name="' + ime + '"]:checked'); return x ? x.value : ''; }
 function primatelj() {
@@ -224,6 +239,7 @@ function provjeriObavezna(oznaci) {
   trazi('g-od', 'razdoblje od');
   trazi('g-do', 'razdoblje do', v('g-do') === '' || (v('g-od') !== '' && v('g-do') < v('g-od')));
   if (v('g-od') && v('g-do') && v('g-do') < v('g-od')) { nedostaje[nedostaje.length - 1] = 'razdoblje: datum „do” ne smije biti prije datuma „od”'; }
+  if (v('g-od') && v('g-datum') && v('g-od') > v('g-datum')) { trazi('g-od', 'razdoblje: obračunsko razdoblje ne može početi nakon datuma računa', true); }
   if (gStvarno && gStvarno.checked) {
     trazi('g-dat-oc', 'datum očitanja');
     trazi('g-vt', 'stanje registra 1.8.1 (VT), do 7 znamenki', !/^\d{1,7}$/.test(v('g-vt')));
@@ -372,6 +388,15 @@ if (obrazac) {
       status.textContent = 'Obrazac još nije povezan s e-poštom.';
       return;
     }
+    var gr = [];
+    var mail = (document.getElementById('email').value || '').trim();
+    var tekst = (document.getElementById('poruka').value || '').trim();
+    var bezPredloska = tekst.replace(/Stranica: \S*|Što je pogrešno:|Izvor ispravnog podatka \(ako ga imate\):/g, '').trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { gr.push('upišite ispravnu e-poštu'); }
+    if (bezPredloska.length < 10) { gr.push('opišite upit u barem nekoliko riječi'); }
+    if (gr.length) { status.className = 'status greska'; status.textContent = 'Poruka nije poslana: ' + gr.join(', ') + '.'; return; }
+    var gumbSlanje = obrazac.querySelector('button[type="submit"]');
+    if (gumbSlanje) { if (gumbSlanje.disabled) { return; } gumbSlanje.disabled = true; }
     status.className = 'status';
     status.textContent = 'Šaljem...';
     fetch(obrazac.action, {
@@ -389,7 +414,7 @@ if (obrazac) {
     }).catch(function () {
       status.className = 'status greska';
       status.textContent = 'Slanje nije uspjelo. Pokušajte ponovno za nekoliko minuta.';
-    });
+    }).then(function () { if (gumbSlanje) { gumbSlanje.disabled = false; } });
   });
 }
 
