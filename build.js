@@ -192,7 +192,7 @@ for (const t of cfg.teme) {
 // Sunčane elektrane (kao teme: okvir "Što napraviti odmah", staza vodi na blok na početnoj)
 for (const t of cfg.elektrane) {
   const sadrzaj =
-    '<section class="blok"><div class="omot">\n' +
+    '<section class="blok tema-sunce"><div class="omot">\n' +
     '<nav class="staza" aria-label="Staza"><a href="/">Početna</a> <span>›</span> <a href="/#suncane-elektrane">Sunčane elektrane</a> <span>›</span> <span>' + t.kratko + '</span></nav>\n' +
     '<h1 class="naslov-teme"><span class="ikona-krug">' + ikonaSvg(t.ikona) + '</span>' + t.naslov + '</h1>\n' +
     '<div class="sadrzaj stranica-teme">\n<p class="datum">' + ikonaSvg('i-cal') + ' Zadnja provjera propisa: ' + (t.provjera || '{{PROVJERA}}') + '</p>\n' + izmjenaRed(t.slug) + odmahBlok(t) + citaj('sadrzaj', t.slug + '.html') + '\n' + prijavaRed(t.slug) + '</div>\n' +

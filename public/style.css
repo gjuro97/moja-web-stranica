@@ -904,3 +904,24 @@ html[data-tema="tamna"] { --sunce: #f4b46a; --sunce-pozadina: #3a2812; --sunce-r
 .blok-elektrane .kartica:hover, .blok-elektrane .kartica:focus-visible { border-color: var(--sunce-rub-jak); box-shadow: 0 4px 14px rgba(196, 106, 10, 0.18); }
 .blok-elektrane .ikona-krug { background: var(--sunce-pozadina); color: var(--sunce); }
 .tab-bez small.formula { display: block; color: var(--prigusen); font-size: 0.85rem; }
+
+/* Teme o sunčanim elektranama: narančasti gumbi, obrubi i ikone; tekst (naslovi, poveznice) ostaje u osnovnim bojama radi čitljivosti */
+:root { --sunce-gumb: #b35900; --sunce-gumb-hover: #934900; }
+html[data-tema="tamna"] { --sunce-gumb: #b35900; --sunce-gumb-hover: #c96a12; }
+.tema-sunce .ikona-krug { background: var(--sunce-pozadina); color: var(--sunce); }
+.tema-sunce .odmah { border-color: var(--sunce-rub-jak); }
+.tema-sunce .odmah-koraci > li::before { background: var(--sunce-gumb); }
+.tema-sunce .ikonice li > .ikona,
+.tema-sunce .kutija.propis h4 .ikona,
+.tema-sunce .tema-link .strelica,
+.tema-sunce .dokumenti-naslov .ikona { color: var(--sunce); }
+.tema-sunce .cip, html[data-tema="tamna"] .tema-sunce .cip { background: var(--sunce-gumb); color: #fff; }
+.tema-sunce .cip:hover, html[data-tema="tamna"] .tema-sunce .cip:hover { background: var(--sunce-gumb-hover); color: #fff; }
+.tema-sunce .tema-link:hover { border-color: var(--sunce-rub-jak); box-shadow: 0 4px 14px rgba(196, 106, 10, 0.16); }
+.tema-sunce .pojam { border-color: var(--sunce-rub); }
+/* Kartica "Sunčana elektrana" u informativnom izračunu */
+.kartice-tab #tab-c[aria-selected="true"], html[data-tema="tamna"] .kartice-tab #tab-c[aria-selected="true"] { background: var(--sunce-gumb); border-color: var(--sunce-gumb); color: #fff; }
+#ploca-c .gumb { background: var(--sunce-gumb); }
+#ploca-c .gumb:hover { background: var(--sunce-gumb-hover); }
+#ploca-c .pilule input { accent-color: var(--sunce-gumb); }
+#ploca-c .pilule label:has(input:checked) { background: var(--sunce-pozadina); border-color: var(--sunce-rub-jak); }
