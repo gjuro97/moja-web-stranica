@@ -33,6 +33,7 @@ T = f'''
     <tr><td>Direktiva (EU) 2019/944</td><td>od 2019.</td><td>Prava kupaca na tržištu, aktivni kupci, odvojeni obračun predane i preuzete energije. [[40]]</td></tr>
     <tr><td>Reforma tržišta: Direktiva (EU) 2024/1711 i Uredba (EU) 2024/1747</td><td>Na snazi od 16. 7. 2024.; države je trebaju prenijeti do 17. 1. 2025., a odredbe o slobodnom izboru opskrbljivača i dijeljenju energije do 17. 7. 2026. [[41]][[43]]</td><td>Pravo na ugovor s fiksnom cijenom, ugovor s dinamičnom cijenom uz pametno brojilo, dijeljenje energije i bolja zaštita od isključenja. [[41]][[44]]</td></tr>
     <tr><td>Direktiva (EU) 2024/1275 o energetskim svojstvima zgrada</td><td>Prenošenje do 29. 5. 2026. [[49]]</td><td>Sunčani sustavi postaju obveza na novim stambenim zgradama za koje se zahtjev za dozvolu podnese od 1. 1. 2030., gdje je to tehnički i ekonomski izvedivo. Postojeće stambene kuće takvu obvezu nemaju. [[49]]</td></tr>
+    <tr><td>Uredba (EU) 2019/943: 15-minutno trgovanje</td><td>Od 30. 9. 2025. [[51]]</td><td>Tržište dan unaprijed u EU-u trguje u intervalima od 15 minuta umjesto sat vremena. [[51]] Kućni račun zbog toga ne postaje 15-minutni; to je podloga za ugovore s dinamičnom cijenom, baterije i pomicanje potrošnje.</td></tr>
     <tr><td>Paket za građane o energiji (Citizens Energy Package)</td><td>Predstavljen 10. 3. 2026. [[48]]</td><td>Nije zakon, nego preporuke i plan: energetske zajednice, vlastita potrošnja i dijeljenje energije. Komisija najavljuje dodatne smjernice državama. [[48]]</td></tr>
   </tbody>
 </table></div>
@@ -66,6 +67,7 @@ T = f'''
   <li>{ik("i-doc")}<span><strong>HERA-in pravilnik o dijeljenju energije:</strong> zakon ga traži u roku od tri mjeseca od stupanja na snagu, odnosno do sredine siječnja 2027. Tek on će urediti registraciju, razmjenu podataka i obračun. [[36]]</span></li>
   <li>{ik("i-sun")}<span><strong>Faktor kSO za samoopskrbu:</strong> HERA je razradu načina njegova određivanja najavila za prvo polugodište 2027. [[35]]</span></li>
   <li>{ik("i-gauge")}<span><strong>Pametna brojila:</strong> HEP ODS u planu razvoja mreže predviđa ulaganja u mjerne uređaje i naprednu mrežu. [[50]] Pametno brojilo je uvjet za ugovor s dinamičnom cijenom. [[36]]</span></li>
+  <li>{ik("i-doc")}<span><strong>Nova pravila za mrežarine (prijedlog, nije zakon):</strong> Komisija je 2. 7. 2025. dala regulatorima smjernice da mrežarine bolje prate opterećenje mreže i potiču fleksibilnu potrošnju; u Službenom listu objavljene su 9. 1. 2026. (C/2026/126). [[52]] Prijedlogom COM(2026) 600 od 17. 7. 2026. Komisija želi takav oblik mrežarina učiniti obveznim za regulatore, uz pravila o oporezivanju struje i pametnoj mreži. [[53]] Vijeće je 10. 12. 2026. usvojilo svoje stajalište (opći pristup) za pregovore s Europskim parlamentom. [[54]] Kako će se to odraziti na hrvatske tarife, još nije odlučeno.</span></li>
   <li>{ik("i-book")}<span><strong>Smjernice Europske komisije</strong> državama o energetskim zajednicama, fleksibilnim ugovorima i zaštiti potrošača, najavljene uz paket za građane. [[48]]</span></li>
   <li>{ik("i-sun")}<span><strong>Sunčani sustavi na novim kućama:</strong> obveza za nove stambene zgrade sa zahtjevom za dozvolu od 1. 1. 2030., kad Hrvatska prenese direktivu o zgradama. [[49]]</span></li>
 </ul>
@@ -78,7 +80,6 @@ T = f'''
     <li><strong>Imate sunčanu elektranu?</strong> Najprije utvrdite koji se obračun na vas primjenjuje: <a href="/elektrana-koji-obracun/">Koji obračun imate?</a> Prije dogradnje elektrane ili baterije pisano pitajte HEP ODS i opskrbljivača utječe li to na vaš obračun.</li>
     <li><strong>Dijeljenje energije sa susjedima:</strong> prije ulaganja ili potpisa ugovora pričekajte HERA-in pravilnik. [[36]]</li>
     <li><strong>Ne možete platiti?</strong> Ugroženi kupci i kupci pogođeni energetskim siromaštvom zakonom su zaštićeni od isključenja, a nitko ne smije biti isključen zato što je podnio pritužbu. [[36]] Vidi <a href="/iskljucenje-struje/">Isključenje struje</a>.</li>
-    <li><strong>Savjet s interneta?</strong> Pogledajte datum i propis na koji se poziva. Rokovi za prigovor danas su u Pravilniku o općim uvjetima (NN 100/22), a ne u ukinutim Općim uvjetima iz 2015. [[1]]</li>
   </ol>
 </div>
 

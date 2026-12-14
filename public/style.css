@@ -893,7 +893,19 @@ html[data-tema="tamna"] .rok-status.greska { background: #3a1a18; border-color: 
 .trazi-rezultati strong { color: var(--tamna); }
 .trazi-vrsta { font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--prigusen); }
 .trazi-opis { font-size: .88rem; color: var(--prigusen); line-height: 1.4; }
-@media (min-width: 640px) { .trazi-gumb { order: 3; margin-left: .3rem; } .nav { order: 2; } }
+.trazi-tekst, .trazi-kbd { display: none; }
+/* Računalo: tražilica u sredini zaglavlja, između naziva i izbornika */
+@media (min-width: 640px) {
+  .trazi-gumb { order: 0; margin: 0 auto; }
+  .nav { order: 1; margin-left: 0; }
+}
+@media (min-width: 1300px) {
+  .nav { flex-wrap: nowrap; flex-shrink: 0; }
+  .trazi-gumb { display: inline-flex; align-items: center; gap: .55rem; width: auto; min-width: 11rem; max-width: 22rem; flex: 0 1 20rem; height: 2.5rem; padding: 0 .55rem 0 .9rem; border-radius: 999px; background: rgba(255,255,255,0.08); font: inherit; font-size: .92rem; text-align: left; }
+  .trazi-gumb[hidden] { display: none; }
+  .trazi-tekst { display: inline; flex: 1; color: #c9d8e6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .trazi-kbd { display: inline-grid; place-items: center; min-width: 1.5rem; height: 1.5rem; font: inherit; font-size: .8rem; color: #e6eef6; border: 1px solid rgba(255,255,255,0.35); border-radius: 6px; }
+}
 @media print { .trazi-gumb, .trazilica { display: none !important; } }
 
 /* Cjelina "Sunčane elektrane" na početnoj */

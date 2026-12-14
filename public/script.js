@@ -476,6 +476,15 @@ if (obrazac) {
   var gumb = document.getElementById('trazi-gumb'), ploca = document.getElementById('trazilica');
   if (!gumb || !ploca || !window.TRAZILICA) { return; }
   gumb.hidden = false;
+  // Prečac s tipkovnice: "/" otvara pretraživanje (osim dok se piše u polje)
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== '/' || ev.ctrlKey || ev.metaKey || ev.altKey) { return; }
+    var t = ev.target, tag = t && t.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) { return; }
+    ev.preventDefault();
+    if (ploca.hidden) { gumb.click(); }
+    var p = document.getElementById('trazi-polje'); if (p) { p.focus(); }
+  });
   var polje = document.getElementById('trazi-polje'), popis = document.getElementById('trazi-rezultati');
   var broj = document.getElementById('trazi-broj'), prijedlozi = document.getElementById('trazi-prijedlozi');
   var norm = function (t) { return String(t || '').toLowerCase().replace(/[čć]/g, 'c').replace(/š/g, 's').replace(/ž/g, 'z').replace(/đ/g, 'd').normalize('NFD').replace(/[̀-ͯ]/g, ''); };
