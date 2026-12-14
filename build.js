@@ -177,7 +177,7 @@ const nazivSjedistaOznaka = '\n  <script type="application/ld+json">' + JSON.str
 }) + '</script>';
 stranice.push({
   slug: '', title: cfg.pocetna.title, opis: cfg.pocetna.opis, glava: preusmjerenje + nazivSjedistaOznaka,
-  sadrzaj: [citaj('pocetna-uvod.html'), citaj('pocetna-koraci.html'), citaj('pocetna-kartice.html').replace('{{REZULTATI}}', () => rezultati), elektraneBlok, alatiBlok, citaj('pocetna-rokovi.html'), citaj('pocetna-nadleznost.html')].join('\n\n')
+  sadrzaj: [citaj('pocetna-uvod.html'), citaj('pocetna-koraci.html'), citaj('pocetna-kartice.html'), elektraneBlok, alatiBlok, citaj('pocetna-rokovi.html'), citaj('pocetna-nadleznost.html')].join('\n\n')
 });
 
 // Teme
