@@ -278,16 +278,17 @@
   }
 
   // ---------- kartica "Sunčana elektrana" (ZOIE čl. 51., NN 78/2025) ----------
-  // Prijelazna skupina (st. 21.): sve na razliku preuzeto − predano po tarifi; višak po tarifi otkup 0,8 × cijena energije (naša pretpostavka: cijena iz Uredbe).
+  // Netiranje (skupina 1: čl. 51. st. 8.–9. NN 83/2023; skupina 2: čl. 51. st. 21. NN 78/2025): sve na razliku preuzeto − predano po tarifi;
+  // višak po tarifi otkup 0,8 × cijena energije iz Uredbe (provjereno na stvarnom računu).
   // Nova skupina (st. 5. i 7.): račun za svu preuzetu energiju, umanjenje = f × PKC × Eii, uz Epi < Eii: f × PKC × Epi. f = 0,9 ili kSO.
   function formaElektrana() {
     return '<div class="ploca"><h3>1. Vaša skupina</h3>' +
-      '<span class="polje-oznaka">Kada je predan zahtjev za provjeru mogućnosti priključenja?</span>' +
-      pilule('c-skup', [['nova', 'Od 1. 1. 2026.'], ['prijelazna', 'Do 31. 12. 2025.']], 'nova') +
+      '<span class="polje-oznaka">Kako se obračunava vaša elektrana?</span>' +
+      pilule('c-skup', [['nova', 'Novi obračun (zahtjev od 1. 1. 2026.)'], ['prijelazna', 'Netiranje (skupina 1 ili 2)']], 'nova') +
       '<div id="c-vrsta-okvir"><span class="polje-oznaka">Vrsta kupca (piše u ugovoru o opskrbi)</span>' +
       pilule('c-vrsta', [['so', 'Samoopskrba (kSO)'], ['vp', 'Vlastita proizvodnja (0,9)']], 'so') +
       '<div class="mreza-polja dva" id="c-kso-okvir">' + polje('c-kso', 'Faktor kSO (od 0 do 1)', 'text', '1', 'inputmode="decimal" maxlength="5"') + '</div></div>' +
-      '<p class="bilj">Ne znate skupinu? <a href="/elektrana-koji-obracun/#brzo">Brzo prepoznajte svoju skupinu</a>. Elektrane priključene po ranijim pravilima alat ne obuhvaća.</p>' +
+      '<p class="bilj">Ne znate skupinu? <a href="/elektrana-koji-obracun/#brzo">Brzo prepoznajte svoju skupinu</a>. Netiranje (obračun razlike po tarifi) imaju skupine 1 i 2.</p>' +
       '<span class="polje-oznaka">Tarifni model</span>' + pilule('c-mod', [['plavi', 'Plavi (jedna tarifa)'], ['bijeli', 'Bijeli (viša/niža)']], 'bijeli') +
       '<h3>2. Energija u mjesecu (kWh, s računa ili brojila)</h3>' +
       '<div class="mreza-polja dva">' + polje('c-pv', 'Preuzeto, viša tarifa', 'number') + polje('c-pn', 'Preuzeto, niža tarifa', 'number') + '</div>' +
@@ -354,7 +355,7 @@
         '<tr><td>Obračunava se (razlika, ako je pozitivna)</td><td class="d">' + broj(Math.max(nv, 0)) + '</td>' + (bijeli ? '<td class="d">' + broj(Math.max(nn, 0)) + '</td>' : '') + '</tr>' +
         '<tr><td>Višak za otkup</td><td class="d">' + broj(visV) + '</td>' + (bijeli ? '<td class="d">' + broj(visN) + '</td>' : '') + '</tr></tbody></table>' +
         '<table class="tab-bez"><tbody><tr><td>Račun za razliku, s PDV-om</td><td class="d">' + eur(rez2.ukupno) + '\u00a0€</td></tr>' +
-        (otk > 0 ? '<tr><td>Otkup viška <a class="iz" href="/izvori/#iz32">[32]</a><small class="formula">' +
+        (otk > 0 ? '<tr><td>Otkup viška <a class="iz" href="/izvori/#iz33">[33]</a> <a class="iz" href="/izvori/#iz32">[32]</a><small class="formula">' +
           (visV > 0 ? broj(visV) + ' kWh × 0,8 × ' + f6(cv) : '') + (visV > 0 && visN > 0 ? ' + ' : '') + (visN > 0 ? broj(visN) + ' kWh × 0,8 × ' + f6(C.EN.NT) : '') +
           '</small></td><td class="d">−' + eur(otk) + '\u00a0€</td></tr>' : '') +
         '<tr class="uk"><td>' + (ukupnoPlatiti < 0 ? 'Preplata' : 'Za platiti') + '</td><td class="d">' + eur(Math.abs(ukupnoPlatiti)) + '\u00a0€</td></tr></tbody></table>' +

@@ -13,9 +13,17 @@ EN_JT, EN_VT, EN_NT = 0.091324, 0.097189, 0.047688
 DIS_JT, DIS_VT, DIS_NT = 0.037608, 0.044446, 0.020514
 PRI_JT, PRI_VT, PRI_NT = 0.014716, 0.021256, 0.008175
 OIE, SOL, OPSK, MJ, PDV = 0.013239, 0.003982, 0.982, 1.983, 0.13
+# Baterija uz sunčanu elektranu (naš izračun; gubici punjenja i pražnjenja oko 10 %)
+BAT_GUB = 0.9
+BAT_NT_PUNO = (EN_NT + DIS_NT + PRI_NT + OIE) * (1 + PDV)          # kWh u NT iz mreže, s PDV-om
+BAT_OTK_VT = 0.8 * EN_VT                                           # otkup viška u VT uz netiranje
+BAT_NET = BAT_NT_PUNO - BAT_OTK_VT / BAT_GUB                        # ušteda po kWh iz baterije, netiranje
+BAT_JT_PUNO = (EN_JT + DIS_JT + PRI_JT + OIE) * (1 + PDV)           # plavi model, kWh iz mreže s PDV-om
+BAT_NOVI = BAT_JT_PUNO - 0.9 * EN_JT / BAT_GUB                      # ušteda po kWh iz baterije, novi obračun
 
 def eur(x): return f"{x:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 def f4(x): return f"{x:.4f}".replace(".", ",")
+def fmt2(x): return f"{x:.2f}".replace(".", ",")
 def f6(x): return f"{x:.6f}".replace(".", ",")
 def n1(x): return f"{x:.1f}".replace(".", ",")
 def ref(*n): return ''.join(f'<a class="iz" href="/izvori/#iz{i}">[{i}]</a>' for i in n)
@@ -155,9 +163,17 @@ zapisi('kako-smanjiti-racun', f'''<p>Ovdje su samo mjere koje možemo potkrijepi
 
 <div class="ploca" id="elektrana"><h3>6. Imate sunčanu elektranu? Trošite energiju dok elektrana radi</h3>
 <p>Vrijedi za kućanstva s novim priključkom (zahtjev od 1. 1. 2026., vidi <a href="/elektrana-koji-obracun/">Koji obračun imate?</a>). Svaki kWh koji kuća potroši izravno iz elektrane ne preuzimate iz mreže, pa na njemu uštedite energiju, mrežarinu i naknadu za OIE: oko {f4(EN_JT + DIS_JT + PRI_JT + OIE)} € bez PDV-a u plavom modelu {ref(12, 17, 16)}. Isti kWh predan u mrežu umanjuje račun samo za {f4(0.9 * EN_JT)} € (vlastita proizvodnja, 0,9 × cijena energije) ili {f4(EN_JT)} € (samoopskrba uz kSO = 1) {ref(32, 35)}. <span class="oznaka-nase">naš izračun</span></p>
-<p>Zato se isplati uređaje koje možete odgoditi (perilica rublja i posuđa, grijanje vode u bojleru) uključivati danju, dok elektrana proizvodi. Kod prijelazne skupine razlika je manja jer se preuzeta i predana energija u istoj tarifi međusobno poništavaju {ref(32)}, čl. 51. st. 21. Kako se vrednuje predana energija: <a href="/vrijednost-predane-energije/">Vrijednost predane energije</a>.</p></div>
+<p>Zato se isplati uređaje koje možete odgoditi (perilica rublja i posuđa, grijanje vode u bojleru) uključivati danju, dok elektrana proizvodi. Kod netiranja (skupine 1 i 2) razlika je manja jer se preuzeta i predana energija u istoj tarifi međusobno poništavaju {ref(33)}, čl. 51. st. 9.; {ref(32)}, čl. 51. st. 21. Kako se vrednuje predana energija: <a href="/vrijednost-predane-energije/">Vrijednost predane energije</a>.</p></div>
 
-<p class="bilj">Izvori: {ref(12, 13, 1, 17, 10, 19, 16, 32, 35)}. Izračuni uštede temelje se na cijenama koje vrijede od 1. 10. 2026. do 31. 3. 2027.</p>''')
+<h4>Isplati li se baterija?</h4>
+<p>Baterija je postrojenje za skladištenje energije i na instalaciju se priključuje uz suglasnost HEP ODS-a {ref(39)}. Koliko uštedi, ovisi o načinu obračuna <span class="oznaka-nase">naš izračun</span>, uz gubitke punjenja i pražnjenja od oko 10 %, bez cijene same baterije:</p>
+<ul>
+<li><strong>Uz netiranje (skupine 1 i 2)</strong> preuzeta i predana energija ionako se poništavaju unutar iste tarife kroz cijeli mjesec. Baterija koristi samo kad višak iz više tarife potrošite noću u nižoj: kWh viška vrijedi {f4(BAT_OTK_VT)} € (otkup), a kWh u nižoj tarifi iz mreže oko {f4(BAT_NT_PUNO)} € s PDV-om {ref(33, 12, 17, 16)}. Ušteda je oko <strong>{f4(BAT_NET)} € po kWh</strong>, odnosno oko {fmt2(100 * BAT_NET)} € mjesečno za 100 kWh iz baterije.</li>
+<li><strong>Uz novi obračun (skupina 3)</strong> svaki kWh iz baterije zamjenjuje kWh iz mreže, oko {f4(BAT_JT_PUNO)} € s PDV-om u plavom modelu, a isti kWh predan u mrežu vrijedi samo {f4(0.9 * EN_JT)} € {ref(32, 12, 17, 16)}. Ušteda je oko <strong>{f4(BAT_NOVI)} € po kWh</strong>, odnosno oko {fmt2(100 * BAT_NOVI)} € mjesečno za 100 kWh iz baterije.</li>
+</ul>
+<p>Uz netiranje baterija se zato teško isplati. Kod novog obračuna ušteda je nekoliko puta veća, ali i tada povrat ulaganja ovisi o cijeni baterije i o tome koliko energije zaista prođe kroz nju.</p>
+
+<p class="bilj">Izvori: {ref(12, 13, 1, 17, 10, 19, 16, 32, 33, 35, 39)}. Izračuni uštede temelje se na cijenama koje vrijede od 1. 10. 2026. do 31. 3. 2027.</p>''')
 
 # ======================= INFORMATIVNI IZRAČUN =======================
 zapisi('informativni-izracun', f'''<p>Procijenite potrošnju do kraja mjeseca iz stanja brojila ili upišite poznatu potrošnju, pa dobijete iznos računa po službenim cijenama. Imate li sunčanu elektranu, odaberite treću karticu: račun s preuzetom i predanom energijom.</p>
@@ -172,10 +188,10 @@ zapisi('informativni-izracun', f'''<p>Procijenite potrošnju do kraja mjeseca iz
 <p>Obračun se radi zadnji dan u mjesecu na temelju očitanja brojila. Ako je očitanje obavljeno nekoliko dana ranije ili kasnije, operator ga unutar dopuštenog odstupanja preračunava na zadnji dan mjeseca {ref(1)}. Ako očitanja nema, potrošnja se procjenjuje na temelju prethodnog razdoblja ili zadnjeg dostavljenog očitanja.</p>
 <p>Procjena iz stanja brojila je linearna: prosjek od zadnjeg obračuna do danas protegnut je do kraja razdoblja. Ako je razmak između očitanja kraći od 7 dana, rezultat je nepouzdan. To je naša prognoza; stvarni obračun radi operator na temelju očitanja ili procjene.</p></div>
 <div class="kutija propis" id="elektrana-napomene"><h4><svg class="ikona" aria-hidden="true"><use href="#i-sun"/></svg> Kartica „Sunčana elektrana”: kako računa</h4>
-<p><strong>Prijelazna skupina</strong> (zahtjev za provjeru priključenja do 31. 12. 2025.): energija, mrežarina i naknade obračunavaju se na razliku preuzete i predane energije po tarifi; ako je u nekoj tarifi predano više, višak se otkupljuje po 0,8 × cijena preuzete energije u toj tarifi {ref(32)}, čl. 51. st. 21. Kao cijenu preuzete energije uzimamo cijenu energije iz Uredbe <span class="oznaka-nase">naša pretpostavka</span>.</p>
+<p><strong>Netiranje</strong> (skupina 1, obračun po ranijim pravilima, i skupina 2, zahtjev za provjeru priključenja do 31. 12. 2025.): energija, mrežarina i naknade obračunavaju se na razliku preuzete i predane energije po tarifi; ako je u nekoj tarifi predano više, višak se otkupljuje po 0,8 × cijena preuzete energije u toj tarifi {ref(33)}, čl. 51. st. 8. i 9.; {ref(32)}, čl. 51. st. 21. Kao cijenu preuzete energije uzima se cijena energije iz Uredbe; tako je obračunato i na stvarnom računu na kojem smo alat provjerili (<a href="/racun-sa-suncanom-elektranom/#primjer-racuna">primjer računa</a>).</p>
 <p><strong>Nova skupina</strong> (zahtjev od 1. 1. 2026.): račun se obračunava za svu preuzetu energiju, a zatim umanjuje za predanu energiju po cijeni 0,9 × PKC (vlastita proizvodnja) ili kSO × PKC (samoopskrba); ako je predano više od preuzetog, cijena se množi omjerom preuzeto / predano {ref(32)}, čl. 51. st. 5. i 7.; {ref(37)}. PKC računamo kao prosječnu cijenu energije na Vašem računu. kSO je unaprijed postavljen na 1 {ref(35)}, a možete ga promijeniti.</p>
-<p>Obračunsko razdoblje je jedan mjesec {ref(32)}, čl. 51. st. 11. Umanjenje oduzimamo od iznosa s PDV-om, jer HEP Opskrba u svojim uvjetima vrijednost predane energije vodi kao preplatu koju odbija od računa {ref(38)} <span class="oznaka-nase">naša pretpostavka</span>. Prag od 3.000 kWh ovdje se ne računa. Raniji obračun (elektrane priključene po pravilima prije 2025.) alat ne obuhvaća.</p></div>
-<p class="bilj">Izvori: {ref(12, 17, 1, 13, 14, 15, 16, 32, 35, 37, 38)}. Izračun je provjeren na primjeru stvarnog računa kućanstva (102 kWh više i 23 kWh niže tarife: 25,97 € s PDV-om, 22,98 € bez PDV-a).</p>''')
+<p>Obračunsko razdoblje je jedan mjesec {ref(32)}, čl. 51. st. 11. Umanjenje oduzimamo od iznosa s PDV-om: HEP Opskrba vrijednost predane energije vodi kao preplatu koju odbija od računa {ref(38)}, a na provjerenom računu kod netiranja otkup je knjižen kao uplata, dok su iznos računa i PDV obračunati bez umanjenja. Kod nove skupine način prikaza na računu još nismo provjerili <span class="oznaka-nase">naša pretpostavka</span>. Prag od 3.000 kWh ovdje se ne računa.</p></div>
+<p class="bilj">Izvori: {ref(12, 17, 1, 13, 14, 15, 16, 32, 33, 35, 37, 38)}. Izračun je provjeren na primjeru stvarnog računa kućanstva (102 kWh više i 23 kWh niže tarife: 25,97 € s PDV-om, 22,98 € bez PDV-a).</p>''')
 
 # ======================= USPOREDBA MODELA =======================
 zapisi('bijeli-ili-plavi-model', f'''<p>Usporedite račun po oba tarifna modela za Vašu potrošnju u višoj i nižoj tarifi. <strong>Plavi</strong> model je jedna tarifa (jednotarifno brojilo), a <strong>bijeli</strong> viša i niža tarifa (dvotarifno brojilo).</p>

@@ -115,15 +115,16 @@ const SINONIMI = {
   'podnosenje-prigovora': 'prigovor žalba reklamacija rok 20 dana hera',
   'tumacenje-racuna': 'stavke računa mrežarina opskrbna naknada solidarna oie',
   'iskljucenje-struje': 'isključenje iskljucenje opomena ne mogu platiti dug obustava',
-  'elektrana-koji-obracun': 'sunčana solarna elektrana solari fotonapon samoopskrba vlastita proizvodnja neto mjerenje neto obračun prosumer kućanstvo s elektranom',
+  'elektrana-koji-obracun': 'sunčana solarna elektrana solari fotonapon samoopskrba vlastita proizvodnja netiranje neto mjerenje neto obračun prosumer kućanstvo s elektranom',
   'racun-sa-suncanom-elektranom': 'račun elektrana solari predana preuzeta energija višak umanjenje mrežarina zašto plaćam proizvodim više inverter aplikacija',
   'vrijednost-predane-energije': 'otkup viška cijena viška predana energija kso pkc 0,9 solari elektrana',
   'elektrana-pogreske-na-racunu': 'prigovor elektrana solari višak nije obračunat pogreška predana energija',
-  'kako-smanjiti-racun': 'ušteda smanjiti štednja niža tarifa',
+  'europska-unija-i-trziste-struje': 'eu europska unija direktiva reforma tržišta netiranje odgoda fiksna cijena dinamična cijena dijeljenje energije pametno brojilo budućnost što dolazi',
+  'kako-smanjiti-racun': 'ušteda smanjiti štednja niža tarifa baterija spremnik pohrana',
   'koliko-kosta-100-kwh': 'cijena kwh koliko košta 100 kwh',
   'cijene-struje': 'cijene povijest eurostat europa',
   'placamo-li-skupo-struju': 'skupo plaće usporedba 2019 2022',
-  'informativni-izracun': 'kalkulator izračun računa elektrana solari predana preuzeta energija',
+  'informativni-izracun': 'kalkulator izračun računa elektrana solari predana preuzeta energija netiranje',
   'bijeli-ili-plavi-model': 'bijeli plavi model tarifni model dvotarifno jednotarifno',
   'sastavi-prigovor': 'generator prigovor obrazac predložak pismo',
   'kontakt': 'kontakt pitanje poruka prijava pogreške',
@@ -209,7 +210,7 @@ for (const grupa of ['savjeti', 'alati']) {
       '<section class="blok"><div class="omot">\n' +
       '<nav class="staza" aria-label="Staza"><a href="/">Početna</a> <span>›</span> <a href="/#alati-i-savjeti">' + nazivGrupe[grupa] + '</a> <span>›</span> <span>' + t.kratko + '</span></nav>\n' +
       '<h1 class="naslov-teme"><span class="ikona-krug">' + ikonaSvg(t.ikona) + '</span>' + t.naslov + '</h1>\n' +
-      '<div class="sadrzaj stranica-teme">\n<p class="datum">' + ikonaSvg('i-cal') + ' Zadnja provjera propisa i cijena: {{PROVJERA}}</p>\n' + izmjenaRed(t.slug) + (t.odluka ? nesluzbeno(t.odluka) : '') + citaj('sadrzaj', t.slug + '.html') + '\n' + prijavaRed(t.slug) + '</div>\n' +
+      '<div class="sadrzaj stranica-teme">\n<p class="datum">' + ikonaSvg('i-cal') + ' Zadnja provjera propisa i cijena: ' + (t.provjera || '{{PROVJERA}}') + '</p>\n' + izmjenaRed(t.slug) + (t.odluka ? nesluzbeno(t.odluka) : '') + (t.odmah ? odmahBlok(t) : '') + citaj('sadrzaj', t.slug + '.html') + '\n' + prijavaRed(t.slug) + '</div>\n' +
       '<h2 class="povezano-naslov">Povezano</h2>\n' + popisTema(t.srodno) + '\n</div></section>';
     stranice.push({ slug: t.slug, title: t.title + ' | ' + cfg.nazivSjedista, opis: t.opis, sadrzaj, skripte: t.skripte || (grupa === 'alati' ? ['/alati.js'] : []) });
   }

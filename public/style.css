@@ -925,3 +925,8 @@ html[data-tema="tamna"] { --sunce-gumb: #b35900; --sunce-gumb-hover: #c96a12; }
 #ploca-c .gumb:hover { background: var(--sunce-gumb-hover); }
 #ploca-c .pilule input { accent-color: var(--sunce-gumb); }
 #ploca-c .pilule label:has(input:checked) { background: var(--sunce-pozadina); border-color: var(--sunce-rub-jak); }
+
+/* Brojevi uz primjer računa (odgovaraju oznakama na slici) */
+.oznake-primjera { list-style: none; counter-reset: ozn; padding: 0; margin: 0.8rem 0 1rem; }
+.oznake-primjera li { counter-increment: ozn; position: relative; padding-left: 2.2rem; margin-bottom: 0.6rem; }
+.oznake-primjera li::before { content: counter(ozn); position: absolute; left: 0; top: 0.05rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #2b6cb0; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; }

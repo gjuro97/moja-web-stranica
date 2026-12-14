@@ -21,12 +21,13 @@ piši('elektrana-koji-obracun', f'''
     <li><a href="/vrijednost-predane-energije/#primjer">Tek planirate ugradnju</a> → primjenjivat će se pravila skupine 3</li>
   </ul>
   <p class="mala">Bitan je datum zahtjeva i obavijesti o mogućnosti priključenja, a ne datum ugradnje panela [[32]], čl. 51. st. 21.</p>
+  <p class="mala">Zašto je netiranje ukinuto i kako je Hrvatska odgodila tu promjenu: <a href="/europska-unija-i-trziste-struje/#odgoda" class="ref">EU i što dolazi</a>.</p>
 </div>
 
 <div class="kutija propis">
   <h4>{ik("i-book")} Tri skupine kućanstava</h4>
   <ul class="ikonice">
-    <li id="skupina-1">{ik("i-clock")}<span><strong>1. Elektrana priključena po ranijim pravilima.</strong> Kupci koji su već ostvarili pravo na obračun po ranijem čl. 51. zadržavaju ta pravila <strong>10 godina od datuma potvrde o trajnom pogonu</strong> [[32]], čl. 18. st. 2. Po ranijem tekstu zakona opskrbljivač kućanstvu izdaje račun za <strong>razliku između preuzete i predane energije po pojedinoj tarifi</strong> [[33]], čl. 51.</span></li>
+    <li id="skupina-1">{ik("i-clock")}<span><strong>1. Elektrana priključena po ranijim pravilima.</strong> Kupci koji su već ostvarili pravo na obračun po ranijem čl. 51. zadržavaju ta pravila <strong>10 godina od datuma potvrde o trajnom pogonu</strong> [[32]], čl. 18. st. 2. Po ranijem tekstu zakona opskrbljivač kućanstvu izdaje račun za <strong>razliku između preuzete i predane energije po pojedinoj tarifi</strong> (tzv. netiranje), a ako je u nekoj tarifi predano više nego preuzeto, višak se otkupljuje po <strong>0,8 × cijena preuzete energije</strong> u toj tarifi; obračunsko razdoblje je mjesec [[33]], čl. 51. st. 8.–10.</span></li>
     <li id="skupina-2">{ik("i-cal")}<span><strong>2. Zahtjev predan do 31. 12. 2025.</strong> Kućanstva koja su do 31. 12. 2025. podnijela uredan zahtjev za provjeru mogućnosti priključenja i dobila obavijest operatora o mogućnosti priključenja plaćaju energiju, mrežarinu, naknade i poreze na <strong>razliku preuzete i predane energije po tarifi</strong>. Ako u obračunskom razdoblju u nekoj tarifi predaju više nego što preuzmu, višak se otkupljuje po <strong>0,8 × cijena preuzete energije</strong> u toj tarifi [[32]], čl. 51. st. 21.</span></li>
     <li id="skupina-3">{ik("i-sun")}<span><strong>3. Novi priključci.</strong> Zahtjev za provjeru mogućnosti priključenja predan od 1. 1. 2026. Račun se plaća za svu preuzetu energiju, a opskrbljivač ga <strong>svaki mjesec umanjuje</strong> za vrijednost energije koju ste predali u mrežu [[32]], čl. 51. st. 5.–11.; [[37]] Obrazloženje zakona to naziva <strong>neto-obračunom</strong> i navodi da se mrežarina više ne umanjuje za predanu energiju [[34]]. Kako se računa vrijednost predane energije, pogledajte u temi <a href="/vrijednost-predane-energije/" class="ref">Vrijednost predane energije</a>.</span></li>
   </ul>
@@ -87,10 +88,25 @@ piši('racun-sa-suncanom-elektranom', f'''
   <ul class="ikonice">
     <li>{ik("i-gauge")}<span><strong>Preuzeta energija</strong> po tarifama (jedna tarifa ili viša i niža). Obračunsko razdoblje za umanjenje računa je jedan kalendarski mjesec [[32]], čl. 51. st. 11.</span></li>
     <li>{ik("i-sun")}<span><strong>Predana energija</strong> po tarifama. Bez nje opskrbljivač ne može ispravno umanjiti račun ili otkupiti višak.</span></li>
-    <li>{ik("i-euro")}<span><strong>Umanjenje ili otkup:</strong> kod novih priključaka iznos za koji je račun umanjen za predanu energiju [[32]], čl. 51. st. 6. i 10.; kod prijelazne skupine obračun razlike po tarifi i eventualni otkup viška po 0,8 × cijena [[32]], čl. 51. st. 21.</span></li>
-    <li>{ik("i-network")}<span><strong>Mrežarina</strong> (distribucija i prijenos). Kod novih priključaka obračunava se na ukupno preuzetu energiju i ne umanjuje se za predanu [[34]]. Kod prijelazne skupine obračunava se na razliku preuzete i predane energije [[32]], čl. 51. st. 21.</span></li>
+    <li>{ik("i-euro")}<span><strong>Umanjenje ili otkup:</strong> kod novih priključaka iznos za koji je račun umanjen za predanu energiju [[32]], čl. 51. st. 6. i 10.; kod netiranja (skupine 1 i 2) obračun razlike po tarifi i eventualni otkup viška po 0,8 × cijena [[33]], čl. 51. st. 8.; [[32]], čl. 51. st. 21. Primjer takvog računa je niže.</span></li>
+    <li>{ik("i-network")}<span><strong>Mrežarina</strong> (distribucija i prijenos). Kod novih priključaka obračunava se na ukupno preuzetu energiju i ne umanjuje se za predanu [[34]]. Kod netiranja (skupine 1 i 2) obračunava se na razliku preuzete i predane energije [[33]], čl. 51. st. 9.; [[32]], čl. 51. st. 21.</span></li>
   </ul>
 </div>
+
+<h2 id="primjer-racuna">Primjer: račun kućanstva s netiranjem (elektrana u trajnom pogonu od 2025.)</h2>
+<p>Račun HEP Opskrbe (Hepi) za studeni 2026., bijeli model. Kupac koristi <strong>netiranje</strong>: energija, mrežarina i naknade obračunavaju se na <strong>razliku preuzete i predane energije po tarifi</strong>, a višak se otkupljuje po 0,8 × cijena preuzete energije. Jednako ga propisuju raniji tekst zakona za skupinu 1 [[33]], čl. 51. st. 8. i 9., i prijelazno pravilo za skupinu 2 [[32]], čl. 51. st. 21., pa primjer vrijedi za obje skupine.</p>
+<figure class="slika-primjer"><img src="/slike/racun-elektrana-sazetak-primjer.png" width="2352" height="938" loading="lazy" alt="Primjer prednje strane računa kućanstva sa sunčanom elektranom za studeni 2026.: ukupno 13,98 eura, preplata i napomena o otkupu 125 kWh za 9,72 eura (5), s izmišljenim podacima">
+<figcaption><strong>Prednja strana:</strong> iznos računa i napomena o otkupu viška (5).</figcaption></figure>
+<figure class="slika-primjer"><img src="/slike/racun-elektrana-obracun-primjer.png" width="2352" height="1460" loading="lazy" alt="Primjer poleđine računa kućanstva sa sunčanom elektranom: potrošnja i proizvodnja po tarifama (1), cijena otkupa viška (2), mrežarina na razliku po tarifi (3) i otkup knjižen kao uplata (4), s izmišljenim podacima">
+<figcaption><strong>Poleđina:</strong> obračun opskrbe i mreže, uplate i očitanja s označenim stavkama (1) do (4).</figcaption></figure>
+<ol class="oznake-primjera">
+  <li><strong>Potrošnja i proizvodnja po tarifama.</strong> U višoj tarifi kuća je iz mreže preuzela 195 kWh, a elektrana je predala 320 kWh, pa je razlika −125 kWh. U nižoj tarifi elektrana ne proizvodi, pa se plaća svih 105 kWh.</li>
+  <li><strong>Viša tarifa: višak se otkupljuje.</strong> Za −125 kWh energija se ne naplaćuje (0,00 €). Višak se otkupljuje po 0,077751 €/kWh, a to je 0,8 × 0,097189 €/kWh, cijena energije u višoj tarifi iz Uredbe [[33]], čl. 51. st. 8.; [[32]], čl. 51. st. 21.; [[12]].</li>
+  <li><strong>Mrežarina samo na razliku.</strong> Distribucija i prijenos u višoj tarifi iznose 0,00 €, a u nižoj se plaćaju na 105 kWh. Isto vrijedi za naknadu za OIE i solidarnu naknadu [[33]], čl. 51. st. 9.; [[32]], čl. 51. st. 21.</li>
+  <li><strong>Otkup je knjižen kao uplata:</strong> 125 kWh × 0,077751 €/kWh = 9,72 €. Iznos računa (13,98 €) i PDV obračunati su bez umanjenja, a otkup se odbija od dugovanja, odnosno ulazi u preplatu [[38]].</li>
+  <li><strong>Napomena o otkupu</strong> na prednjoj strani ponavlja količinu i iznos otkupa.</li>
+</ol>
+<p class="bilj">Izračun smo provjerili na stvarnom računu kućanstva: cijene i način obračuna su stvarni, a količine, stanja brojila, broj računa, preplata i podaci o kupcu su izmijenjeni tako da se kupac ne može prepoznati. Isti rezultat (13,98 € i otkup 9,72 €) daje kartica <a href="/informativni-izracun/#elektrana">„Sunčana elektrana” u informativnom izračunu</a> uz odabir „Netiranje”.</p>
 
 <div class="kutija savjet">
   <h4>{ik("i-bulb")} Provjera u četiri koraka</h4>
@@ -150,14 +166,14 @@ piši('vrijednost-predane-energije', f'''
       <tr><td>Mrežarina, 300 kWh</td><td>{e(300*MR)}</td><td>{e(300*MR)}</td></tr>
     </tbody>
   </table></div>
-  <p class="mala">Naš informativni izračun, bez opskrbne naknade, naknade za mjernu uslugu, OIE i solidarne naknade te PDV-a. Za usporedbu: u prijelaznoj skupini plaćala bi se energija i mrežarina samo na razliku od 100 kWh, tj. {e(100*(P+MR))} [[32]], čl. 51. st. 21. Kako se PDV primjenjuje na umanjenje, provjerite na svom računu.</p>
+  <p class="mala">Naš informativni izračun, bez opskrbne naknade, naknade za mjernu uslugu, OIE i solidarne naknade te PDV-a. Za usporedbu: uz netiranje (skupine 1 i 2) plaćala bi se energija i mrežarina samo na razliku od 100 kWh, tj. {e(100*(P+MR))} [[32]], čl. 51. st. 21. Kako se PDV primjenjuje na umanjenje, provjerite na svom računu.</p>
 </div>
 
 <div class="kutija propis" id="prijenos-viska">
   <h4>{ik("i-book")} Prenosi li se višak u sljedeći mjesec?</h4>
   <ul class="ikonice">
     <li>{ik("i-sun")}<span><strong>Skupina 3 (novi priključci):</strong> obračunsko razdoblje je jedan kalendarski mjesec [[32]], čl. 51. st. 11.; [[37]]. Prema formuli umanjenje u mjesecu ne može biti veće od vrijednosti energije preuzete u tom mjesecu, pa novčani višak koji bi se prenio u sljedeći mjesec ne nastaje <span class="oznaka-nase">naš izračun prema formuli</span>.</span></li>
-    <li>{ik("i-cal")}<span><strong>Skupina 2 (prijelazna):</strong> višak u pojedinoj tarifi otkupljuje se po 0,8 × cijena preuzete energije [[32]], čl. 51. st. 21.; [[37]]. HEP Opskrba u svojim uvjetima za kućanstva navodi da vrijednost viška bilježi kao preplatu, odbija je od računa, a ono što preostane prenosi na buduća obračunska razdoblja [[38]]. Kod drugog opskrbljivača provjerite njegove uvjete.</span></li>
+    <li>{ik("i-cal")}<span><strong>Netiranje (skupine 1 i 2):</strong> višak u pojedinoj tarifi otkupljuje se po 0,8 × cijena preuzete energije [[33]], čl. 51. st. 8.; [[32]], čl. 51. st. 21.; [[37]]. HEP Opskrba u svojim uvjetima za kućanstva navodi da vrijednost viška bilježi kao preplatu, odbija je od računa, a ono što preostane prenosi na buduća obračunska razdoblja [[38]]. Kod drugog opskrbljivača provjerite njegove uvjete.</span></li>
   </ul>
 </div>
 

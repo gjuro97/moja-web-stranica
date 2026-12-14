@@ -556,6 +556,38 @@
     "bijeli-ili-plavi-model"
    ],
    "odluka": "kalkulator"
+  },
+  {
+   "slug": "europska-unija-i-trziste-struje",
+   "ikona": "i-book",
+   "kratko": "EU i što dolazi",
+   "naslov": "Što Europska unija mijenja na tržištu struje i što dolazi u Hrvatsku",
+   "title": "Što EU mijenja na tržištu struje i što dolazi u Hrvatsku",
+   "opis": "Kako je Hrvatska odgodila kraj netiranja, koje su odluke EU-a na snazi, što je već stiglo (fiksna i dinamična cijena, dijeljenje energije) i što još dolazi, uz kratke savjete.",
+   "sazetak": "Odgoda netiranja, nova prava i što dolazi.",
+   "provjera": "14. 12. 2026.",
+   "srodno": [
+    "elektrana-koji-obracun",
+    "kako-smanjiti-racun",
+    "iskljucenje-struje"
+   ],
+   "odmah": [
+    {
+     "k": "Želite predvidljiv račun? Tražite ugovor s fiksnom cijenom",
+     "p": "Fiksna cijena: najmanje godinu dana",
+     "d": "Mora je nuditi barem jedan opskrbljivač i svaki s više od 200.000 kupaca; za trajanja ugovora uvjeti se ne smiju jednostrano mijenjati. [36]"
+    },
+    {
+     "k": "Dinamična cijena samo uz pametno brojilo",
+     "p": "Ugovor s dinamičnom cijenom",
+     "d": "Može ga tražiti kupac s pametnim brojilom; opskrbljivač mora upozoriti na rizike. [36]"
+    },
+    {
+     "k": "Dijeljenje energije: pričekajte HERA-in pravilnik",
+     "p": "Rok za pravilnik",
+     "d": "Tri mjeseca od 15. 10. 2026., odnosno do sredine siječnja 2027. [36]"
+    }
+   ]
   }
  ],
  "alati": [
@@ -627,6 +659,30 @@
   ]
  ],
  "dnevnik": [
+  {
+   "iso": "2026-12-14",
+   "datum": "14. 12. 2026.",
+   "stranica": "europska-unija-i-trziste-struje",
+   "stranice": [
+    "elektrana-koji-obracun"
+   ],
+   "tekst": "Nova tema „Što Europska unija mijenja na tržištu struje i što dolazi u Hrvatsku”: odgoda netiranja, odluke EU-a, postupci Komisije, prava iz NN 114/2026 i savjeti [40]–[50]."
+  },
+  {
+   "iso": "2026-12-14",
+   "datum": "14. 12. 2026.",
+   "stranica": "kako-smanjiti-racun",
+   "tekst": "Savjet za kućanstva sa sunčanom elektranom: isplativost baterije uz netiranje i uz novi obračun (naš izračun) [39]."
+  },
+  {
+   "iso": "2026-12-14",
+   "datum": "14. 12. 2026.",
+   "stranica": "racun-sa-suncanom-elektranom",
+   "stranice": [
+    "informativni-izracun"
+   ],
+   "tekst": "Primjer računa kućanstva s netiranjem (elektrana u trajnom pogonu od 2025., izmišljeni podaci); netiranje i otkup viška po 0,8 × cijena potvrđeni i za skupinu 1 [33]; kartica „Sunčana elektrana” provjerena na stvarnom računu i obuhvaća netiranje."
+  },
   {
    "iso": "2026-12-13",
    "datum": "13. 12. 2026.",
@@ -816,11 +872,12 @@
    "naslov": "Sunčana elektrana na kući: koji se obračun primjenjuje na vaš račun",
    "title": "Sunčana elektrana na kući: koji se obračun primjenjuje na račun",
    "opis": "Kućanstva sa sunčanom elektranom ne obračunavaju se sva jednako. Tri skupine prema datumu priključenja i razlika između samoopskrbe i vlastite proizvodnje.",
-   "sazetak": "Stari, prijelazni ili novi obračun?",
+   "sazetak": "Netiranje ili novi obračun?",
    "srodno": [
     "racun-sa-suncanom-elektranom",
     "vrijednost-predane-energije",
-    "elektrana-pogreske-na-racunu"
+    "elektrana-pogreske-na-racunu",
+    "europska-unija-i-trziste-struje"
    ],
    "odmah": [
     {
@@ -891,7 +948,7 @@
      ]
     }
    ],
-   "provjera": "13. 12. 2026."
+   "provjera": "14. 12. 2026."
   },
   {
    "slug": "vrijednost-predane-energije",

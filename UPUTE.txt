@@ -44,3 +44,8 @@ RAČUN ZA STRUJU - UPUTE ZA AŽURIRANJE (stranica je na Cloudflare Pages)
    Sadržaj generira alati/gen_elektrane.py (python3 alati/gen_elektrane.py, pa node build.js).
    Generator prigovora prima ?razlog=elektrana u adresi.
    Otvoreno: kad HERA objavi pravilnik o dijeljenju energije, proširiti okvir "Dijeljenje energije".
+
+8. Tema "EU i što dolazi" (od verzije 56)
+   Sadržaj: alati/gen_eu.py -> izvor/sadrzaj/europska-unija-i-trziste-struje.html
+   Pokretanje: python3 alati/gen_eu.py, zatim node build.js
+   Izvori [40]-[50] su u izvor/sadrzaj/izvori.html. Na stranicu ide samo ono što ima službeni izvor.
