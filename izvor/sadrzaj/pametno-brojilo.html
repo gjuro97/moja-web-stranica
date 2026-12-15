@@ -1,6 +1,24 @@
           <h4><svg class="ikona" aria-hidden="true"><use href="#i-info"/></svg> Što je pametno brojilo?</h4>
           <p>Propisi govore o <strong>naprednom brojilu</strong>, a u razgovoru ga zovemo pametnim. Pravilnik razlikuje <strong>brojilo s daljinskim očitanjem</strong>, koje operator može očitati bez dolaska na mjesto, i <strong>napredno brojilo</strong>, koje ispunjava kriterije iz Preporuke Europske komisije 2012/148/EU; mjerni interval je 15 minuta ili njegov višekratnik <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 4. st. 2.</p>
 
+          <h4 id="kako-salje"><svg class="ikona" aria-hidden="true"><use href="#i-gauge"/></svg> Kako pametno brojilo šalje podatke</h4>
+          <p>Pametno brojilo ne radi daljinski samo zato što je ugrađeno. Ključno je kojim putem šalje podatke. U pilot-projektu HEP ODS-a planirano je da 90 % naprednih brojila komunicira tehnologijom <strong>G3-PLC</strong>, a 10 % putem <strong>GPRS/LTE</strong> <a class="iz" href="/izvori/#iz57">[57]</a>.</p>
+          <div class="tab-omot"><table class="tab-rez">
+            <thead><tr><th>Vrsta brojila</th><th>Kako šalje podatke</th><th>Što piše u dokumentima HEP ODS-a</th></tr></thead>
+            <tbody>
+              <tr><td><strong>G3-PLC brojilo</strong></td><td>Preko niskonaponske mreže do <strong>koncentratora u transformatorskoj stanici</strong>; koncentrator dalje šalje podatke sustavu putem GPRS/LTE ili Etherneta. <a class="iz" href="/izvori/#iz57">[57]</a></td><td>Jednofazna i trofazna brojila s mjerenjem snage, isklopnikom i G3-PLC modemom predviđena su za <strong>kućanstva</strong>. Isklopnik omogućuje daljinsko ograničenje snage i isključenje. <a class="iz" href="/izvori/#iz58">[58]</a><a class="iz" href="/izvori/#iz59">[59]</a></td></tr>
+              <tr><td><strong>Kombi brojilo</strong></td><td>G3-PLC ili izravno GPRS/LTE. <a class="iz" href="/izvori/#iz58">[58]</a></td><td>Predviđeno za <strong>poduzetništvo</strong>. <a class="iz" href="/izvori/#iz58">[58]</a> Isti dokumenti navode LTE brojila (npr. Iskra IE.5) za poduzetništvo. <a class="iz" href="/izvori/#iz59">[59]</a><a class="iz" href="/izvori/#iz60">[60]</a></td></tr>
+              <tr><td><strong>GPRS/LTE brojilo „1 na 1”</strong></td><td>Izravno sustavu, bez koncentratora („point to point”). <a class="iz" href="/izvori/#iz57">[57]</a></td><td>HEP ODS navodi ih za udaljena mjesta na kojima nije moguće ponavljanje signala. <a class="iz" href="/izvori/#iz57">[57]</a></td></tr>
+            </tbody>
+          </table></div>
+          <p class="mala">Proizvođači brojila u HEP ODS-ovim nabavama su Landis+Gyr i Iskraemeco <a class="iz" href="/izvori/#iz58">[58]</a>. Tip i proizvođač napisani su na samom brojilu.</p>
+
+          <div class="kutija upozorenje">
+            <h4><svg class="ikona" aria-hidden="true"><use href="#i-warn"/></svg> Pametno brojilo bez koncentratora</h4>
+            <p>G3-PLC brojilo komunicira s koncentratorom u trafostanici, a koncentrator sa sustavom <a class="iz" href="/izvori/#iz57">[57]</a><a class="iz" href="/izvori/#iz58">[58]</a>. Prema takvoj izvedbi PLC brojilo nema put do sustava dok trafostanica nije opremljena koncentratorom, pa daljinsko očitanje i daljinski isklop ne mogu raditi iako je brojilo pametno. HEP ODS u dokumentima koje smo pronašli ne opisuje izričito taj prijelazni slučaj. Zato status svog mjernog mjesta provjerite pisano. Ugradnja brojila i opremanje trafostanica teku usporedno: u radu iz svibnja 2024. navedeno je da je u Elektroslavoniji Osijek ugrađeno oko 490 koncentratora, a planirano je 1.657 trafostanica <a class="iz" href="/izvori/#iz59">[59]</a>.</p>
+            <p>Za PLC komunikaciju HEP ODS navodi samo ograničenje udaljenosti: gdje ponavljanje signala nije moguće, brojila se opremaju LTE komunikatorima <a class="iz" href="/izvori/#iz57">[57]</a>. Službeni podatak o postotku uspješnih PLC očitanja nismo našli pa ga ne navodimo.</p>
+          </div>
+
           <div class="kutija propis">
             <h4><svg class="ikona" aria-hidden="true"><use href="#i-book"/></svg> Što propisi kažu?</h4>
             <ul>
@@ -17,9 +35,9 @@
           <div class="kutija savjet">
             <h4><svg class="ikona" aria-hidden="true"><use href="#i-bulb"/></svg> Što možete učiniti?</h4>
             <ol>
-              <li><strong>Provjerite imate li daljinsko očitanje.</strong> Ako računi dolaze po procjeni ili obračunsko razdoblje traje šest mjeseci, brojilo vjerojatno nema daljinsko očitanje; pitajte HEP ODS pisano. Do zamjene možete tražiti mjesečno samoočitanje (tema <a href="/dostava-ocitanja/">Dostava očitanja</a>) <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 65.</li>
+              <li><strong>Provjerite radi li daljinsko očitanje na vašem mjernom mjestu.</strong> Ako je brojilo već zamijenjeno, a računi i dalje stižu po procjeni ili uz šestomjesečno razdoblje, pitajte HEP ODS pisano je li daljinsko očitanje aktivno i je li trafostanica opremljena koncentratorom. Do tada možete tražiti mjesečno samoočitanje (tema <a href="/dostava-ocitanja/">Dostava očitanja</a>) <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 65.</li>
               <li><strong>Pitajte kada ste na redu.</strong> Redoslijed zamjene određuje operator prema svojim planovima <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 89. Zatražite pisano okvirni termin za svoje mjerno mjesto umjesto da platite zamjenu na vlastiti zahtjev <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 90.</li>
-              <li><strong>Tražite svoje podatke.</strong> Pristup potrošnji i usporedbu s prošlom godinom možete tražiti besplatno <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 130. st. 9. Pogledajte gdje se potrošnja skoči (večer, noć, vikend) prije nego što mijenjate navike ili ugovor.</li>
+              <li><strong>Tražite svoje podatke.</strong> Pristup potrošnji i usporedbu s prošlom godinom možete tražiti besplatno <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 130. st. 9. Pogledajte gdje se potrošnja skoči (večer, noć, vikend) prije nego što mijenjate navike ili ugovor. HEP ODS navodi da se spajanjem na P1 port ili M-BUS brojila može pratiti trenutnu potrošnju <a class="iz" href="/izvori/#iz57">[57]</a>; pitajte je li taj priključak dostupan na vašem brojilu.</li>
               <li><strong>Na dan zamjene</strong> zapišite ili fotografirajte stanje starog i novog brojila i sačuvajte potvrdu o zamjeni, koju operator izdaje u roku od 15 dana <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 88. (tema <a href="/zamjena-brojila/">Zamjena brojila</a>).</li>
               <li><strong>Razmišljate o dinamičnoj cijeni?</strong> Pametno brojilo je uvjet, ali ne i razlog. Pročitajte rizike koje vam opskrbljivač mora navesti (<a href="/europska-unija-i-trziste-struje/#stiglo">što je već stiglo</a>).</li>
             </ol>
