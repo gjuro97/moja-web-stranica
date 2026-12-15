@@ -62,11 +62,13 @@ T = f'''
   </tbody>
 </table></div>
 
+<p class="mala">Napomena: prijelazna odredba daje operatorima sustava dvije godine da svim kupcima omoguće primjenu odredbi o ugovorima s fiksnom i dinamičnom cijenom. [[36]], čl. 34. st. 1. Zato se u praksi mogu pojaviti razlike u tome kada pojedini kupac to doista može iskoristiti.</p>
+
 <h2 id="dolazi">Što još dolazi</h2>
 <ul class="ikonice">
   <li>{ik("i-doc")}<span><strong>HERA-in pravilnik o dijeljenju energije:</strong> zakon ga traži u roku od tri mjeseca od stupanja na snagu, odnosno do sredine siječnja 2027. Tek on će urediti registraciju, razmjenu podataka i obračun. [[36]]</span></li>
   <li>{ik("i-sun")}<span><strong>Faktor kSO za samoopskrbu:</strong> HERA je razradu načina njegova određivanja najavila za prvo polugodište 2027. [[35]]</span></li>
-  <li>{ik("i-gauge")}<span><strong>Pametna brojila:</strong> HEP ODS u planu razvoja mreže predviđa ulaganja u mjerne uređaje i naprednu mrežu. [[50]] Pametno brojilo je uvjet za ugovor s dinamičnom cijenom. [[36]]</span></li>
+  <li>{ik("i-gauge")}<span><strong>Pametna brojila:</strong> HEP ODS u planu razvoja mreže predviđa ulaganja u mjerne uređaje i naprednu mrežu. [[50]] Pametno brojilo je uvjet za ugovor s dinamičnom cijenom. [[36]] Više u temi <a href="/pametno-brojilo/">Pametno brojilo</a>.</span></li>
   <li>{ik("i-doc")}<span><strong>Nova pravila za mrežarine (prijedlog, nije zakon):</strong> Komisija je 2. 7. 2025. dala regulatorima smjernice da mrežarine bolje prate opterećenje mreže i potiču fleksibilnu potrošnju; u Službenom listu objavljene su 9. 1. 2026. (C/2026/126). [[52]] Prijedlogom COM(2026) 600 od 17. 7. 2026. Komisija želi takav oblik mrežarina učiniti obveznim za regulatore, uz pravila o oporezivanju struje i pametnoj mreži. [[53]] Vijeće je 10. 12. 2026. usvojilo svoje stajalište (opći pristup) za pregovore s Europskim parlamentom. [[54]] Kako će se to odraziti na hrvatske tarife, još nije odlučeno.</span></li>
   <li>{ik("i-book")}<span><strong>Smjernice Europske komisije</strong> državama o energetskim zajednicama, fleksibilnim ugovorima i zaštiti potrošača, najavljene uz paket za građane. [[48]]</span></li>
   <li>{ik("i-sun")}<span><strong>Sunčani sustavi na novim kućama:</strong> obveza za nove stambene zgrade sa zahtjevom za dozvolu od 1. 1. 2030., kad Hrvatska prenese direktivu o zgradama. [[49]]</span></li>
@@ -79,7 +81,7 @@ T = f'''
     <li><strong>Ugovor s dinamičnom cijenom</strong> ima smisla samo ako imate pametno brojilo i možete pomicati potrošnju (bojler, perilica, punjač, dizalica topline). Pročitajte upozorenje o rizicima koje vam opskrbljivač mora dati. [[36]]</li>
     <li><strong>Imate sunčanu elektranu?</strong> Najprije utvrdite koji se obračun na vas primjenjuje: <a href="/elektrana-koji-obracun/">Koji obračun imate?</a> Prije dogradnje elektrane ili baterije pisano pitajte HEP ODS i opskrbljivača utječe li to na vaš obračun.</li>
     <li><strong>Dijeljenje energije sa susjedima:</strong> prije ulaganja ili potpisa ugovora pričekajte HERA-in pravilnik. [[36]]</li>
-    <li><strong>Ne možete platiti?</strong> Ugroženi kupci i kupci pogođeni energetskim siromaštvom zakonom su zaštićeni od isključenja, a nitko ne smije biti isključen zato što je podnio pritužbu. [[36]] Vidi <a href="/iskljucenje-struje/">Isključenje struje</a>.</li>
+    <li><strong>Ne možete platiti?</strong> Ugroženi kupci i kupci pogođeni energetskim siromaštvom zakonom su zaštićeni od isključenja, a nitko ne smije biti isključen zato što je podnio pritužbu. [[36]] Vidi <a href="/iskljucenje-struje/#ugrozeni-kupci">tko je ugroženi kupac i kako se zaštititi</a>.</li>
   </ol>
 </div>
 

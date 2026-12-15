@@ -111,10 +111,11 @@ const SINONIMI = {
   'procijenjena-potrosnja': 'procjena akontacija nije očitano',
   'neispravno-brojilo': 'brojilo kvar neispravno vaga sat plomba tarife ne prebacuje',
   'zamjena-brojila': 'zamjena novo brojilo potvrda staro brojilo',
+  'pametno-brojilo': 'pametno napredno brojilo daljinsko očitanje smart meter dinamična cijena podaci o potrošnji aplikacija satna potrošnja',
   'dostava-ocitanja': 'očitanje stanje brojila slanje sms aplikacija 1.8.1 1.8.2 omm',
   'podnosenje-prigovora': 'prigovor žalba reklamacija rok 20 dana hera',
   'tumacenje-racuna': 'stavke računa mrežarina opskrbna naknada solidarna oie',
-  'iskljucenje-struje': 'isključenje iskljucenje opomena ne mogu platiti dug obustava',
+  'iskljucenje-struje': 'isključenje iskljucenje opomena ne mogu platiti dug obustava ugroženi kupac energetsko siromaštvo zabrana isključenja zavod za socijalni rad naknada',
   'elektrana-koji-obracun': 'sunčana solarna elektrana solari fotonapon samoopskrba vlastita proizvodnja netiranje neto mjerenje neto obračun prosumer kućanstvo s elektranom',
   'racun-sa-suncanom-elektranom': 'račun elektrana solari predana preuzeta energija višak umanjenje mrežarina zašto plaćam proizvodim više inverter aplikacija',
   'vrijednost-predane-energije': 'otkup viška cijena viška predana energija kso pkc 0,9 solari elektrana',
@@ -186,7 +187,7 @@ for (const t of cfg.teme) {
     '<section class="blok"><div class="omot">\n' +
     '<nav class="staza" aria-label="Staza"><a href="/">Početna</a> <span>›</span> <a href="/#problemi">Problemi i upute</a> <span>›</span> <span>' + t.kratko + '</span></nav>\n' +
     '<h1 class="naslov-teme"><span class="ikona-krug">' + ikonaSvg(t.ikona) + '</span>' + t.naslov + '</h1>\n' +
-    '<div class="sadrzaj stranica-teme">\n<p class="datum">' + ikonaSvg('i-cal') + ' Zadnja provjera propisa: {{PROVJERA}}</p>\n' + izmjenaRed(t.slug) + odmahBlok(t) + citaj('sadrzaj', t.slug + '.html') + '\n' + prijavaRed(t.slug) + '</div>\n' +
+    '<div class="sadrzaj stranica-teme">\n<p class="datum">' + ikonaSvg('i-cal') + ' Zadnja provjera propisa: ' + (t.provjera || '{{PROVJERA}}') + '</p>\n' + izmjenaRed(t.slug) + odmahBlok(t) + citaj('sadrzaj', t.slug + '.html') + '\n' + prijavaRed(t.slug) + '</div>\n' +
     '<h2 class="povezano-naslov">Povezano</h2>\n' + popisTema(t.srodno) + '\n</div></section>';
   stranice.push({ slug: t.slug, title: t.title + ' | ' + cfg.nazivSjedista, opis: t.opis, sadrzaj });
 }

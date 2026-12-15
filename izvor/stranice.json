@@ -156,7 +156,8 @@
    "srodno": [
     "dostava-ocitanja",
     "tumacenje-racuna",
-    "podnosenje-prigovora"
+    "podnosenje-prigovora",
+    "pametno-brojilo"
    ],
    "sazetak": "Računi stižu bez očitanja.",
    "odmah": [
@@ -200,7 +201,8 @@
    "srodno": [
     "zamjena-brojila",
     "naglo-povecanje-racuna",
-    "podnosenje-prigovora"
+    "podnosenje-prigovora",
+    "pametno-brojilo"
    ],
    "sazetak": "Sumnjam u točnost mjerenja.",
    "odmah": [
@@ -240,7 +242,8 @@
    "srodno": [
     "naglo-povecanje-racuna",
     "neispravno-brojilo",
-    "podnosenje-prigovora"
+    "podnosenje-prigovora",
+    "pametno-brojilo"
    ],
    "sazetak": "Nemam podatke o starom brojilu.",
    "odmah": [
@@ -284,7 +287,8 @@
    "srodno": [
     "procijenjena-potrosnja",
     "tumacenje-racuna",
-    "neispravno-brojilo"
+    "neispravno-brojilo",
+    "pametno-brojilo"
    ],
    "sazetak": "Kako očitati brojilo i dostaviti stanje.",
    "odmah": [
@@ -401,11 +405,12 @@
    "kratko": "Ne mogu platiti ili prijete isključenjem",
    "naslov": "Ne mogu platiti račun za struju ili prijete isključenjem: što napraviti",
    "title": "Ne mogu platiti račun za struju ili prijete isključenjem: što napraviti",
-   "opis": "Ne možete platiti račun za struju ili ste dobili opomenu? Program pomoći, kada se smije isključiti struja (48 sati, ne vikendom), prigovor i ponovna uspostava.",
+   "opis": "Ne možete platiti račun za struju ili ste dobili opomenu? Program pomoći, kada se smije isključiti struja, zaštita ugroženih kupaca i prigovor.",
    "srodno": [
     "podnosenje-prigovora",
     "naglo-povecanje-racuna",
-    "velika-doplata"
+    "velika-doplata",
+    "europska-unija-i-trziste-struje"
    ],
    "sazetak": "Opomena, pomoć i isključenje.",
    "odmah": [
@@ -413,6 +418,15 @@
      "k": "Javite se opskrbljivaču prije dospijeća",
      "p": "Program pomoći",
      "d": "Opskrbljivač mora objaviti program alternativnih mjera za pomoć pri podmirenju dospjelih obveza [1], čl. 124., a u opomeni navesti kako dobiti besplatan savjet i pomoć [1], čl. 73. st. 2."
+    },
+    {
+     "k": "Ugroženi kupac ili energetsko siromaštvo? Isključenje je zabranjeno",
+     "p": "Zaštita ugroženih kupaca",
+     "d": "Zakon zabranjuje isključenje ugroženih kupaca i kupaca pogođenih energetskim siromaštvom, a status utvrđuje Hrvatski zavod za socijalni rad. [36], čl. 14. i 19.; [55], čl. 4.",
+     "l": [
+      "#ugrozeni-kupci",
+      "Što propisi kažu o zaštiti"
+     ]
     },
     {
      "k": "Ne slažete se s iznosom? Prigovor i nesporni dio",
@@ -437,6 +451,53 @@
      "k": "Nakon plaćanja zatražite ponovnu uspostavu",
      "p": "Ponovna uspostava",
      "d": "Zahtjev s dokazom o prestanku razloga; operator ga provodi u roku iz propisa o kvaliteti opskrbe. [1], čl. 117."
+    }
+   ],
+   "provjera": "15. 12. 2026."
+  },
+  {
+   "slug": "pametno-brojilo",
+   "ikona": "i-bolt",
+   "kratko": "Pametno brojilo",
+   "naslov": "Pametno (napredno) brojilo struje: tko ga ugrađuje, tko plaća i kako vidjeti svoju potrošnju",
+   "title": "Pametno (napredno) brojilo struje: tko ga ugrađuje i kako vidjeti potrošnju",
+   "opis": "Što je napredno brojilo, tko ga i o čijem trošku ugrađuje, mjesečni obračun, besplatan pristup vašim podacima o potrošnji i veza s dinamičnom cijenom.",
+   "sazetak": "Što pametno brojilo znači za mene?",
+   "provjera": "15. 12. 2026.",
+   "srodno": [
+    "zamjena-brojila",
+    "dostava-ocitanja",
+    "procijenjena-potrosnja",
+    "europska-unija-i-trziste-struje"
+   ],
+   "odmah": [
+    {
+     "k": "Provjerite imate li daljinsko očitanje",
+     "p": "Daljinsko očitanje i obračun",
+     "d": "Kupci s daljinskim očitanjem obračunavaju se mjesečno; kućanstva do 22 kW bez njega imaju obračunsko razdoblje od šest mjeseci. [1], čl. 55. st. 2. i 3.",
+     "l": [
+      "/dostava-ocitanja/",
+      "Dostava očitanja"
+     ]
+    },
+    {
+     "k": "Tko plaća zamjenu?",
+     "p": "Trošak zamjene",
+     "d": "Operator o svom trošku opremi mjerna mjesta brojilima s daljinskim očitanjem prema planu zamjene; ako brojilo tražite sami, nabavu i ugradnju plaćate vi. [1], čl. 89. i 90."
+    },
+    {
+     "k": "Tražite besplatan pristup svojim podacima",
+     "p": "Pristup podacima o potrošnji",
+     "d": "Potrošnja po danu, tjednu, mjesecu i godini za najmanje 24 mjeseca, bez dodatne naknade, te usporedba s prethodnom godinom. [1], čl. 51. i čl. 130. st. 9."
+    },
+    {
+     "k": "Dinamična cijena traži pametno brojilo",
+     "p": "Uvjet za dinamičnu cijenu",
+     "d": "Zahtjev može podnijeti kupac s ugrađenim pametnim brojilom; opskrbljivač mora ishoditi pristanak kupca. [36], čl. 8. (čl. 21.)",
+     "l": [
+      "/europska-unija-i-trziste-struje/#stiglo",
+      "Što je već stiglo"
+     ]
     }
    ]
   }
@@ -659,6 +720,16 @@
   ]
  ],
  "dnevnik": [
+  {
+   "iso": "2026-12-15",
+   "datum": "15. 12. 2026.",
+   "stranica": "pametno-brojilo",
+   "stranice": [
+    "iskljucenje-struje",
+    "europska-unija-i-trziste-struje"
+   ],
+   "tekst": "Nova tema „Pametno brojilo” (obveze operatora, trošak, pristup podacima, dinamična cijena) i dopuna teme „Isključenje struje” o zabrani isključenja ugroženih kupaca i energetskom siromaštvu (NN 114/2026, Uredba NN 95/15); izvori [55]–[56]."
+  },
   {
    "iso": "2026-12-14",
    "datum": "14. 12. 2026.",
