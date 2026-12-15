@@ -490,6 +490,15 @@
      ]
     },
     {
+     "k": "Brojilo je isključilo struju zbog prekoračenja snage?",
+     "p": "Ponovno uključenje",
+     "d": "Isključite dio uređaja, pričekajte kraj tekućeg 15-minutnog razdoblja, pa pritisnite gumb na brojilu ili vanjsko tipkalo. [61]",
+     "l": [
+      "#isklopnik",
+      "Isklopnik i tipkalo"
+     ]
+    },
+    {
      "k": "Tko plaća zamjenu?",
      "p": "Trošak zamjene",
      "d": "Operator o svom trošku opremi mjerna mjesta brojilima s daljinskim očitanjem prema planu zamjene; ako brojilo tražite sami, nabavu i ugradnju plaćate vi. [1], čl. 89. i 90."
@@ -745,7 +754,7 @@
     "iskljucenje-struje",
     "europska-unija-i-trziste-struje"
    ],
-   "tekst": "Nova tema „Pametno brojilo” (obveze operatora, trošak, pristup podacima, dinamična cijena) i dopuna teme „Isključenje struje” o zabrani isključenja ugroženih kupaca i energetskom siromaštvu (NN 114/2026, Uredba NN 95/15); izvori [55]–[56]; odjeljak o PLC i LTE/GPRS brojilima, izvori [57]–[60]."
+   "tekst": "Nova tema „Pametno brojilo” (obveze operatora, trošak, pristup podacima, dinamična cijena) i dopuna teme „Isključenje struje” o zabrani isključenja ugroženih kupaca i energetskom siromaštvu (NN 114/2026, Uredba NN 95/15); izvori [55]–[56]; odjeljak o PLC i LTE/GPRS brojilima, izvori [57]–[60]. Dodan odjeljak o isklopniku i tipkalu za ponovno uključenje, izvori [61]–[62]."
   },
   {
    "iso": "2026-12-14",

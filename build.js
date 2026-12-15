@@ -111,7 +111,7 @@ const SINONIMI = {
   'procijenjena-potrosnja': 'procjena akontacija nije očitano',
   'neispravno-brojilo': 'brojilo kvar neispravno vaga sat plomba tarife ne prebacuje',
   'zamjena-brojila': 'zamjena novo brojilo potvrda staro brojilo',
-  'pametno-brojilo': 'pametno napredno brojilo daljinsko očitanje smart meter dinamična cijena podaci o potrošnji aplikacija satna potrošnja plc g3 koncentrator trafostanica lte gprs komunikacija isklopnik p1 port',
+  'pametno-brojilo': 'pametno napredno brojilo daljinsko očitanje smart meter dinamična cijena podaci o potrošnji aplikacija satna potrošnja plc g3 koncentrator trafostanica lte gprs komunikacija isklopnik p1 port tipkalo gumb kpmo ograničenje snage ponovno uključenje iskra ie5 mt382 connect enter',
   'dostava-ocitanja': 'očitanje stanje brojila slanje sms aplikacija 1.8.1 1.8.2 omm',
   'podnosenje-prigovora': 'prigovor žalba reklamacija rok 20 dana hera',
   'tumacenje-racuna': 'stavke računa mrežarina opskrbna naknada solidarna oie',
