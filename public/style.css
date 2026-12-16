@@ -942,3 +942,95 @@ html[data-tema="tamna"] { --sunce-gumb: #b35900; --sunce-gumb-hover: #c96a12; }
 .oznake-primjera { list-style: none; counter-reset: ozn; padding: 0; margin: 0.8rem 0 1rem; }
 .oznake-primjera li { counter-increment: ozn; position: relative; padding-left: 2.2rem; margin-bottom: 0.6rem; }
 .oznake-primjera li::before { content: counter(ozn); position: absolute; left: 0; top: 0.05rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #2b6cb0; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; }
+
+/* ===== v69: hitna tema (crvena), početna kartica, traka, grafike brojila ===== */
+:root { --hitno: #b3261e; --hitno-hover: #8f1d17; --hitno-pozadina: #fdf1f0; --hitno-rub: #e5a09b; }
+html[data-tema="tamna"] { --hitno: #c8362d; --hitno-hover: #d9473d; --hitno-pozadina: #3a1b19; --hitno-rub: #9c4640; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Kartica "Ne mogu platiti račun" */
+.kartica-hitno { border: 2px solid var(--hitno); background: var(--hitno-pozadina); }
+.kartica-hitno:hover, .kartica-hitno:focus-visible { border-color: var(--hitno-hover); box-shadow: 0 4px 14px rgba(179, 38, 30, 0.2); }
+.kartica-hitno .ikona-krug { background: var(--hitno); color: #fff; }
+@media (max-width: 899px) { .kartice .kartica-hitno { order: -1; } }
+
+/* Tema isključenja: crveni gumbi, obrubi i ikone; tekst ostaje u osnovnim bojama */
+.tema-hitno .ikona-krug { background: var(--hitno-pozadina); color: var(--hitno); }
+.tema-hitno .odmah { border-color: var(--hitno); }
+.tema-hitno .odmah-koraci > li::before { background: var(--hitno); }
+.tema-hitno .ikonice li > .ikona,
+.tema-hitno .kutija.propis h4 .ikona,
+.tema-hitno .tema-link .strelica,
+.tema-hitno .dokumenti-naslov .ikona { color: var(--hitno); }
+.tema-hitno .cip, html[data-tema="tamna"] .tema-hitno .cip { background: var(--hitno); color: #fff; }
+.tema-hitno .cip:hover, html[data-tema="tamna"] .tema-hitno .cip:hover { background: var(--hitno-hover); color: #fff; }
+.tema-hitno .tema-link:hover { border-color: var(--hitno); box-shadow: 0 4px 14px rgba(179, 38, 30, 0.16); }
+.tema-hitno .pojam { border-color: var(--hitno-rub); }
+
+/* Tanka traka "Hitno" ispod zaglavlja (nije sticky) */
+.hitno-traka { display: flex; align-items: center; justify-content: center; gap: .5rem; padding: .5rem .8rem; background: var(--hitno-pozadina); border-bottom: 1px solid var(--hitno-rub); color: var(--hitno); font-size: .92rem; line-height: 1.35; text-decoration: none; text-align: center; min-height: 44px; box-sizing: border-box; }
+.hitno-traka:hover, .hitno-traka:focus-visible { background: var(--hitno-rub); }
+.hitno-traka .ikona { width: 1.2rem; height: 1.2rem; flex: none; }
+html[data-tema="tamna"] .hitno-traka { color: #ffb4ad; }
+@media print { .hitno-traka { display: none; } }
+
+/* Slika brojila s oznakama tipki */
+.podnaslov-mali { font-size: 1rem; margin: 1.1rem 0 .5rem; }
+.brojila-slika { margin: .6rem 0 1.2rem; }
+.brojila-red { display: grid; grid-template-columns: 558fr 700fr; gap: .8rem; align-items: end; max-width: 760px; margin: 0 auto; }
+.brojila-red img, .ormaric-slika svg { display: block; width: 100%; height: auto; border: 1px solid var(--rub); border-radius: 8px; background: #fff; }
+.brojila-slika figcaption, .ormaric-slika figcaption { font-size: .9rem; color: var(--prigusen); margin-top: .5rem; }
+.znacka { display: inline-flex; align-items: center; justify-content: center; width: 1.35rem; height: 1.35rem; border-radius: 5px; color: #fff; font-weight: 700; font-size: .85rem; vertical-align: middle; }
+.znacka.z1 { background: #2f6fa8; } .znacka.z2 { background: #d0102a; }
+@media (max-width: 639px) {
+  .brojila-red { grid-template-columns: 1fr; justify-items: center; max-width: 420px; }
+  .brojilo-iskra { order: 2; width: 100%; } .brojilo-landis { order: 1; width: 79.7%; }
+}
+
+/* Usporedba koraka: računalo = Landis | koraci | Iskra; mobitel = prvo svi koraci Landisa, pa Iskre */
+.koraci-brojila { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 3rem minmax(0, 1fr); column-gap: .6rem; row-gap: .7rem; margin: .8rem 0 1.2rem; }
+.koraci-brojila::before { content: ""; position: absolute; left: 50%; top: 2.6rem; bottom: .8rem; width: 3px; margin-left: -1.5px; background: var(--plava); opacity: .45; }
+.kb-skupina, .kb-skupina > ol { display: contents; }
+.kb-skupina > ol { list-style: none; margin: 0; padding: 0; }
+.kb-baner { grid-row: 1; margin: 0; padding: .5rem .7rem; background: var(--tamna); color: #fff; border-radius: 8px; text-align: center; font-size: 1rem; }
+.kb-landis .kb-baner { grid-column: 1; } .kb-iskra .kb-baner { grid-column: 3; }
+.kb-red { display: contents; }
+.kb-red.k1 { --r: 2; } .kb-nota { --r: 3; } .kb-red.k2 { --r: 4; } .kb-red.k3 { --r: 5; } .kb-red.k4 { --r: 6; }
+.kb-red > .kb-kartica { grid-row: var(--r); }
+.kb-landis .kb-kartica { grid-column: 1; } .kb-iskra .kb-kartica { grid-column: 3; }
+.kb-br { grid-row: var(--r); grid-column: 2; align-self: center; justify-self: center; position: relative; z-index: 1; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--plava); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 4px var(--povrsina); }
+.kb-kartica { background: var(--pozadina); border: 1px solid var(--rub); border-radius: 10px; padding: .7rem .8rem; display: flex; flex-direction: column; align-items: center; gap: .45rem; text-align: center; }
+.kb-kartica p { margin: 0; font-size: .92rem; line-height: 1.4; }
+.kb-nr { display: none; }
+.kb-zaslon { width: 100%; max-width: 260px; height: auto; border-radius: 6px; background: #fff; border: 1px solid var(--rub); }
+.kb-ruka { width: 130px; height: 64px; --uk-kontura: #16324f; --uk-ispuna: #fff; }
+html[data-tema="tamna"] .kb-ruka { --uk-kontura: #cfe3f7; --uk-ispuna: #1b2a3a; }
+.kb-pill { display: inline-flex; align-items: center; gap: .3rem; padding: .15rem .6rem; border-radius: 999px; background: var(--plava); color: #fff; font-weight: 700; font-size: .85rem; }
+.kb-pill .ikona { width: .95rem; height: .95rem; }
+.kb-led { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; font-size: .9rem; }
+.led { display: inline-block; width: 1rem; height: 1rem; border-radius: 50%; background: #2e9e4f; border: 2px solid #1f6f36; }
+.led.ugasena { background: transparent; border-color: var(--prigusen); }
+.led.trepti { animation: led-trep 1s steps(1) infinite; }
+@keyframes led-trep { 50% { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .led.trepti { animation: none; background: linear-gradient(90deg, #2e9e4f 50%, transparent 50%); } }
+.kb-nota { grid-row: var(--r); display: flex; align-items: center; justify-content: center; gap: .4rem; font-size: .88rem; color: var(--prigusen); text-align: center; }
+.kb-nota.L { grid-column: 1 / -1; } .kb-nota.I { display: none; }
+.kb-nota .ikona { width: 1rem; height: 1rem; flex: none; }
+@media (max-width: 759px) {
+  .koraci-brojila { display: block; }
+  .koraci-brojila::before { display: none; }
+  .kb-skupina { display: block; margin-bottom: 1.1rem; }
+  .kb-skupina > ol { display: block; }
+  .kb-baner { margin-bottom: .6rem; }
+  .kb-red { display: block; margin-bottom: .6rem; }
+  .kb-br { display: none; }
+  .kb-kartica { position: relative; padding-left: 3rem; flex-direction: column; text-align: left; align-items: flex-start; }
+  .kb-nr { display: flex; position: absolute; left: .7rem; top: .7rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--plava); color: #fff; font-weight: 700; align-items: center; justify-content: center; }
+  .kb-nota.L, .kb-nota.I { display: flex; justify-content: flex-start; margin: 0 0 .6rem; }
+  .kb-zaslon { max-width: 100%; }
+}
+
+/* Crtež ormarića s tipkalom */
+.ormaric-slika { margin: 1rem auto 1.2rem; max-width: 340px; }
+.ormaric-slika figcaption p { margin: 0 0 .3rem; }
+.ormaric-slika figcaption .mala { font-size: .82rem; }

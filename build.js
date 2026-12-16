@@ -44,6 +44,7 @@ function slozi(p) {
     .replace(/{{URL}}/g, url)
     .replace(/{{SLIKA}}/g, cfg.domena + cfg.slika)
     .replace('{{VERZIJA}}', hashDat('style.css')).replace('{{VJS}}', hashDat('script.js')).replace('{{VTRAZI}}', hashDat('trazilica.js')).replace('{{VTEMA}}', hashDat('tema.js'))
+    .replace('{{HITNO}}', (p.slug === '' || p.slug === 'iskljucenje-struje') ? '' : '<a class="hitno-traka" href="/iskljucenje-struje/">' + ikonaSvg('i-iskljucenje') + '<span>Opomena ili prijetnja isključenjem? <strong>Pogledajte što napraviti</strong> ›</span></a>')
     .replace('{{GLAVA}}', p.glava || '')
     .replace('{{SIMBOLI}}', simboli)
     .replace('{{IZBORNIK}}', izbornik)
@@ -111,11 +112,11 @@ const SINONIMI = {
   'procijenjena-potrosnja': 'procjena akontacija nije očitano',
   'neispravno-brojilo': 'brojilo kvar neispravno vaga sat plomba tarife ne prebacuje',
   'zamjena-brojila': 'zamjena novo brojilo potvrda staro brojilo',
-  'pametno-brojilo': 'pametno napredno brojilo daljinsko očitanje smart meter dinamična cijena podaci o potrošnji aplikacija satna potrošnja plc g3 koncentrator trafostanica lte gprs komunikacija isklopnik p1 port tipkalo gumb kpmo ograničenje snage ponovno uključenje iskra ie5 mt382 connect enter tipka gornja donja led',
+  'pametno-brojilo': 'pametno napredno brojilo daljinsko očitanje smart meter dinamična cijena podaci o potrošnji aplikacija satna potrošnja plc g3 koncentrator trafostanica lte gprs komunikacija isklopnik p1 port tipkalo gumb kpmo ograničenje snage ponovno uključenje iskra ie5 mt382 connect enter tipka gornja donja led ormarić tipkalo na ormariću brojilo isključilo struju prekoračenje snage nema struje uključiti opet landis e450 kvadrat',
   'dostava-ocitanja': 'očitanje stanje brojila slanje sms aplikacija 1.8.1 1.8.2 omm',
   'podnosenje-prigovora': 'prigovor žalba reklamacija rok 20 dana hera',
   'tumacenje-racuna': 'stavke računa mrežarina opskrbna naknada solidarna oie',
-  'iskljucenje-struje': 'isključenje iskljucenje opomena ne mogu platiti dug obustava ugroženi kupac energetsko siromaštvo zabrana isključenja zavod za socijalni rad naknada',
+  'iskljucenje-struje': 'isključenje iskljucenje opomena pred isključenje dobio sam opomenu stigla opomena obavijest o obustavi isključit će mi struju neplaćen račun ne mogu platiti dug obustava ugroženi kupac energetsko siromaštvo zabrana isključenja zavod za socijalni rad naknada',
   'elektrana-koji-obracun': 'sunčana solarna elektrana solari fotonapon samoopskrba vlastita proizvodnja netiranje neto mjerenje neto obračun prosumer kućanstvo s elektranom',
   'racun-sa-suncanom-elektranom': 'račun elektrana solari predana preuzeta energija višak umanjenje mrežarina zašto plaćam proizvodim više inverter aplikacija',
   'vrijednost-predane-energije': 'otkup viška cijena viška predana energija kso pkc 0,9 solari elektrana',
@@ -184,7 +185,7 @@ stranice.push({
 // Teme
 for (const t of cfg.teme) {
   const sadrzaj =
-    '<section class="blok"><div class="omot">\n' +
+    '<section class="blok' + (t.tema === 'hitno' ? ' tema-hitno' : '') + '"><div class="omot">\n' +
     '<nav class="staza" aria-label="Staza"><a href="/">Početna</a> <span>›</span> <a href="/#problemi">Problemi i upute</a> <span>›</span> <span>' + t.kratko + '</span></nav>\n' +
     '<h1 class="naslov-teme"><span class="ikona-krug">' + ikonaSvg(t.ikona) + '</span>' + t.naslov + '</h1>\n' +
     '<div class="sadrzaj stranica-teme">\n<p class="datum">' + ikonaSvg('i-cal') + ' Zadnja provjera propisa: ' + (t.provjera || '{{PROVJERA}}') + '</p>\n' + izmjenaRed(t.slug) + odmahBlok(t) + citaj('sadrzaj', t.slug + '.html') + '\n' + prijavaRed(t.slug) + '</div>\n' +

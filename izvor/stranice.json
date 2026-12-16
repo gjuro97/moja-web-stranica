@@ -401,15 +401,17 @@
   },
   {
    "slug": "iskljucenje-struje",
-   "ikona": "i-warn",
+   "ikona": "i-iskljucenje",
+   "tema": "hitno",
    "kratko": "Ne mogu platiti ili prijete isključenjem",
-   "naslov": "Ne mogu platiti račun za struju ili prijete isključenjem: što napraviti",
-   "title": "Ne mogu platiti račun za struju ili prijete isključenjem: što napraviti",
-   "opis": "Ne možete platiti račun za struju ili ste dobili opomenu? Program pomoći, kada se smije isključiti struja, zaštita ugroženih kupaca i prigovor.",
+   "naslov": "Opomena pred isključenje struje: što napraviti ako ne možete platiti račun",
+   "title": "Opomena pred isključenje struje: što napraviti ako ne možete platiti račun",
+   "opis": "Dobili ste opomenu pred isključenje struje ili ne možete platiti račun? Što opomena znači, program pomoći, kada se smije isključiti struja, zaštita ugroženih kupaca i prigovor.",
    "srodno": [
     "podnosenje-prigovora",
     "naglo-povecanje-racuna",
     "velika-doplata",
+    "pametno-brojilo",
     "europska-unija-i-trziste-struje"
    ],
    "sazetak": "Opomena, pomoć i isključenje.",
@@ -440,7 +442,11 @@
     {
      "k": "Stigla je opomena: platite ili dogovorite plaćanje",
      "p": "Što slijedi nakon opomene",
-     "d": "Ako ni nakon opomene i izravnog kontakta ne podmirite dospjele obveze, opskrbljivač može poslati obavijest o obustavi. [1], čl. 73. st. 3.; čl. 106."
+     "d": "Ako ni nakon opomene i izravnog kontakta ne podmirite dospjele obveze, opskrbljivač može poslati obavijest o obustavi. [1], čl. 73. st. 3.; čl. 106.",
+   "l": [
+    "#opomena",
+    "Što znači opomena pred isključenje"
+   ]
     },
     {
      "k": "Provjerite obavijest o isključenju",
@@ -465,6 +471,7 @@
    "sazetak": "Što pametno brojilo znači za mene?",
    "provjera": "15. 12. 2026.",
    "srodno": [
+    "iskljucenje-struje",
     "zamjena-brojila",
     "dostava-ocitanja",
     "procijenjena-potrosnja",
@@ -746,6 +753,24 @@
   ]
  ],
  "dnevnik": [
+  {
+   "iso": "2026-12-16",
+   "datum": "16. 12. 2026.",
+   "stranica": "iskljucenje-struje",
+   "stranice": [
+    "pametno-brojilo"
+   ],
+   "tekst": "Dodan odjeljak „Nakon plaćanja: ponovno uključenje” (izvori [1], [61], [66]) i dopuna o vanjskom tipkalu na ormariću, izvori [65], [68]."
+  },
+  {
+   "iso": "2026-12-16",
+   "datum": "16. 12. 2026.",
+   "stranica": "iskljucenje-struje",
+   "stranice": [
+    "pametno-brojilo"
+   ],
+   "tekst": "Teme o isključenju dobile su crvenu temu, novu ikonu utikača, traku „Hitno” i odjeljak o opomeni pred isključenje (izvor [1]). Pametno brojilo: slike tipki na brojilima Landis+Gyr E450 i Iskra IE.5, usporedba koraka ponovnog uključenja i crtež tipkala na ormariću; izvor [67]."
+  },
   {
    "iso": "2026-12-15",
    "datum": "15. 12. 2026.",
