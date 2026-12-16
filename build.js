@@ -34,6 +34,8 @@ fs.writeFileSync(path.join(JAVNO, 'preusmjerenje.js'), '// Generira build.js, ne
   'if(/^iz\\d+$/.test(h)){location.replace("/izvori/#"+h);}})();\n');
 const preusmjerenje = '\n  <script src="/preusmjerenje.js?v=' + hashDat('preusmjerenje.js') + '"></script>';
 
+// Traka „Hitno” prikazuje se samo uz teme čiji razlozi mogu dovesti do neplaćanja i opomene
+const HITNO_TRAKA = ['naglo-povecanje-racuna', 'velika-doplata', 'procijenjena-potrosnja', 'podnosenje-prigovora'];
 function slozi(p) {
   const url = cfg.domena + putanja(p.slug);
   const mi = (lista) => lista.map((t) => '        <a href="' + putanja(t.slug) + '">' + t.kratko + '</a>').join('\n');
@@ -44,7 +46,7 @@ function slozi(p) {
     .replace(/{{URL}}/g, url)
     .replace(/{{SLIKA}}/g, cfg.domena + cfg.slika)
     .replace('{{VERZIJA}}', hashDat('style.css')).replace('{{VJS}}', hashDat('script.js')).replace('{{VTRAZI}}', hashDat('trazilica.js')).replace('{{VTEMA}}', hashDat('tema.js'))
-    .replace('{{HITNO}}', (p.slug === '' || p.slug === 'iskljucenje-struje') ? '' : '<a class="hitno-traka" href="/iskljucenje-struje/">' + ikonaSvg('i-iskljucenje') + '<span>Opomena ili prijetnja isključenjem? <strong>Pogledajte što napraviti</strong> ›</span></a>')
+    .replace('{{HITNO}}', (!HITNO_TRAKA.includes(p.slug)) ? '' : '<a class="hitno-traka" href="/iskljucenje-struje/">' + ikonaSvg('i-iskljucenje') + '<span>Opomena ili prijetnja isključenjem? <strong>Pogledajte što napraviti</strong> ›</span></a>')
     .replace('{{GLAVA}}', p.glava || '')
     .replace('{{SIMBOLI}}', simboli)
     .replace('{{IZBORNIK}}', izbornik)
