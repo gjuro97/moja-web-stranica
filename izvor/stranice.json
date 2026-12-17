@@ -760,7 +760,7 @@
    "stranice": [
     "pametno-brojilo"
    ],
-   "tekst": "Dodan odjeljak „Nakon plaćanja: ponovno uključenje” (izvori [1], [61], [66]) i dopuna o vanjskom tipkalu na ormariću, izvori [65], [68]. Uklonjene dvije rečenice o AM550 i vanjskom tipkalu IE.5; traka „Hitno” prikazuje se samo uz teme o računima i prigovoru."
+   "tekst": "Dodan odjeljak „Nakon plaćanja: ponovno uključenje” (izvori [1], [61], [66]) i dopuna o vanjskom tipkalu na ormariću, izvori [65], [68]. Opis spoja tipkala usklađen s priručnikom Landis+Gyr E450 (digitalni ulaz brojila); dodani izvori [69] (tehnički list E450) i [70] (Wiener Netze, upute za E450, 2/2024) za korake uključenja Landisa. Uklonjene dvije rečenice o AM550 i vanjskom tipkalu IE.5; traka „Hitno” prikazuje se samo uz teme o računima i prigovoru."
   },
   {
    "iso": "2026-12-16",
@@ -769,7 +769,7 @@
    "stranice": [
     "pametno-brojilo"
    ],
-   "tekst": "Teme o isključenju dobile su crvenu temu, novu ikonu utikača, traku „Hitno” i odjeljak o opomeni pred isključenje (izvor [1]). Pametno brojilo: slike tipki na brojilima Landis+Gyr E450 i Iskra IE.5, usporedba koraka ponovnog uključenja i crtež tipkala na ormariću; izvor [67]."
+   "tekst": "Teme o isključenju dobile su crvenu temu, novu ikonu utikača, traku „Hitno” i odjeljak o opomeni pred isključenje (izvor [1]). Pametno brojilo: slike tipki na brojilima Landis+Gyr E450 i Iskra IE.5, usporedba koraka ponovnog uključenja i crtež tipkala na ormariću; izvor [70]."
   },
   {
    "iso": "2026-12-15",
