@@ -754,6 +754,12 @@
  ],
  "dnevnik": [
   {
+   "iso": "2026-12-19",
+   "datum": "19. 12. 2026.",
+   "stranica": "neispravno-brojilo",
+   "tekst": "Dodan odjeljak „Kako se brojilo ispituje” (izvori [71], [72], [1], [2])."
+  },
+  {
    "iso": "2026-12-16",
    "datum": "16. 12. 2026.",
    "stranica": "iskljucenje-struje",
