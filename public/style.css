@@ -1088,3 +1088,28 @@ html[data-tema="tamna"] .gumb-obrub, html[data-tema="tamna"] .gumb-obrub:hover {
 #kartice-osnovne { margin-top:1rem; } .hero + #problemi { padding-top:1.8rem; }
 .tri-koraka-blok { padding-bottom:1rem; } .blok-elektrane { padding-bottom:1rem; }
 @media (min-width:640px) { .tri-koraka-blok, .blok-elektrane { padding-bottom:1.2rem; } .tri-koraka-blok { padding-top:0; } }
+
+/* v90: isječci računa, slanje prigovora, usporedba stanja */
+.oznaka-red { min-height:2.2rem; display:flex; align-items:center; justify-content:space-between; gap:.5rem; margin-top:.5rem; }
+.oznaka-red label { margin-top:0 !important; }
+.upitnik { flex:none; width:2.2rem; height:2.2rem; border-radius:50%; border:1px solid var(--plava); background:var(--plava-svijetla); color:var(--plava); font:700 1.05rem/1 var(--font); cursor:pointer; }
+.upitnik[aria-expanded="true"] { background:#2878B5; color:#fff; }
+.upitnik:focus-visible, .gumb-tekst:focus-visible { outline:3px solid var(--plava); outline-offset:2px; }
+.isjecak { display:grid; gap:.7rem; padding:.8rem; margin:.4rem 0; background:var(--plava-svijetla); border-radius:12px; }
+.isjecak[hidden], #g-podrucje-skup[hidden], .slanje-info[hidden], .ps-nt[hidden] { display:none; }
+.isjecak figure { margin:0; } .isjecak img { display:block; width:100%; height:auto; background:#fff; border-radius:8px; }
+.isjecak figcaption { font-size:.85rem; font-weight:600; margin-top:.25rem; }
+#g-podrucje-skup { display:grid; gap:.3rem; }
+.gumb-tekst { background:none; border:0; padding:.6rem 0; color:var(--plava); font:600 .95rem var(--font); text-decoration:underline; cursor:pointer; }
+.generator-slanje { margin-top:.6rem; }
+.slanje-info { margin:.7rem 0 0; padding:.6rem .9rem; border-radius:10px; background:var(--zelena); color:var(--zelena-tamna); font-size:.95rem; }
+.generator-izlaz details label { display:block; font-weight:600; margin-bottom:.3rem; }
+.generator-izlaz details input { max-width:14rem; }
+.gumb:disabled { opacity:.5; cursor:default; }
+.ps-obrazac { display:grid; gap:.3rem; }
+.ps-model { border:0; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:.3rem 1.2rem; }
+.ps-model legend, .ps-naslov { font-weight:700; margin:.6rem 0 .2rem; padding:0; }
+.ps-model label { display:flex; align-items:center; gap:.4rem; min-height:2.6rem; }
+.ps .red { align-items:end; }
+.tab-podrucja td { overflow-wrap:anywhere; font-size:.93rem; }
+@media (max-width:480px) { .tab-podrucja td { font-size:.84rem; padding-left:.4rem; padding-right:.4rem; } .tab-podrucja td:first-child { width:36%; } }

@@ -10,6 +10,7 @@
  "teme": [
   {
    "slug": "naglo-povecanje-racuna",
+   "skripte": ["/provjera-stanja.js"],
    "ikona": "i-trend",
    "kratko": "Račun puno veći",
    "naslov": "Račun za struju dvostruko veći? Što provjeriti i što napraviti",
@@ -622,6 +623,7 @@
  "ostale": [
   {
    "slug": "sastavi-prigovor",
+   "skripte": ["/prigovor.js"],
    "title": "Napiši prigovor na račun za struju",
    "opis": "Generator teksta prigovora na račun za struju. Odaberite razlog i upišite podatke, tekst se sastavlja u vašem pregledniku.",
    "datoteka": "sastavi-prigovor",
@@ -874,6 +876,7 @@
   ]
  ],
  "dnevnik": [
+  {"iso": "2026-12-26", "datum": "26. 12. 2026.", "stranica": "sastavi-prigovor", "stranice": ["sastavi-prigovor", "naglo-povecanje-racuna", "podnosenje-prigovora", "dostava-ocitanja"], "tekst": "Prigovor: isječci računa, čuvanje nacrta, slanje e-poštom i podsjetnik. Usporedba stanja s računa i brojila. Adrese svih područja HEP ODS-a."},
   {"iso": "2026-12-26", "datum": "26. 12. 2026.", "stranica": "informativni-izracun", "tekst": "Početna: problemi prvi, novi nazivi tema i jednake kartice; napomene u izračunu premještene ispod alata."},
   {"iso": "2026-12-26", "datum": "26. 12. 2026.", "stranica": "pametno-brojilo", "stranice": ["pametno-brojilo", "placamo-li-skupo-struju", "cijene-struje", "europska-unija-i-trziste-struje", "selidba-i-promjena-vlasnika", "tumacenje-racuna", "podnosenje-prigovora", "prigovor-je-odbijen", "naglo-povecanje-racuna", "velika-doplata", "provjera-racuna", "procijenjena-potrosnja", "neispravno-brojilo", "zamjena-brojila", "racun-sa-suncanom-elektranom", "elektrana-koji-obracun", "kako-smanjiti-racun", "koliko-kosta-100-kwh", "informativni-izracun", "za-poduzetnike"], "tekst": "Skraćen tekst na 20 stranica, bez ponavljanja."},
   {"iso": "2026-12-24", "datum": "24. 12. 2026.", "stranica": "iskljucenje-struje", "tekst": "Tema skraćena i bez ponavljanja; prava, rokovi i izvori ostali su isti."},

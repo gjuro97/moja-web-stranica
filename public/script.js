@@ -136,7 +136,7 @@ function provjeriBroj(id, porukaId, jeOmm) {
 
 // ---- Ograničenje unosa u generatoru: dopušteni znakovi po polju (ostali se uklanjaju dok se tipka) ----
 var FILTRI_UNOSA = {
-  'g-racun': /[^0-9]/g,
+  'g-racun': /[^0-9-]/g,
   'g-mjesto': /[^0-9]/g,
   'g-vt': /[^0-9]/g,
   'g-nt': /[^0-9]/g,
@@ -175,6 +175,7 @@ var gStvarno = document.getElementById('g-stvarno');
 })();
 // ---- Primatelj prigovora (čl. 127. st. 2. i 3. Pravilnika) ----
 function odabrano(ime) { var x = document.querySelector('input[name="' + ime + '"]:checked'); return x ? x.value : ''; }
+function nazivPodrucja() { var p = document.getElementById('g-podrucje'); return p && p.value ? ', ' + p.options[p.selectedIndex].text : ''; }
 function primatelj() {
   var vrsta = odabrano('g-vrsta'), dio = odabrano('g-dio');
   var dioSkup = document.getElementById('g-dio-skup'), info = document.getElementById('g-primatelj-info');
@@ -191,7 +192,7 @@ function primatelj() {
   if (info && tekst) { info.innerHTML = tekst + ' <a class="iz" href="/izvori/#iz1">[1]</a>'; }
   var polje = document.getElementById('g-primatelj');
   if (polje) { polje.placeholder = kome === 'ods' ? 'HEP-Operator distribucijskog sustava d.o.o.' : 'npr. naziv opskrbljivača s računa'; }
-  return { kome: kome, zadano: kome === 'ods' ? 'HEP-Operator distribucijskog sustava d.o.o.' : '' };
+  return { kome: kome, zadano: kome === 'ods' ? 'HEP-Operator distribucijskog sustava d.o.o.' + nazivPodrucja() : '' };
 }
 
 // ---- Rok za prigovor: 20 dana od izdavanja računa (čl. 127. st. 1.) ----
@@ -232,7 +233,8 @@ function provjeriObavezna(oznaci) {
   if (!vrsta) { nedostaje.push('vrsta računa (jedinstveni ili odvojeni)'); if (!prvo) { prvo = document.querySelector('input[name="g-vrsta"]'); } }
   else if (vrsta === 'odvojeni' && !odabrano('g-dio')) { nedostaje.push('na koji se račun prigovor odnosi'); if (!prvo) { prvo = document.querySelector('input[name="g-dio"]'); } }
   if (vrstaSkup) { vrstaSkup.classList.toggle('nevazece', (oznaci || pokusano) && (!vrsta || (vrsta === 'odvojeni' && !odabrano('g-dio')))); }
-  trazi('g-racun', 'broj računa (samo znamenke, 6 do 20)', !/^\d{6,20}$/.test(v('g-racun')));
+  trazi('g-primatelj', 'naziv primatelja (opskrbljivač s računa)', v('g-primatelj') === '' && !primatelj().zadano);
+  trazi('g-racun', 'broj računa (6 do 24 znaka: znamenke i crtice)', !/^\d[\d-]{4,22}\d$/.test(v('g-racun')));
   trazi('g-datum', 'datum računa');
   var omm = v('g-mjesto').replace(/\s+/g, '');
   trazi('g-mjesto', 'OMM (točno 10 znamenki)', !/^\d{10}$/.test(omm));

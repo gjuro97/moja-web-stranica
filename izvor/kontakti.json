@@ -1,0 +1,27 @@
+{
+ "_uputa": "Jedino mjesto za adrese područja HEP ODS-a (generator i tablica u temi Prigovor na račun). Nakon izmjene pokrenite: node build.js.",
+ "provjereno": "26. 12. 2026.",
+ "podrucja": [
+  ["Elektra Bjelovar", "bjelovar", "406", "elektra-bjelovar/74"],
+  ["Elektra Čakovec", "cakovec", "404", "elektra-cakovec/75"],
+  ["Elektra Karlovac", "karlovac", "417", "elektra-karlovac/80"],
+  ["Elektra Koprivnica", "koprivnica", "405", "elektra-koprivnica/81"],
+  ["Elektra Križ", "kriz", "407", "elektra-kriz/82"],
+  ["Elektra Požega", "pozega", "421", "elektra-pozega/83"],
+  ["Elektra Sisak", "sisak", "418", "elektra-sisak/87"],
+  ["Elektra Slavonski Brod", "slavonskibrod", "410", "elektra-slavonski-brod/86"],
+  ["Elektra Šibenik", "sibenik", "415", "elektra-sibenik/88"],
+  ["Elektra Varaždin", "varazdin", "403", "elektra-varazdin/89"],
+  ["Elektra Vinkovci", "vinkovci", "409", "elektra-vinkovci/90"],
+  ["Elektra Virovitica", "virovitica", "420", "elektra-virovitica/91"],
+  ["Elektra Zabok", "zabok", "402", "elektra-zabok/92"],
+  ["Elektra Zadar", "zadar", "414", "elektra-zadar/93"],
+  ["Elektra Zagreb", "zagreb", "401", "elektra-zagreb/94"],
+  ["Elektrodalmacija Split", "split", "413", "elektrodalmacija-split/76"],
+  ["Elektroistra Pula", "pula", "411", "elektroistra-pula/77"],
+  ["Elektrojug Dubrovnik", "dubrovnik", "416", "elektrojug-dubrovnik/78"],
+  ["Elektrolika Gospić", "gospic", "419", "elektrolika-gospic/79"],
+  ["Elektroprimorje Rijeka", "rijeka", "412", "elektroprimorje-rijeka/84"],
+  ["Elektroslavonija Osijek", "osijek", "408", "elektroslavonija-osijek/85"]
+ ]
+}

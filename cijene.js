@@ -43,8 +43,22 @@ const mreza = (t) => DIS[t] + PRI[t];
 const naknade = r2((r2(OPSK) + r2(MJ)) * (1 + PDV));
 
 const dostupno = { C, EN, DIS, PRI, OIE, SOL, OPSK, MJ, PDV, UVECANJE, OD, DO, RAZDOBLJE, r2, racun, tablica, kwh, mreza, naknade };
+// Područja HEP ODS-a iz izvor/kontakti.json: tablica u temi i popis u generatoru (public/prigovor.js)
+const K = JSON.parse(fs.readFileSync(path.join(__dirname, 'izvor', 'kontakti.json'), 'utf8'));
+function tablicaPodrucja() {
+  // email_off: Cloudflare inače skriva adrese e-pošte iza skripte
+  return '<details class="racun-detalji"><summary>E-pošta i telefon svih ' + K.podrucja.length + ' područja HEP ODS-a</summary><!--email_off--><table class="tab-rez tab-podrucja"><thead><tr><th>Područje</th><th>E-pošta i besplatni telefon</th></tr></thead><tbody>' +
+    K.podrucja.map(([n, k, t, u]) => '<tr><td><a href="https://www.hep.hr/ods/pristup-mrezi/distribucijska-podrucja-25/' + u + '" target="_blank" rel="noopener">' + n + '</a></td><td><a href="mailto:info.dp' + k + '@hep.hr">info.dp' + k + '@hep.hr</a><br>0800 300 ' + t + '</td></tr>').join('') +
+    '</tbody></table><!--/email_off--><p class="bilj">Provjereno ' + K.provjereno + '</p></details>';
+}
+function upisiKontakte(javno) {
+  const p = path.join(javno, 'prigovor.js'), s = fs.readFileSync(p, 'utf8'), uz = /(\/\* KONTAKTI-POCETAK[^\n]*\n)[\s\S]*?(\n\s*\/\* KONTAKTI-KRAJ \*\/)/;
+  if (!uz.test(s)) throw new Error('U prigovor.js nema oznaka KONTAKTI');
+  const n = s.replace(uz, (_, a, b) => a + '  var PODRUCJA = ' + JSON.stringify(K.podrucja.map((x) => x.slice(0, 2))) + ';' + b);
+  if (n !== s) fs.writeFileSync(p, n);
+}
 function popuni(tekst) {
-  return tekst.replace(/{{=([^|}]+)(?:\|(\d))?}}/g, (oznaka, izraz, n) => {
+  return tekst.replace('{{PODRUCJA}}', tablicaPodrucja).replace(/{{=([^|}]+)(?:\|(\d))?}}/g, (oznaka, izraz, n) => {
     const v = new Function(...Object.keys(dostupno), 'return (' + izraz + ');')(...Object.values(dostupno));
     if (n === undefined ? typeof v !== 'string' : !Number.isFinite(v)) throw new Error('Neispravna oznaka cijene: ' + oznaka);
     return n === undefined ? v : e(v, +n);
@@ -53,7 +67,7 @@ function popuni(tekst) {
 // Upisuje cijene u public/alati.js i public/prije.js između oznaka CIJENE-POCETAK i CIJENE-KRAJ
 function upisiUAlate(javno) {
   const { _uputa, ...podaci } = C;
-  for (const f of ['alati.js', 'prije.js']) {
+  for (const f of ['alati.js', 'prije.js', 'provjera-stanja.js']) {
     const p = path.join(javno, f), s = fs.readFileSync(p, 'utf8');
     const uzorak = /(\/\* CIJENE-POCETAK[^\n]*\n)[\s\S]*?(\n\s*\/\* CIJENE-KRAJ \*\/)/;
     if (!uzorak.test(s)) throw new Error('U ' + f + ' nema oznaka CIJENE-POCETAK i CIJENE-KRAJ');
@@ -61,7 +75,7 @@ function upisiUAlate(javno) {
     if (n !== s) fs.writeFileSync(p, n);
   }
 }
-module.exports = { C, popuni, upisiUAlate, DO };
+module.exports = { C, popuni, upisiUAlate, upisiKontakte, DO };
 
 // node cijene.js datoteka  → ispis sadržaja s upisanim cijenama (koristi priručnik)
 if (require.main === module) process.stdout.write(popuni(fs.readFileSync(process.argv[2], 'utf8')));

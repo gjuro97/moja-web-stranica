@@ -9,6 +9,7 @@ const JAVNO = path.join(__dirname, 'public');
 const cfg = JSON.parse(fs.readFileSync(path.join(IZVOR, 'stranice.json'), 'utf8'));
 const cijene = require('./cijene.js');
 cijene.upisiUAlate(JAVNO);
+cijene.upisiKontakte(JAVNO);
 const citaj = (...p) => { const t = cijene.popuni(fs.readFileSync(path.join(IZVOR, ...p), 'utf8').trim()); return p[0] === 'sadrzaj' ? razineNaslova(t) : t; };
 // Razine naslova u sadržaju: bez preskakanja (h1 → h2 → h3). Izgled ostaje isti preko klase nvN.
 function razineNaslova(html) {
@@ -228,7 +229,7 @@ for (const t of cfg.teme) {
     '<h1 class="naslov-teme"><span class="ikona-krug">' + ikonaSvg(t.ikona) + '</span>' + t.naslov + '</h1>\n' +
     '<div class="sadrzaj stranica-teme">\n<p class="datum">' + ikonaSvg('i-cal') + ' Zadnja provjera propisa: ' + (t.provjera || '{{PROVJERA}}') + '</p>\n' + izmjenaRed(t.slug) + odmahBlok(t) + citaj('sadrzaj', t.slug + '.html') + '\n' + prijavaRed(t.slug) + '</div>\n' +
     '<h2 class="povezano-naslov">Povezano</h2>\n' + popisTema(t.srodno) + '\n</div></section>';
-  stranice.push({ slug: t.slug, title: naslovZaGoogle(t.title), opis: t.opis, sadrzaj });
+  stranice.push({ slug: t.slug, title: naslovZaGoogle(t.title), opis: t.opis, sadrzaj, skripte: t.skripte });
 }
 
 // Sunčane elektrane (kao teme: okvir "Što napraviti odmah", staza vodi na blok na početnoj)
@@ -239,7 +240,7 @@ for (const t of cfg.elektrane) {
     '<h1 class="naslov-teme"><span class="ikona-krug">' + ikonaSvg(t.ikona) + '</span>' + t.naslov + '</h1>\n' +
     '<div class="sadrzaj stranica-teme">\n<p class="datum">' + ikonaSvg('i-cal') + ' Zadnja provjera propisa: ' + (t.provjera || '{{PROVJERA}}') + '</p>\n' + izmjenaRed(t.slug) + odmahBlok(t) + citaj('sadrzaj', t.slug + '.html') + '\n' + prijavaRed(t.slug) + '</div>\n' +
     '<h2 class="povezano-naslov">Povezano</h2>\n' + popisTema(t.srodno) + '\n</div></section>';
-  stranice.push({ slug: t.slug, title: naslovZaGoogle(t.title), opis: t.opis, sadrzaj });
+  stranice.push({ slug: t.slug, title: naslovZaGoogle(t.title), opis: t.opis, sadrzaj, skripte: t.skripte });
 }
 
 // Savjeti i alati
@@ -262,7 +263,7 @@ for (const o of cfg.ostale) {
     .replace('{{IZMJENE}}', () => dnevnikBlok())
     .replace('{{NESLUZBENO}}', () => (o.odluka ? nesluzbeno(o.odluka) : ''))
     .replace('{{IZMJENA}}', () => izmjenaRed(o.slug));
-  stranice.push({ slug: o.slug, title: naslovZaGoogle(o.title), opis: o.opis, ispis: o.ispis, sadrzaj: sad });
+  stranice.push({ slug: o.slug, title: naslovZaGoogle(o.title), opis: o.opis, ispis: o.ispis, sadrzaj: sad, skripte: o.skripte });
 }
 
 for (const p of stranice) {
