@@ -31,7 +31,7 @@
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script src="/tema.js?v=548e6151"></script>
-  <link rel="stylesheet" href="/style.css?v=bdd0b031">
+  <link rel="stylesheet" href="/style.css?v=dd7d1a34">
 </head>
 <body>
 
@@ -92,8 +92,10 @@
         <a href="/zamjena-brojila/">Zamjena brojila</a>
         <a href="/dostava-ocitanja/">Kako dostaviti očitanje brojila</a>
         <a href="/podnosenje-prigovora/">Podnošenje prigovora</a>
+        <a href="/prigovor-je-odbijen/">Prigovor je odbijen</a>
         <a href="/tumacenje-racuna/">Tumačenje računa</a>
         <a href="/iskljucenje-struje/">Ne mogu platiti ili prijete isključenjem</a>
+        <a href="/selidba-i-promjena-vlasnika/">Selidba, kupnja i najam</a>
         <a href="/pametno-brojilo/">Pametno brojilo</a>
       </div>
     </details>
@@ -110,6 +112,7 @@
       <summary>Savjeti i cijene <svg class="ikona" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
       <div class="padajuci-popis">
         <a href="/kako-smanjiti-racun/">Kako smanjiti račun za struju</a>
+        <a href="/promjena-opskrbljivaca/">Promjena opskrbljivača</a>
         <a href="/koliko-kosta-100-kwh/">Koliko košta 100 kWh struje</a>
         <a href="/cijene-struje/">Pregled cijena struje</a>
         <a href="/placamo-li-skupo-struju/">Plaćamo li skupo struju?</a>
@@ -148,11 +151,11 @@
 <div class="sadrzaj stranica-teme">
 <p class="datum"><svg class="ikona" aria-hidden="true"><use href="#i-cal"/></svg> Zadnja provjera propisa: 14. 12. 2026.</p>
 <section class="odmah" aria-labelledby="odmah-racun-sa-suncanom-elektranom"><h2 id="odmah-racun-sa-suncanom-elektranom" class="odmah-naslov">Što napraviti odmah</h2><ol class="odmah-koraci"><li><span class="odmah-tekst">Provjerite zašto račun nije nula</span><details class="pojam" id="pojam-pet-razloga-za-racun"><summary>Pet razloga za račun</summary><div class="pojam-tekst">Mrežarina na svu preuzetu energiju, niža vrijednost predanog kWh, gornja granica umanjenja, mjesečni obračun i fiksne mjesečne naknade. <a class="iz" href="/izvori/#iz32">[32]</a>, čl. 51.; <a class="iz" href="/izvori/#iz34">[34]</a></div></details><a class="odmah-link" href="#zasto-placam">Pet razloga ›</a></li><li><span class="odmah-tekst">Usporedite preuzetu i predanu energiju sa stanjem brojila</span><details class="pojam" id="pojam-mjesecni-obracun"><summary>Mjesečni obračun</summary><div class="pojam-tekst">Obračunsko razdoblje za umanjenje računa je jedan kalendarski mjesec. <a class="iz" href="/izvori/#iz32">[32]</a>, čl. 51. st. 11.</div></details></li><li><span class="odmah-tekst">Provjerite na koju je količinu obračunata mrežarina</span><details class="pojam" id="pojam-mrezarina-kod-novih-prikljucaka"><summary>Mrežarina kod novih priključaka</summary><div class="pojam-tekst">Obračunava se na ukupno preuzetu energiju i ne umanjuje se za predanu (obrazloženje zakona). <a class="iz" href="/izvori/#iz34">[34]</a></div></details></li><li><span class="odmah-tekst">Pogreška? Podnesite prigovor</span><details class="pojam" id="pojam-rok-za-prigovor-20-dana"><summary>Rok za prigovor: 20 dana</summary><div class="pojam-tekst">Računa se od datuma izdavanja na računu, ne od dana primitka. <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 127. st. 1.</div></details><a class="odmah-link" href="/sastavi-prigovor/?razlog=elektrana">Sastavi prigovor ›</a></li></ol><p class="odmah-dalje">Detaljno objašnjenje i propisi ↓</p></section>
-<h4><svg class="ikona" aria-hidden="true"><use href="#i-info"/></svg> Što je drugačije?</h4>
-<p>Brojilo kupca s elektranom mjeri energiju u oba smjera: <strong>preuzetu</strong> iz mreže (kad elektrana ne proizvodi dovoljno, npr. noću) i <strong>predanu</strong> u mrežu (kad elektrana proizvodi više nego što kuća troši). Energija koju elektrana proizvede i kuća odmah potroši ne prolazi kroz brojilo prema mreži i ne vidi se na računu. Na tu energiju zato ne plaćate ni energiju ni mrežarinu; zakon i izričito propisuje da se za energiju za vlastitu potrošnju mrežne naknade ne obračunavaju <a class="iz" href="/izvori/#iz32">[32]</a>, čl. 51. Ostale stavke računa iste su kao kod svakog kućanstva (tema <a href="/tumacenje-racuna/" class="ref">Tumačenje računa</a>).</p>
+<h2 class="nv4"><svg class="ikona" aria-hidden="true"><use href="#i-info"/></svg> Što je drugačije?</h2>
+<p>Brojilo mjeri energiju koju preuzmete iz mreže i koju u nju predate. Što kuća odmah potroši iz elektrane, ne vidi se na računu i ne plaća se <a class="iz" href="/izvori/#iz32">[32]</a>, čl. 51.</p>
 
 <div class="kutija upozorenje" id="zasto-placam">
-  <h4><svg class="ikona" aria-hidden="true"><use href="#i-warn"/></svg> Zašto plaćate račun iako elektrana proizvodi više nego što trošite?</h4>
+  <h2 class="nv4"><svg class="ikona" aria-hidden="true"><use href="#i-warn"/></svg> Zašto plaćate račun iako elektrana proizvodi više nego što trošite?</h2>
   <p>Kod novih priključaka (skupina 3 u temi <a href="/elektrana-koji-obracun/#skupina-3" class="ref">Koji obračun imate?</a>) to je očekivano, iz pet razloga:</p>
   <ol>
     <li><strong>Mrežarina se plaća na svu preuzetu energiju</strong> i ne umanjuje se za predanu <a class="iz" href="/izvori/#iz34">[34]</a>.</li>
@@ -165,7 +168,7 @@
 </div>
 
 <div class="kutija propis">
-  <h4><svg class="ikona" aria-hidden="true"><use href="#i-book"/></svg> Što morate pronaći na računu</h4>
+  <h2 class="nv4"><svg class="ikona" aria-hidden="true"><use href="#i-book"/></svg> Što morate pronaći na računu</h2>
   <ul class="ikonice">
     <li><svg class="ikona" aria-hidden="true"><use href="#i-gauge"/></svg><span><strong>Preuzeta energija</strong> po tarifama (jedna tarifa ili viša i niža). Obračunsko razdoblje za umanjenje računa je jedan kalendarski mjesec <a class="iz" href="/izvori/#iz32">[32]</a>, čl. 51. st. 11.</span></li>
     <li><svg class="ikona" aria-hidden="true"><use href="#i-sun"/></svg><span><strong>Predana energija</strong> po tarifama. Bez nje opskrbljivač ne može ispravno umanjiti račun ili otkupiti višak.</span></li>
@@ -190,7 +193,7 @@
 <p class="bilj">Izračun smo provjerili na stvarnom računu kućanstva: cijene i način obračuna su stvarni, a količine, stanja brojila, broj računa, preplata i podaci o kupcu su izmijenjeni tako da se kupac ne može prepoznati. Isti rezultat (13,98 € i otkup 9,72 €) daje kartica <a href="/informativni-izracun/#elektrana">„Sunčana elektrana” u informativnom izračunu</a> uz odabir „Netiranje”.</p>
 
 <div class="kutija savjet">
-  <h4><svg class="ikona" aria-hidden="true"><use href="#i-bulb"/></svg> Provjera u četiri koraka</h4>
+  <h3 class="nv4"><svg class="ikona" aria-hidden="true"><use href="#i-bulb"/></svg> Provjera u četiri koraka</h3>
   <ol>
     <li>Usporedite preuzetu i predanu energiju na računu sa stanjima na brojilu ili u aplikaciji operatora za isto razdoblje.</li>
     <li>Provjerite primjenjuje li se način obračuna koji odgovara vašoj skupini (tema <a href="/elektrana-koji-obracun/" class="ref">Koji obračun imate?</a>).</li>
@@ -200,12 +203,12 @@
 </div>
 
 <div class="kutija neovisnost" id="inverter">
-  <h4><svg class="ikona" aria-hidden="true"><use href="#i-info"/></svg> Zašto se podaci invertera ne poklapaju s računom?</h4>
-  <p>Inverter (ili aplikacija elektrane) pokazuje koliko je elektrana <strong>proizvela</strong>. Brojilo bilježi samo energiju koja prođe kroz priključak: <strong>predanu</strong> u mrežu i <strong>preuzetu</strong> iz mreže. Razlika između proizvedene i predane energije je ono što je kuća potrošila odmah. Zato je proizvodnja s invertera uvijek veća od predane energije na računu i to samo po sebi nije pogreška. Za provjeru računa uspoređujte račun sa stanjima na brojilu, ne s inverterom.</p>
+  <h3 class="nv4"><svg class="ikona" aria-hidden="true"><use href="#i-info"/></svg> Zašto se podaci invertera ne poklapaju s računom?</h3>
+  <p>Inverter pokazuje koliko je elektrana proizvela, a brojilo samo predano i preuzeto. Razliku je kuća odmah potrošila. Račun zato uspoređujte s brojilom, ne s inverterom.</p>
 </div>
 
 <div class="kutija upozorenje">
-  <h4><svg class="ikona" aria-hidden="true"><use href="#i-warn"/></svg> Važno je znati</h4>
+  <h3 class="nv4"><svg class="ikona" aria-hidden="true"><use href="#i-warn"/></svg> Važno je znati</h3>
   <ul>
     <li><strong>Naknada za predaju u mrežu (tzv. G-tarifa)</strong> od 2026. plaća se samo za proizvođače koji imaju dozvolu HERA-e za obavljanje energetske djelatnosti proizvodnje električne energije <a class="iz" href="/izvori/#iz28">[28]</a>. Kućanstvo sa sunčanom elektranom za vlastite potrebe takvu dozvolu obično nema, pa ta stavka na računu kućanstva ne bi smjela biti.</li>
     <li>Rok za prigovor na račun je isti kao za svako kućanstvo: <strong>20 dana od datuma izdavanja računa</strong> <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 127. st. 1.</li>
@@ -232,8 +235,7 @@
   </div>
 </footer>
 
-<script src="/trazilica.js?v=1a3f4cd3"></script><script src="/script.js?v=20b1b7de"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
-  data-cf-beacon='{"token": "fbabf64d8c4d4df8980dca0297f5e22a"}'></script>
+<script src="/trazilica.js?v=66c8e918"></script><script src="/script.js?v=fbdf99af"></script>
+<script src="/brojac.js?v=4d1e87c7" defer></script>
 </body>
 </html>

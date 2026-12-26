@@ -1,22 +1,16 @@
 /* Alati: Informativni izračun računa i Usporedba tarifnih modela.
    Sve se računa u pregledniku; nikakvi se podaci ne šalju.
    ----------------------------------------------------------------
-   CIJENE: ažurirati ovdje kad se promijene (jedino mjesto u kodu).
+   CIJENE: ažurirati u izvor/cijene.json (jedino mjesto), zatim node build.js.
    Cijene energije: Uredba NN 101/2026. Mrežne tarife: HERA, NN 150/2025.
    Naknade: OIE (NN 24/2024), solidarna naknada. Opskrbna naknada: primjer računa HEP Opskrbe (Hepi). */
 (function () {
   'use strict';
 
-  var CIJENE = {
-    vrijediOd: '2026-10-01', vrijediDo: '2027-03-31', provjereno: '10. 12. 2026.',
-    EN:  { JT: 0.091324, VT: 0.097189, NT: 0.047688 },   // €/kWh, bez PDV-a, do praga
-    DIS: { JT: 0.037608, VT: 0.044446, NT: 0.020514 },
-    PRI: { JT: 0.014716, VT: 0.021256, NT: 0.008175 },
-    OIE: 0.013239, SOL: 0.003982,
-    OPSK: 0.982,           // €/mj, bez PDV-a (zadano; kupac može promijeniti)
-    MJ: 1.983,             // €/mj, naknada za mjernu uslugu
-    PDV: 0.13, PRAG: 3000, UVECANJE: 1.35
-  };
+  /* CIJENE-POCETAK (upisuje build.js iz izvor/cijene.json, ne mijenjati ručno) */
+  var CIJENE = {"vrijediOd":"2026-10-01","vrijediDo":"2027-03-31","provjereno":"10. 12. 2026.","uredba":"NN 101/2026","mrezneTarife":"NN 150/2025","EN":{"JT":0.091324,"VT":0.097189,"NT":0.047688},"DIS":{"JT":0.037608,"VT":0.044446,"NT":0.020514},"PRI":{"JT":0.014716,"VT":0.021256,"NT":0.008175},"OIE":0.013239,"SOL":0.003982,"OPSK":0.982,"MJ":1.983,"PDV":0.13,"PRAG":3000,"UVECANJE":1.35};
+  /* CIJENE-KRAJ */
+  var CIJENE_OD = hrDatum(parseDatum(CIJENE.vrijediOd)), CIJENE_DO = hrDatum(parseDatum(CIJENE.vrijediDo));
 
   // ---------- pomoćne funkcije ----------
   function r2(x) { return Math.round((x + 1e-9) * 100) / 100; }
@@ -148,7 +142,7 @@
       broj(z > CIJENE.PRAG ? (mjeseci === 1 ? z - CIJENE.PRAG : rez.visak) : ost) + ' kWh</td></tr></tbody></table>';
     if (mjeseci === 1) {
       t += '<p class="bilj">Mjesečni računi ostaju po osnovnoj cijeni. Prema našem tumačenju, potrošnja iznad praga obračunava se zasebno nakon završetka šestomjesečnog razdoblja, uz energiju skuplju 35 %.' +
-        (z > CIJENE.PRAG ? ' <strong>Do sada ste iznad praga, pa Vas čeka naknadni obračun za ' + broj(z - CIJENE.PRAG) + ' kWh.</strong>' : '') + '</p>';
+        (z > CIJENE.PRAG ? ' <strong>Do sada ste iznad praga, pa vas čeka naknadni obračun za ' + broj(z - CIJENE.PRAG) + ' kWh.</strong>' : '') + '</p>';
     }
     return t;
   }
@@ -176,7 +170,7 @@
     } else {
       h += '<div class="mreza-polja dva">' + polje(p + '-v', 'Viša tarifa, kWh', 'number') + polje(p + '-n', 'Niža tarifa, kWh', 'number') + '</div>';
     }
-    h += '<div id="' + p + '-dosad-okvir"><div class="mreza-polja dva">' + polje(p + '-dosad', 'Potrošnja od 1. 10. 2026. do zadnjeg obračuna, kWh (za prag od 3.000 kWh)', 'number', '0') + '</div></div>' +
+    h += '<div id="' + p + '-dosad-okvir"><div class="mreza-polja dva">' + polje(p + '-dosad', 'Potrošnja od ' + CIJENE_OD + ' do zadnjeg obračuna, kWh (za prag od 3.000 kWh)', 'number', '0') + '</div></div>' +
       '<h3>3. Opskrbna naknada</h3><div class="mreza-polja dva">' + polje(p + '-opsk', 'Opskrbna naknada, €/mjesec (bez PDV-a)', 'text', '0,982', 'inputmode="decimal" maxlength="8"') + '</div>' +
       '<p class="bilj">Iznos s primjera računa HEP Opskrbe (Hepi). Ako imate drugog opskrbljivača, upišite iznos sa svog računa.</p>' +
       '<p><button type="button" class="gumb" id="' + p + '-gumb">Izračunaj</button></p></div>' +
@@ -202,11 +196,11 @@
     var C = CIJENE, o = '';
     var kraj = datumKraja || parseDatum(danasISO());
     if (kraj < parseDatum(C.vrijediOd) || kraj > parseDatum(C.vrijediDo)) {
-      o += poruka('upozorenje', '<strong>Cijene možda više ne vrijede.</strong> Ugrađene cijene vrijede od 1. 10. 2026. do 31. 3. 2027., a razdoblje koje računate je izvan tog roka. Rezultat je samo orijentacijski; provjerite važeće cijene.');
+      o += poruka('upozorenje', '<strong>Cijene možda više ne vrijede.</strong> Ugrađene cijene vrijede od ' + CIJENE_OD + ' do ' + CIJENE_DO + ', a razdoblje koje računate je izvan tog roka. Rezultat je samo orijentacijski; provjerite važeće cijene.');
     }
     var danas = parseDatum(danasISO());
     if (danas > parseDatum(C.vrijediDo)) {
-      o += poruka('upozorenje', 'Ugrađene cijene vrijede do 31. 3. 2027., a danas je već nakon tog datuma. Provjerite jesu li u međuvremenu objavljene nove cijene.');
+      o += poruka('upozorenje', 'Ugrađene cijene vrijede do ' + CIJENE_DO + ', a danas je već nakon tog datuma. Provjerite jesu li u međuvremenu objavljene nove cijene.');
     }
     return o;
   }
@@ -235,7 +229,7 @@
     var n1 = 0, n2 = 0;
     if (bijeli) { n1 = cijeliBroj(p + '-n1', 'Stanje niže tarife na zadnjem obračunu', greske); n2 = cijeliBroj(p + '-n2', 'Današnje stanje niže tarife', greske); }
     var opsk = parseDec(el(p + '-opsk').value); if (!isFinite(opsk) || opsk < 0 || opsk > 20) { greske.push('Opskrbna naknada: upišite mjesečni iznos u eurima bez PDV-a, između 0 i 20, npr. 0,982.'); }
-    var dosad = o.mjeseci === 1 ? cijeliBroj(p + '-dosad', 'Potrošnja od 1. 10. do zadnjeg obračuna', greske) : 0;
+    var dosad = o.mjeseci === 1 ? cijeliBroj(p + '-dosad', 'Potrošnja od ' + hrDatumKratko(parseDatum(CIJENE.vrijediOd)) + ' do zadnjeg obračuna', greske) : 0;
     if (d1 && d2 && d3 && !(d1 < d2 && d2 <= d3)) { greske.push('Datumi su u pogrešnom redoslijedu: zadnji obračun mora biti prije današnjeg datuma, a današnji datum ne smije biti nakon sljedećeg obračuna.'); }
     if (!greske.length && (v2 < v1 || (bijeli && n2 < n1))) {
       greske.push('Današnje stanje brojila manje je od stanja na zadnjem obračunu, pa izračun nije moguć. Mogući razlozi: zadnji obračun bio je prema procjeni, stanje brojila pogrešno je očitano ili je brojilo neispravno. Provjerite unos i račun.');
@@ -267,12 +261,12 @@
     var o = procitajOpce(p), greske = [], bijeli = o.model === 'bijeli';
     var v = cijeliBroj(p + '-v', bijeli ? 'Potrošnja u višoj tarifi' : 'Potrošnja', greske), n = bijeli ? cijeliBroj(p + '-n', 'Potrošnja u nižoj tarifi', greske) : 0;
     var opsk = parseDec(el(p + '-opsk').value); if (!isFinite(opsk) || opsk < 0 || opsk > 20) { greske.push('Opskrbna naknada: upišite mjesečni iznos u eurima bez PDV-a, između 0 i 20, npr. 0,982.'); }
-    var dosad = o.mjeseci === 1 ? cijeliBroj(p + '-dosad', 'Potrošnja od 1. 10. do zadnjeg obračuna', greske) : 0;
+    var dosad = o.mjeseci === 1 ? cijeliBroj(p + '-dosad', 'Potrošnja od ' + hrDatumKratko(parseDatum(CIJENE.vrijediOd)) + ' do zadnjeg obračuna', greske) : 0;
     if (!greske.length && v + n === 0) { greske.push('Upišite potrošnju veću od nule.'); }
     if (greske.length) { prikaziRez(p, poruka('greska', greske.map(esc).join('<br>'))); return; }
     var rez = izracunaj({ model: o.model, mjeseci: o.mjeseci, vt: v, nt: n, jt: v, dosad: dosad, opsk: opsk });
     var h = upozorenjaCijena(null) + '<div class="ploca"><h3>Rezultat</h3>' + tablicaPraga(rez, o.mjeseci) + '<h3>Račun</h3>' + tablicaRacuna(rez) +
-      '<p class="bilj">Informativni izračun po cijenama koje vrijede od 1. 10. 2026. do 31. 3. 2027. Stvarni iznos ovisi o Vašem računu, tarifnom modelu i opskrbljivaču.' +
+      '<p class="bilj">Informativni izračun po cijenama koje vrijede od ' + CIJENE_OD + ' do ' + CIJENE_DO + ' Stvarni iznos ovisi o vašem računu, tarifnom modelu i opskrbljivaču.' +
       (rez.visak > 0 ? ' Višak iznad praga dijeli se između više i niže tarife razmjerno potrošnji (naša pretpostavka).' : '') + '</p></div>';
     prikaziRez(p, h);
   }
@@ -362,7 +356,7 @@
         (ukupnoPlatiti < 0 ? poruka('upozorenje', 'Vrijednost viška veća je od računa. HEP Opskrba u svojim uvjetima navodi da ostatak prenosi na buduća obračunska razdoblja <a class="iz" href="/izvori/#iz38">[38]</a>; kod drugog opskrbljivača provjerite njegove uvjete.') : '') +
         '<h3>Račun za razliku</h3>' + tablicaRacuna(rez2, 'Prije otkupa viška');
     }
-    h += '<p class="bilj">Informativni izračun za jedan mjesec, po cijenama koje vrijede od 1. 10. 2026. do 31. 3. 2027. Pretpostavke (cijena za otkup, PDV i umanjenje, prag) opisane su ispod alata u okviru „Kartica Sunčana elektrana: kako računa”. <a href="/vrijednost-predane-energije/">Kako se vrednuje predana energija</a></p></div>';
+    h += '<p class="bilj">Informativni izračun za jedan mjesec, po cijenama koje vrijede od ' + CIJENE_OD + ' do ' + CIJENE_DO + ' Pretpostavke (cijena za otkup, PDV i umanjenje, prag) opisane su ispod alata u okviru „Kartica Sunčana elektrana: kako računa”. <a href="/vrijednost-predane-energije/">Kako se vrednuje predana energija</a></p></div>';
     el('c-rez').innerHTML = h;
   }
 
@@ -433,8 +427,14 @@
       '<line x1="' + xs(gr) + '" x2="' + xs(gr) + '" y1="' + (ys(plavi) - 6) + '" y2="' + (ys(plavi) - 28) + '" stroke="#1F6B3D"/>' +
       '<text x="' + (xs(gr) + 10) + '" y="' + (ys(plavi) - 34) + '" font-size="12" font-weight="700" style="fill:#1F6B3D">granica ' + dec1(gr * 100) + ' %</text>';
     if (udio !== null && udio <= xmax) {
-      s += '<circle cx="' + xs(udio) + '" cy="' + ys(trosak(udio)) + '" r="6" fill="#C2571A" stroke="#fff" stroke-width="2"/>' +
-        '<text x="' + (xs(udio) + (udio < 0.2 ? 10 : -10)) + '" y="' + (ys(trosak(udio)) + 24) + '" text-anchor="' + (udio < 0.2 ? 'start' : 'end') + '" font-size="12" font-weight="700" style="fill:#C2571A">Vaš račun: ' + dec1(udio * 100) + ' %</text>';
+      // oznaka na bijeloj podlozi, izvan crta: iznad desno kad je točka iznad plave crte, inače ispod lijevo
+      var tekst = 'Vaš račun: ' + dec1(udio * 100) + ' %', sir = tekst.length * 6.8 + 12, iznad = udio < gr;
+      var px = xs(udio), py = ys(trosak(udio));
+      var rx = Math.max(iznad ? px + 10 - sir : px - 10 - sir, L + 2), ry = iznad ? py - 58 : py + 10;
+      if (iznad) { s += '<line x1="' + px + '" x2="' + px + '" y1="' + (ry + 22) + '" y2="' + (py - 6) + '" stroke="#C2571A"/>'; }
+      s += '<circle cx="' + px + '" cy="' + py + '" r="6" fill="#C2571A" stroke="#fff" stroke-width="2"/>' +
+        '<rect x="' + rx + '" y="' + ry + '" width="' + sir + '" height="22" rx="4" style="fill:var(--povrsina)" stroke="#C2571A" stroke-width="1"/>' +
+        '<text x="' + (rx + sir / 2) + '" y="' + (ry + 15) + '" text-anchor="middle" font-size="12" font-weight="700" style="fill:#C2571A">' + tekst + '</text>';
     }
     return s + '</svg>';
   }
@@ -473,11 +473,11 @@
       var uk = v + n, udio = n / uk, bijeli = v * c.vt + n * c.nt, plavi = uk * c.pl, razlika = bijeli - plavi, gr = granica(c);
       var h = upozorenjaCijena(null), tekst;
       if (Math.abs(razlika) < 0.005) {
-        tekst = 'Za Vaš omjer (' + dec1(udio * 100) + ' % u nižoj tarifi) oba su modela praktički jednako povoljna.';
+        tekst = 'Za vaš omjer (' + dec1(udio * 100) + ' % u nižoj tarifi) oba su modela praktički jednako povoljna.';
       } else if (razlika > 0) {
-        tekst = '<strong>Za Vaš omjer (' + dec1(udio * 100) + ' % u nižoj tarifi) plavi model bio bi jeftiniji</strong> za oko ' + eur(razlika) + ' € bez PDV-a (' + eur(razlika * (1 + CIJENE.PDV)) + ' € s PDV-om) za uneseno razdoblje.';
+        tekst = '<strong>Za vaš omjer (' + dec1(udio * 100) + ' % u nižoj tarifi) plavi model bio bi jeftiniji</strong> za oko ' + eur(razlika) + ' € bez PDV-a (' + eur(razlika * (1 + CIJENE.PDV)) + ' € s PDV-om) za uneseno razdoblje.';
       } else {
-        tekst = '<strong>Za Vaš omjer (' + dec1(udio * 100) + ' % u nižoj tarifi) bijeli model je jeftiniji</strong> za oko ' + eur(-razlika) + ' € bez PDV-a (' + eur(-razlika * (1 + CIJENE.PDV)) + ' € s PDV-om) za uneseno razdoblje.';
+        tekst = '<strong>Za vaš omjer (' + dec1(udio * 100) + ' % u nižoj tarifi) bijeli model je jeftiniji</strong> za oko ' + eur(-razlika) + ' € bez PDV-a (' + eur(-razlika * (1 + CIJENE.PDV)) + ' € s PDV-om) za uneseno razdoblje.';
       }
       h += '<div class="poruka-ok">' + tekst + ' Bijeli se isplati ako je u nižoj tarifi više od ' + dec1(gr * 100) + ' % potrošnje.</div>' +
         '<div class="ploca"><table class="tab-bez"><tbody><tr><td>Plavi model</td><td class="d">' + eur(plavi) + ' €</td></tr><tr><td>Bijeli model</td><td class="d">' + eur(bijeli) + ' €</td></tr></tbody></table>' +

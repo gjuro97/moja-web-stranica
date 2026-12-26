@@ -217,9 +217,10 @@
      "d": "Tarife se upravljaju prema zimskom vremenu cijele godine, pa ljeti niža tarifa po lokalnom vremenu traje od 22 do 8 sati. [1], čl. 87.; [10]"
     },
     {
-     "k": "Pisano zatražite provjeru od operatora",
+     "k": "Zatražite provjeru na obrascu HEP ODS-a",
      "p": "Tko plaća provjeru",
-     "d": "Ako je brojilo ispravno, trošak plaćate vi, i operator vas na to mora pisano upozoriti; ako je neispravno, trošak snosi operator. [1], čl. 92. st. 2. i 3."
+     "d": "Ako je brojilo ispravno, trošak plaćate vi, i operator vas na to mora pisano upozoriti; ako je neispravno, trošak snosi operator. [1], čl. 92. st. 2. i 3.",
+     "l": ["#sluzbeni-obrazac", "Službeni obrazac"]
     },
     {
      "k": "Sporan račun? Prigovor u roku",
@@ -322,6 +323,7 @@
    "title": "Prigovor na račun za struju: rok od 20 dana i kako ga podnijeti",
    "opis": "Koliko dugo imate pravo na prigovor na račun za struju (20 dana od izdavanja), kome ga poslati, što platiti i koliko se čeka odluka.",
    "srodno": [
+    "prigovor-je-odbijen",
     "velika-doplata",
     "tumacenje-racuna",
     "naglo-povecanje-racuna"
@@ -355,7 +357,61 @@
     {
      "k": "Pričekajte odluku",
      "p": "Rok za odluku: 15 dana",
-     "d": "Odluka se donosi u roku od 15 dana od primitka urednog prigovora [1], čl. 127. st. 5. Ako odgovora nema ili niste zadovoljni, možete se obratiti HERA-i. [5]"
+     "d": "Odluka se donosi u roku od 15 dana od primitka urednog prigovora [1], čl. 127. st. 5. Ako odgovora nema ili niste zadovoljni, slijedi povjerenstvo za reklamacije. [82], čl. 27.",
+     "l": [
+      "/prigovor-je-odbijen/",
+      "Prigovor je odbijen: što sada"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "prigovor-je-odbijen",
+   "ikona": "i-scale",
+   "kratko": "Prigovor je odbijen",
+   "naslov": "Prigovor na račun za struju je odbijen: što sada?",
+   "title": "Odbijen prigovor na račun za struju: što sada?",
+   "opis": "Prigovor na račun za struju je odbijen ili odgovor nije stigao? Povjerenstvo za reklamacije, HERA, inspektorat i mirenje: redoslijed, rokovi i adrese.",
+   "sazetak": "Povjerenstvo, HERA, inspektorat, mirenje.",
+   "provjera": "24. 12. 2026.",
+   "srodno": [
+    "podnosenje-prigovora",
+    "iskljucenje-struje",
+    "neispravno-brojilo",
+    "tumacenje-racuna"
+   ],
+   "odmah": [
+    {
+     "k": "Pročitajte razlog odbijanja",
+     "p": "Odgovor na prigovor",
+     "d": "Odgovor mora biti pisan i jasno reći prihvaća li se prigovor. [82], čl. 10. st. 6. Sačuvajte ga."
+    },
+    {
+     "k": "Pišite povjerenstvu za reklamacije",
+     "p": "Povjerenstvo za reklamacije potrošača",
+     "d": "Možete i ako odgovor nije stigao u 15 dana. Povjerenstvo odgovara u roku od 30 dana. [82], čl. 27.",
+     "l": [
+      "#povjerenstvo",
+      "Kome i kako"
+     ]
+    },
+    {
+     "k": "I dalje plaćajte nesporne račune",
+     "p": "Plaćanje tijekom spora",
+     "d": "O tome ovisi zaštita od obustave dok traje sudski ili izvansudski postupak. [82], čl. 29. st. 1.",
+     "l": [
+      "#iskljucenje",
+      "Mogu li mi isključiti struju?"
+     ]
+    },
+    {
+     "k": "Ako ni to ne pomogne, obratite se HERA-i",
+     "p": "Rok za HERA-u: 30 dana",
+     "d": "Od primitka odgovora povjerenstva. [87] Za iznos računa moguća je i prijava Državnom inspektoratu.",
+     "l": [
+      "#hera",
+      "Adresa i prilozi"
+     ]
     }
    ]
   },
@@ -417,49 +473,85 @@
    "sazetak": "Opomena, pomoć i isključenje.",
    "odmah": [
     {
-     "k": "Javite se opskrbljivaču prije dospijeća",
+     "k": "Javite se opskrbljivaču, najbolje prije dospijeća",
      "p": "Program pomoći",
-     "d": "Opskrbljivač mora objaviti program alternativnih mjera za pomoć pri podmirenju dospjelih obveza [1], čl. 124., a u opomeni navesti kako dobiti besplatan savjet i pomoć [1], čl. 73. st. 2."
-    },
-    {
-     "k": "Ugroženi kupac ili energetsko siromaštvo? Isključenje je zabranjeno",
-     "p": "Zaštita ugroženih kupaca",
-     "d": "Zakon zabranjuje isključenje ugroženih kupaca i kupaca pogođenih energetskim siromaštvom, a status utvrđuje Hrvatski zavod za socijalni rad. [36], čl. 14. i 19.; [55], čl. 4.",
+     "d": "Pitajte za program pomoći i plaćanje u dijelovima. Opskrbljivač program mora objaviti. [1], čl. 124.",
      "l": [
-      "#ugrozeni-kupci",
-      "Što propisi kažu o zaštiti"
+      "#pomoc",
+      "Što tražiti"
      ]
     },
     {
-     "k": "Ne slažete se s iznosom? Prigovor i nesporni dio",
+     "k": "Pogledajte što je stiglo: opomena ili obavijest o obustavi",
+     "p": "Opomena pred isključenje",
+     "d": "Opomena nije isključenje. Obavijest o obustavi dolazi tek ako dug ostane neplaćen i nakon opomene i izravnog kontakta. [1], čl. 73. st. 3.",
+     "l": [
+      "#opomena",
+      "Što napraviti"
+     ]
+    },
+    {
+     "k": "Provjerite jeste li zaštićeni od isključenja",
+     "p": "Zaštita ugroženih kupaca",
+     "d": "Zabranjeno je isključiti ugrožene kupce i kupce pogođene energetskim siromaštvom. [36], čl. 14. i 19.",
+     "l": [
+      "#ugrozeni-kupci",
+      "Tko je zaštićen"
+     ]
+    },
+    {
+     "k": "Ne slažete se s iznosom? Podnesite prigovor",
      "p": "Što je nesporni dio",
-     "d": "Dio računa s kojim se slažete. Platite ga do dospijeća i kad ste podnijeli prigovor; prigovor se odnosi samo na sporni dio. [1], čl. 127. st. 4.",
+     "d": "Dio računa s kojim se slažete. Platite ga do dospijeća i kad ste podnijeli prigovor. [1], čl. 127. st. 4.",
      "l": [
       "/sastavi-prigovor/",
       "Sastavi prigovor"
      ]
-    },
-    {
-     "k": "Stigla je opomena: platite ili dogovorite plaćanje",
-     "p": "Što slijedi nakon opomene",
-     "d": "Ako ni nakon opomene i izravnog kontakta ne podmirite dospjele obveze, opskrbljivač može poslati obavijest o obustavi. [1], čl. 73. st. 3.; čl. 106.",
-   "l": [
-    "#opomena",
-    "Što znači opomena pred isključenje"
-   ]
-    },
-    {
-     "k": "Provjerite obavijest o isključenju",
-     "p": "Kada se smije isključiti",
-     "d": "Obavijest najmanje 48 sati prije; isključenje ne smije početi u petak, subotu, nedjelju, na blagdan ili neradni dan, ni dan prije njih. [1], čl. 111. i 112."
-    },
-    {
-     "k": "Nakon plaćanja zatražite ponovnu uspostavu",
-     "p": "Ponovna uspostava",
-     "d": "Zahtjev s dokazom o prestanku razloga; operator ga provodi u roku iz propisa o kvaliteti opskrbe. [1], čl. 117."
     }
    ],
    "provjera": "15. 12. 2026."
+  },
+  {
+   "slug": "selidba-i-promjena-vlasnika",
+   "ikona": "i-home",
+   "kratko": "Selidba, kupnja i najam",
+   "naslov": "Struja pri selidbi, kupnji i najmu stana",
+   "title": "Prijenos struje pri kupnji, najmu i nasljeđivanju stana",
+   "opis": "Kako prenijeti račun za struju na novog vlasnika ili najmoprimca, tko plaća stari dug, što upisati u zapisnik i zašto solemnizirati ugovor o najmu.",
+   "sazetak": "Prijenos računa, stari dug i solemnizacija najma.",
+   "provjera": "24. 12. 2026.",
+   "srodno": [
+    "dostava-ocitanja",
+    "promjena-opskrbljivaca",
+    "iskljucenje-struje",
+    "podnosenje-prigovora"
+   ],
+   "odmah": [
+    {
+     "k": "Zajedno očitajte i fotografirajte brojilo",
+     "p": "Zapisnik o stanju brojila",
+     "d": "Upišite datum, broj brojila, OMM i stanja 1.8.1 i 1.8.2 te neka potpišu obje strane."
+    },
+    {
+     "k": "Odmah predajte zahtjev opskrbljivaču",
+     "p": "Prijenos računa za struju",
+     "d": "Novi vlasnik zahtjev podnosi bez odgađanja, uz dokaz vlasništva. [1], čl. 24. st. 1."
+    },
+    {
+     "k": "Ne plaćajte tuđi dug kao uvjet za ugovor",
+     "p": "Dug prethodnog vlasnika",
+     "d": "Novi ugovor ne uvjetuje se dugom bivšeg vlasnika; iznimka su nasljednici. [1], čl. 24. st. 13."
+    },
+    {
+     "k": "Kod najma solemnizirajte ugovor",
+     "p": "Solemnizacija ugovora o najmu",
+     "d": "Uz izjavu o neposrednoj ovrsi ugovor je ovršna isprava. [77], čl. 54. i 59.",
+     "l": [
+      "#solemnizacija",
+      "Solemnizacija"
+     ]
+    }
+   ]
   },
   {
    "slug": "pametno-brojilo",
@@ -484,7 +576,7 @@
      "d": "Brojila za kućanstva imaju G3-PLC modem i šalju podatke preko niskonaponske mreže koncentratoru u trafostanici; kombi brojila za poduzetništvo mogu i izravno GPRS/LTE. [57]; [58]",
      "l": [
       "#kako-salje",
-      "Tablica vrsta brojila"
+      "Kako šalje podatke"
      ]
     },
     {
@@ -598,6 +690,21 @@
    ]
   },
   {
+   "slug": "promjena-opskrbljivaca",
+   "ikona": "i-swap",
+   "kratko": "Promjena opskrbljivača",
+   "naslov": "Kako promijeniti opskrbljivača struje",
+   "title": "Promjena opskrbljivača struje: postupak, trošak i isplativost",
+   "opis": "Kako promijeniti opskrbljivača električne energije: postupak korak po korak, rokovi, je li besplatno i koliko se račun stvarno može smanjiti.",
+   "sazetak": "Postupak, rokovi i isplati li se.",
+   "provjera": "23. 12. 2026.",
+   "srodno": [
+    "tumacenje-racuna",
+    "kako-smanjiti-racun",
+    "europska-unija-i-trziste-struje"
+   ]
+  },
+  {
    "slug": "koliko-kosta-100-kwh",
    "ikona": "i-euro",
    "kratko": "Koliko košta 100 kWh struje",
@@ -695,10 +802,10 @@
    "slug": "bijeli-ili-plavi-model",
    "ikona": "i-scale",
    "kratko": "Usporedba tarifnih modela",
-   "naslov": "Isplati li Vam se bijeli ili plavi model?",
-   "title": "Isplati li Vam se bijeli ili plavi model?",
+   "naslov": "Isplati li vam se bijeli ili plavi model?",
+   "title": "Isplati li vam se bijeli ili plavi model?",
    "opis": "Usporedite račun po plavom (jedna tarifa) i bijelom (viša i niža tarifa) modelu i saznajte koliki udio niže tarife se isplati.",
-   "sazetak": "Isplati li Vam se promijeniti tarifni model?",
+   "sazetak": "Isplati li vam se promijeniti tarifni model?",
    "srodno": [
     "informativni-izracun",
     "kako-smanjiti-racun",
@@ -716,25 +823,21 @@
   [
    "bijeli-ili-plavi-model",
    "Usporedba tarifnih modela",
-   "Isplati li Vam se promijeniti tarifni model?"
+   "Isplati li vam se promijeniti tarifni model?"
   ],
   [
    "kako-smanjiti-racun",
    "Kako smanjiti račun",
    "Provjerene mjere i savjeti."
   ],
+  ["promjena-opskrbljivaca", "Promjena opskrbljivača", "Postupak, rokovi i isplati li se."],
   [
    "cijene-struje",
    "Pregled cijena",
    "Cijene struje kroz godine i u usporedbi s EU-om."
   ],
-  [
-   "placamo-li-skupo-struju",
-   "Nekad i sad",
-   "Račun po staroj cijeni.",
-   "",
-   "#prije-kalk"
-  ],
+  ["placamo-li-skupo-struju", "Plaćamo li skupo struju?", "Isti račun po staroj i današnjoj cijeni."],
+  ["selidba-i-promjena-vlasnika", "Selidba, kupnja i najam", "Prijenos računa, stari dug i solemnizacija."],
   [
    "pametno-brojilo",
    "Pametno brojilo",
@@ -742,17 +845,41 @@
    "",
    "",
    "i-bolt"
-  ],
-  [
-   "sastavi-prigovor",
-   "Sastavi prigovor",
-   "Generator teksta prigovora na račun.",
-   "",
-   "",
-   "i-send"
   ]
  ],
  "dnevnik": [
+  {"iso": "2026-12-26", "datum": "26. 12. 2026.", "stranica": "pametno-brojilo", "stranice": ["pametno-brojilo", "placamo-li-skupo-struju", "cijene-struje", "europska-unija-i-trziste-struje", "selidba-i-promjena-vlasnika", "tumacenje-racuna", "podnosenje-prigovora", "prigovor-je-odbijen", "naglo-povecanje-racuna", "velika-doplata", "provjera-racuna", "procijenjena-potrosnja", "neispravno-brojilo", "zamjena-brojila", "racun-sa-suncanom-elektranom", "elektrana-koji-obracun", "kako-smanjiti-racun", "koliko-kosta-100-kwh", "informativni-izracun", "za-poduzetnike"], "tekst": "Skraćen tekst na 20 stranica, bez ponavljanja."},
+  {"iso": "2026-12-24", "datum": "24. 12. 2026.", "stranica": "iskljucenje-struje", "tekst": "Tema skraćena i bez ponavljanja; prava, rokovi i izvori ostali su isti."},
+  {"iso": "2026-12-24", "datum": "24. 12. 2026.", "stranica": "prigovor-je-odbijen", "tekst": "Dodana zabrana isključenja zbog razloga pritužbe ([36], čl. 14., novi čl. 43.a st. 2.)."},
+  {"iso": "2026-12-24", "datum": "24. 12. 2026.", "stranica": "prigovor-je-odbijen", "tekst": "Nova tema: što nakon odbijenog prigovora ([82]–[91])."},
+  {"iso": "2026-12-24", "datum": "24. 12. 2026.", "stranica": "podnosenje-prigovora", "tekst": "Ispravljen redoslijed nakon odbijenog prigovora: prvo povjerenstvo za reklamacije, zatim HERA ([82], čl. 27.; [87])."},
+  {
+   "iso": "2026-12-24",
+   "datum": "24. 12. 2026.",
+   "stranica": "neispravno-brojilo",
+   "tekst": "Dodana poveznica na službeni obrazac HEP ODS-a za kontrolu i izvanredno ispitivanje brojila [81]."
+  },
+  {
+   "iso": "2026-12-24",
+   "datum": "24. 12. 2026.",
+   "stranica": "selidba-i-promjena-vlasnika",
+   "tekst": "Dodan odjeljak „Najmoprimac ne plaća struju: što vlasnik može” ([1], čl. 114. i 116.; [76], čl. 19. i 22.; [80]). Uklonjene tvrdnje bez službenog izvora."
+  },
+  {
+   "iso": "2026-12-23",
+   "datum": "23. 12. 2026.",
+   "stranica": "selidba-i-promjena-vlasnika",
+   "tekst": "Nova tema „Selidba, kupnja i najam”: prijenos računa, dug prethodnog vlasnika, zapisnik o stanju brojila i solemnizacija ugovora o najmu (izvori [1], [76]–[80])."
+  },
+  {
+   "iso": "2026-12-23",
+   "datum": "23. 12. 2026.",
+   "stranica": "promjena-opskrbljivaca",
+   "stranice": [
+    "tumacenje-racuna"
+   ],
+   "tekst": "Nova tema „Promjena opskrbljivača” (izvori [12], [73], [74], [75]). U temu Tumačenje računa dodan sažetak „Kome ide novac s računa” i primjer učinka promjene cijene energije."
+  },
   {
    "iso": "2026-12-19",
    "datum": "19. 12. 2026.",

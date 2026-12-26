@@ -6,8 +6,12 @@
   'use strict';
   var TECAJ = 7.5345;
   var P = { VT: 0.84, NT: 0.41, JT: 0.77, FEE: 17.40, OIE: 0.105, PDV: 0.13 };
-  var N = { VT: 0.097189 + 0.021256 + 0.044446, NT: 0.047688 + 0.008175 + 0.020514, JT: 0.091324 + 0.014716 + 0.037608,
-            FEE: 0.982 + 1.983, OIE: 0.013239, EN: { VT: 0.097189, NT: 0.047688, JT: 0.091324 }, PRAG: 3000, UV: 0.35, PDV: 0.13 };
+  /* CIJENE-POCETAK (upisuje build.js iz izvor/cijene.json, ne mijenjati ručno) */
+  var CIJENE = {"vrijediOd":"2026-10-01","vrijediDo":"2027-03-31","provjereno":"10. 12. 2026.","uredba":"NN 101/2026","mrezneTarife":"NN 150/2025","EN":{"JT":0.091324,"VT":0.097189,"NT":0.047688},"DIS":{"JT":0.037608,"VT":0.044446,"NT":0.020514},"PRI":{"JT":0.014716,"VT":0.021256,"NT":0.008175},"OIE":0.013239,"SOL":0.003982,"OPSK":0.982,"MJ":1.983,"PDV":0.13,"PRAG":3000,"UVECANJE":1.35};
+  /* CIJENE-KRAJ */
+  function puna(t) { return CIJENE.EN[t] + CIJENE.PRI[t] + CIJENE.DIS[t]; }
+  var N = { VT: puna('VT'), NT: puna('NT'), JT: puna('JT'), FEE: CIJENE.OPSK + CIJENE.MJ, OIE: CIJENE.OIE, EN: CIJENE.EN,
+            PRAG: CIJENE.PRAG, UV: CIJENE.UVECANJE - 1, PDV: CIJENE.PDV };
   var PLACE = {  // [tada € (ožujak 2022., preračunato), sada €]
     pros: [1009.62, 1542], med: [843.06, 1324], min: [497.71, 810]
   };
@@ -117,7 +121,7 @@
     h += '<p>Razlika ' + (d >= 0 ? '+' : '') + eur(d) + ' € ' + raz + ' (' + (pc >= 0 ? '+' : '') + fmt(pc, 1) + ' %).' +
       (pt > 0 && ps > 0 ? ' Plaća je od tada ' + (ps / pt >= 1 ? 'porasla' : 'pala') + ' za ' + fmt(Math.abs((ps / pt - 1) * 100), 1) + ' %, pa je udio računa u plaći ' + (ps / pt > bEur / aEur ? 'manji' : (ps / pt < bEur / aEur ? 'veći' : 'isti')) + '.' : '') + '</p>';
     if (mj === 6) { h += '<p class="bilj">Danas se uračunava prag od 3.000 kWh (<span class="oznaka-nase">naše tumačenje</span>).</p>'; }
-    h += '<p class="bilj">Informativno: bez solidarne naknade, uz PDV 13 %, tečaj 7,5345 kn za 1 €. Cijene: HEP Elektra, univerzalna usluga. Stvarni iznos ovisi o Vašem računu, tarifnom modelu i opskrbljivaču.</p>' +
+    h += '<p class="bilj">Informativno: bez solidarne naknade, uz PDV 13 %, tečaj 7,5345 kn za 1 €. Cijene: HEP Elektra, univerzalna usluga. Stvarni iznos ovisi o vašem računu, tarifnom modelu i opskrbljivaču.</p>' +
       '<p><button type="button" class="gumb gumb-sekundarni" id="pk-upl">Izradi uplatnicu</button></p>';
     rez.innerHTML = h;
     el('pk-upl').addEventListener('click', function () { el('prije-uplatnica').scrollIntoView({ behavior: 'smooth' }); var i = el('upl-ime'); if (i) { i.focus({ preventScroll: true }); } });
@@ -195,7 +199,7 @@
   }
 
   function iscrtajUpl(k) {
-    k.innerHTML = '<h2>Uplatnica za Vaš primjer</h2>' +
+    k.innerHTML = '<h2>Uplatnica za vaš primjer</h2>' +
       '<p>Upišite ime, prezime i adresu; ostala su polja neutralna. Iznos se preuzima iz kalkulatora iznad. To je <strong>ilustracija, a ne važeća uplatnica</strong>: IBAN, poziv na broj i šifra kupca su izmišljeni, a 2D barkod je samo dekorativan.</p>' +
       '<div class="ploca">' +
       '<div class="mreza-polja">' + polje('upl-ime', 'Ime i prezime', 'maxlength="30" autocomplete="off"') + polje('upl-ulica', 'Ulica i kućni broj', 'maxlength="30" autocomplete="off"') + polje('upl-mjesto', 'Poštanski broj i mjesto', 'maxlength="30" autocomplete="off" placeholder="10000 Zagreb"') + '</div>' +

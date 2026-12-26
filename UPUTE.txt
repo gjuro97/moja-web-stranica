@@ -8,9 +8,18 @@ RAČUN ZA STRUJU - UPUTE ZA AŽURIRANJE (stranica je na Cloudflare Pages)
 2) NAPOMENE
    - Izvor stranice je u mapi izvor/, a build.js ju gradi u public/ (node build.js).
    - Datoteka server.js više se ne koristi (služila je samo Renderu).
-   - Cijene u alatima nalaze se na vrhu datoteke public/alati.js (blok CIJENE) i u alati/gen_sadrzaj.py.
-     Ako se cijene promijene: izmijenite oba, pokrenite  python3 alati/gen_sadrzaj.py  pa  node build.js.
+   - CIJENE I DATUMI su samo u datoteci izvor/cijene.json. Kad se promijene, izmijenite nju i pokrenite: node build.js.
+     Time se mijenjaju kalkulatori, stranica o 100 kWh, tablica stavki računa i izračuni u temama.
+   - RUČNO treba pregledati: "Cijene kroz godine" i "Plaćamo li skupo struju?" (usporedbe i grafovi za određeno razdoblje),
+     primjer računa sa sunčanom elektranom (račun iz studenoga 2026.) te sve rečenice o pragu od 3.000 kWh
+     i uvećanju od 35 % ako se nova uredba promijeni ili ukine prag.
+   - Kad istekne datum "vrijediDo", build.js ispisuje upozorenje, a kalkulatori ga pokazuju posjetitelju.
+   - Skripte gen_*.py u mapi alati/ su stare i mogu prepisati kasnije ručne izmjene teksta. Ne pokretati ih.
    - Cijene u alatima vrijede do 31. 3. 2027. Cjenik nestandardnih usluga ODS (NN 108/2022) vrijedi do 31. 12. 2026.: provjerite novi.
+
+   - BROJAČ POSJETA (Cloudflare Web Analytics) učitava public/brojac.js. Vlastiti posjeti se izuzimaju tako da se na
+     svakom svojem uređaju i pregledniku jednom otvori racunzastruju.com.hr/?brojac=ne. Povratak: /?brojac=da.
+     Ne vrijedi u anonimnom prozoru ni nakon brisanja podataka preglednika.
 
 3) SIGURNOSNA ZAGLAVLJA (public/_headers)
    - Stranica ima sigurnosnu politiku (CSP): dopuštene su samo skripte s ove domene i Cloudflare Analytics.
@@ -29,9 +38,8 @@ RAČUN ZA STRUJU - UPUTE ZA AŽURIRANJE (stranica je na Cloudflare Pages)
      u stranice.json ("kalkulator" ili "generator").
 
 5) STRANICA "KOLIKO KOŠTA 100 kWh"
-   - Sadržaj se generira iz cijena u public/alati.js (objekt CIJENE), pa su kalkulator i ta stranica uvijek usklađeni.
-   - Nakon promjene cijena u alati.js pokrenuti: python3 alati/gen_100kwh.py, zatim node build.js,
-     i upisati izmjenu u "dnevnik" u izvor/stranice.json.
+   - Iznosi se računaju sami iz izvor/cijene.json pri pokretanju node build.js.
+   - U tekstu stoje oznake oblika {{=EN.JT|6}}: naziv cijene i broj decimala. Ne brisati ih.
 
 6) DATUM IZMJENE U SITEMAP.XML (lastmod)
    - Računa se sam: za svaku stranicu najnoviji datum iz "dnevnik" (polje "iso") ili opći "datum".

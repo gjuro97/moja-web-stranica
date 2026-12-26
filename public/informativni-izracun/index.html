@@ -31,7 +31,7 @@
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script src="/tema.js?v=548e6151"></script>
-  <link rel="stylesheet" href="/style.css?v=bdd0b031">
+  <link rel="stylesheet" href="/style.css?v=dd7d1a34">
 </head>
 <body>
 
@@ -92,8 +92,10 @@
         <a href="/zamjena-brojila/">Zamjena brojila</a>
         <a href="/dostava-ocitanja/">Kako dostaviti očitanje brojila</a>
         <a href="/podnosenje-prigovora/">Podnošenje prigovora</a>
+        <a href="/prigovor-je-odbijen/">Prigovor je odbijen</a>
         <a href="/tumacenje-racuna/">Tumačenje računa</a>
         <a href="/iskljucenje-struje/">Ne mogu platiti ili prijete isključenjem</a>
+        <a href="/selidba-i-promjena-vlasnika/">Selidba, kupnja i najam</a>
         <a href="/pametno-brojilo/">Pametno brojilo</a>
       </div>
     </details>
@@ -110,6 +112,7 @@
       <summary>Savjeti i cijene <svg class="ikona" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
       <div class="padajuci-popis">
         <a href="/kako-smanjiti-racun/">Kako smanjiti račun za struju</a>
+        <a href="/promjena-opskrbljivaca/">Promjena opskrbljivača</a>
         <a href="/koliko-kosta-100-kwh/">Koliko košta 100 kWh struje</a>
         <a href="/cijene-struje/">Pregled cijena struje</a>
         <a href="/placamo-li-skupo-struju/">Plaćamo li skupo struju?</a>
@@ -148,20 +151,22 @@
 <div class="sadrzaj stranica-teme">
 <p class="datum"><svg class="ikona" aria-hidden="true"><use href="#i-cal"/></svg> Zadnja provjera propisa i cijena: 10. 12. 2026.</p>
 <p>Procijenite potrošnju do kraja mjeseca iz stanja brojila ili upišite poznatu potrošnju, pa dobijete iznos računa po službenim cijenama. Imate li sunčanu elektranu, odaberite treću karticu: račun s preuzetom i predanom energijom.</p>
-<div class="kutija upozorenje"><h4><svg class="ikona" aria-hidden="true"><use href="#i-warn"/></svg> Ovo nije službena stranica HEP-a, HEP ODS-a ni HERA-e</h4>
+<div class="kutija upozorenje"><h2 class="nv4"><svg class="ikona" aria-hidden="true"><use href="#i-warn"/></svg> Ovo nije službena stranica HEP-a, HEP ODS-a ni HERA-e</h2>
 <p>Izračun je informativan i ne zamjenjuje račun ni službenu ponudu; prije odluke provjerite podatke na svom računu. Ispod rezultata možete otvoriti formulu i sve stavke računa. Cijene vrijede od 1. 10. 2026. do 31. 3. 2027. (cijena energije: Uredba NN 101/2026 <a class="iz" href="/izvori/#iz12">[12]</a>; mrežne tarife: HERA, NN 150/2025 <a class="iz" href="/izvori/#iz17">[17]</a>). Podaci provjereni: 10. 12. 2026. Nakon 31. 3. 2027. alat će upozoriti da ove cijene više ne vrijede.</p>
 <p><strong>Opskrbljivači:</strong> cijene energije (Uredba) i mrežne tarife isti su za sve kupce kategorije kućanstvo. Opskrbna naknada ovisi o opskrbljivaču: unaprijed je upisan iznos s primjera računa HEP Opskrbe (Hepi), a ako imate drugog opskrbljivača, upišite iznos sa svog računa.</p></div>
 <div id="alat-izracun" class="alat"><p class="bilj">Za rad ovog alata potrebna je uključena JavaScript podrška u pregledniku.</p></div>
-<div class="kutija propis"><h4><svg class="ikona" aria-hidden="true"><use href="#i-book"/></svg> Prag od 3.000 kWh u šest mjeseci</h4>
+<div class="kutija propis"><h2 class="nv4"><svg class="ikona" aria-hidden="true"><use href="#i-book"/></svg> Prag od 3.000 kWh u šest mjeseci</h2>
 <p>Prag (1. 10. 2026. – 31. 3. 2027.) računa se po obračunskom mjernom mjestu na <strong>zbroju više i niže tarife</strong>. Samo potrošnja iznad praga obračunava se s energijom skupljom 35 %, u obje tarife; mrežarina, naknade i PDV računaju se na cijelu potrošnju <a class="iz" href="/izvori/#iz12">[12]</a><a class="iz" href="/izvori/#iz13">[13]</a>.</p>
 <p>Kod mjesečnog obračuna računi su uvijek po osnovnoj cijeni, a višak iznad praga obračunava se zasebno nakon 6 mjeseci <span class="oznaka-nase">naše tumačenje</span>. Višak se između više i niže tarife dijeli razmjerno potrošnji <span class="oznaka-nase">naša pretpostavka</span>. Za šestomjesečni obračun fiksne naknade množimo sa 6 <span class="oznaka-nase">naša pretpostavka</span>.</p></div>
-<div class="kutija neovisnost"><h4><svg class="ikona" aria-hidden="true"><use href="#i-info"/></svg> Napomene o procjeni</h4>
-<p>Obračun se radi zadnji dan u mjesecu na temelju očitanja brojila. Ako je očitanje obavljeno nekoliko dana ranije ili kasnije, operator ga unutar dopuštenog odstupanja preračunava na zadnji dan mjeseca <a class="iz" href="/izvori/#iz1">[1]</a>. Ako očitanja nema, potrošnja se procjenjuje na temelju prethodnog razdoblja ili zadnjeg dostavljenog očitanja.</p>
-<p>Procjena iz stanja brojila je linearna: prosjek od zadnjeg obračuna do danas protegnut je do kraja razdoblja. Ako je razmak između očitanja kraći od 7 dana, rezultat je nepouzdan. To je naša prognoza; stvarni obračun radi operator na temelju očitanja ili procjene.</p></div>
-<div class="kutija propis" id="elektrana-napomene"><h4><svg class="ikona" aria-hidden="true"><use href="#i-sun"/></svg> Kartica „Sunčana elektrana”: kako računa</h4>
+<div class="kutija neovisnost"><h2 class="nv4"><svg class="ikona" aria-hidden="true"><use href="#i-info"/></svg> Napomene o procjeni</h2>
+<p>Procjena uzima vašu prosječnu potrošnju do danas. Ako je između očitanja manje od 7 dana, rezultat je nepouzdan.</p></div>
+<div class="kutija propis" id="elektrana-napomene"><h2 class="nv4"><svg class="ikona" aria-hidden="true"><use href="#i-sun"/></svg> Kartica „Sunčana elektrana”: kako računa</h2>
+<p>Prag od 3.000 kWh ovdje se ne računa.</p>
+<details class="tablica"><summary>Prikaži kako se računa</summary>
 <p><strong>Netiranje</strong> (skupina 1, obračun po ranijim pravilima, i skupina 2, zahtjev za provjeru priključenja do 31. 12. 2025.): energija, mrežarina i naknade obračunavaju se na razliku preuzete i predane energije po tarifi; ako je u nekoj tarifi predano više, višak se otkupljuje po 0,8 × cijena preuzete energije u toj tarifi <a class="iz" href="/izvori/#iz33">[33]</a>, čl. 51. st. 8. i 9.; <a class="iz" href="/izvori/#iz32">[32]</a>, čl. 51. st. 21. Kao cijenu preuzete energije uzima se cijena energije iz Uredbe; tako je obračunato i na stvarnom računu na kojem smo alat provjerili (<a href="/racun-sa-suncanom-elektranom/#primjer-racuna">primjer računa</a>).</p>
-<p><strong>Nova skupina</strong> (zahtjev od 1. 1. 2026.): račun se obračunava za svu preuzetu energiju, a zatim umanjuje za predanu energiju po cijeni 0,9 × PKC (vlastita proizvodnja) ili kSO × PKC (samoopskrba); ako je predano više od preuzetog, cijena se množi omjerom preuzeto / predano <a class="iz" href="/izvori/#iz32">[32]</a>, čl. 51. st. 5. i 7.; <a class="iz" href="/izvori/#iz37">[37]</a>. PKC računamo kao prosječnu cijenu energije na Vašem računu. kSO je unaprijed postavljen na 1 <a class="iz" href="/izvori/#iz35">[35]</a>, a možete ga promijeniti.</p>
-<p>Obračunsko razdoblje je jedan mjesec <a class="iz" href="/izvori/#iz32">[32]</a>, čl. 51. st. 11. Umanjenje oduzimamo od iznosa s PDV-om: HEP Opskrba vrijednost predane energije vodi kao preplatu koju odbija od računa <a class="iz" href="/izvori/#iz38">[38]</a>, a na provjerenom računu kod netiranja otkup je knjižen kao uplata, dok su iznos računa i PDV obračunati bez umanjenja. Kod nove skupine način prikaza na računu još nismo provjerili <span class="oznaka-nase">naša pretpostavka</span>. Prag od 3.000 kWh ovdje se ne računa.</p></div>
+<p><strong>Nova skupina</strong> (zahtjev od 1. 1. 2026.): račun se obračunava za svu preuzetu energiju, a zatim umanjuje za predanu energiju po cijeni 0,9 × PKC (vlastita proizvodnja) ili kSO × PKC (samoopskrba); ako je predano više od preuzetog, cijena se množi omjerom preuzeto / predano <a class="iz" href="/izvori/#iz32">[32]</a>, čl. 51. st. 5. i 7.; <a class="iz" href="/izvori/#iz37">[37]</a>. PKC računamo kao prosječnu cijenu energije na vašem računu. kSO je unaprijed postavljen na 1 <a class="iz" href="/izvori/#iz35">[35]</a>, a možete ga promijeniti.</p>
+<p>Obračunsko razdoblje je jedan mjesec <a class="iz" href="/izvori/#iz32">[32]</a>, čl. 51. st. 11. Umanjenje oduzimamo od iznosa s PDV-om: HEP Opskrba vrijednost predane energije vodi kao preplatu koju odbija od računa <a class="iz" href="/izvori/#iz38">[38]</a>, a na provjerenom računu kod netiranja otkup je knjižen kao uplata, dok su iznos računa i PDV obračunati bez umanjenja. Kod nove skupine način prikaza na računu još nismo provjerili <span class="oznaka-nase">naša pretpostavka</span>.</p>
+</details></div>
 <p class="bilj">Izvori: <a class="iz" href="/izvori/#iz12">[12]</a><a class="iz" href="/izvori/#iz17">[17]</a><a class="iz" href="/izvori/#iz1">[1]</a><a class="iz" href="/izvori/#iz13">[13]</a><a class="iz" href="/izvori/#iz14">[14]</a><a class="iz" href="/izvori/#iz15">[15]</a><a class="iz" href="/izvori/#iz16">[16]</a><a class="iz" href="/izvori/#iz32">[32]</a><a class="iz" href="/izvori/#iz33">[33]</a><a class="iz" href="/izvori/#iz35">[35]</a><a class="iz" href="/izvori/#iz37">[37]</a><a class="iz" href="/izvori/#iz38">[38]</a>. Izračun je provjeren na primjeru stvarnog računa kućanstva (102 kWh više i 23 kWh niže tarife: 25,97 € s PDV-om, 22,98 € bez PDV-a).</p>
 <p class="prijava-greske"><svg class="ikona" aria-hidden="true"><use href="#i-warn"/></svg> <span>Uočili ste pogrešku ili zastarjeli podatak? <a href="/kontakt/?tema=pogreska&amp;stranica=%2Finformativni-izracun%2F#obrazac">Prijavite pogrešku na ovoj stranici</a></span></p>
 </div>
@@ -178,9 +183,8 @@
   </div>
 </footer>
 
-<script src="/trazilica.js?v=1a3f4cd3"></script><script src="/script.js?v=20b1b7de"></script>
-<script src="/alati.js?v=74b76c5a"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
-  data-cf-beacon='{"token": "fbabf64d8c4d4df8980dca0297f5e22a"}'></script>
+<script src="/trazilica.js?v=66c8e918"></script><script src="/script.js?v=fbdf99af"></script>
+<script src="/alati.js?v=e94359b4"></script>
+<script src="/brojac.js?v=4d1e87c7" defer></script>
 </body>
 </html>

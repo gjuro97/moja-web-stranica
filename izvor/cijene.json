@@ -1,0 +1,18 @@
+{
+ "_uputa": "Jedino mjesto za cijene i datume. Nakon izmjene pokrenite: node build.js. Cijene su bez PDV-a.",
+ "vrijediOd": "2026-10-01",
+ "vrijediDo": "2027-03-31",
+ "provjereno": "10. 12. 2026.",
+ "uredba": "NN 101/2026",
+ "mrezneTarife": "NN 150/2025",
+ "EN": { "JT": 0.091324, "VT": 0.097189, "NT": 0.047688 },
+ "DIS": { "JT": 0.037608, "VT": 0.044446, "NT": 0.020514 },
+ "PRI": { "JT": 0.014716, "VT": 0.021256, "NT": 0.008175 },
+ "OIE": 0.013239,
+ "SOL": 0.003982,
+ "OPSK": 0.982,
+ "MJ": 1.983,
+ "PDV": 0.13,
+ "PRAG": 3000,
+ "UVECANJE": 1.35
+}

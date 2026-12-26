@@ -31,7 +31,7 @@
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script src="/tema.js?v=548e6151"></script>
-  <link rel="stylesheet" href="/style.css?v=bdd0b031">
+  <link rel="stylesheet" href="/style.css?v=dd7d1a34">
 </head>
 <body>
 
@@ -92,8 +92,10 @@
         <a href="/zamjena-brojila/">Zamjena brojila</a>
         <a href="/dostava-ocitanja/">Kako dostaviti očitanje brojila</a>
         <a href="/podnosenje-prigovora/">Podnošenje prigovora</a>
+        <a href="/prigovor-je-odbijen/">Prigovor je odbijen</a>
         <a href="/tumacenje-racuna/">Tumačenje računa</a>
         <a href="/iskljucenje-struje/">Ne mogu platiti ili prijete isključenjem</a>
+        <a href="/selidba-i-promjena-vlasnika/">Selidba, kupnja i najam</a>
         <a href="/pametno-brojilo/">Pametno brojilo</a>
       </div>
     </details>
@@ -110,6 +112,7 @@
       <summary>Savjeti i cijene <svg class="ikona" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
       <div class="padajuci-popis">
         <a href="/kako-smanjiti-racun/">Kako smanjiti račun za struju</a>
+        <a href="/promjena-opskrbljivaca/">Promjena opskrbljivača</a>
         <a href="/koliko-kosta-100-kwh/">Koliko košta 100 kWh struje</a>
         <a href="/cijene-struje/">Pregled cijena struje</a>
         <a href="/placamo-li-skupo-struju/">Plaćamo li skupo struju?</a>
@@ -148,7 +151,7 @@
 <div class="sadrzaj stranica-teme">
 <p class="datum"><svg class="ikona" aria-hidden="true"><use href="#i-cal"/></svg> Zadnja provjera propisa i cijena: 10. 12. 2026.</p>
 <div class="kutija savjet">
-            <h4><svg class="ikona" aria-hidden="true"><use href="#i-bulb"/></svg> Kratki odgovor</h4>
+            <h2 class="nv4"><svg class="ikona" aria-hidden="true"><use href="#i-bulb"/></svg> Kratki odgovor</h2>
             <p>Za kućanstvo s plavim modelom (jedna tarifa) <strong>100 kWh košta 17,72 € s PDV-om</strong>. U to su uključeni energija, mrežarina i naknade koje ovise o potrošnji. Cijene vrijede od 1. 10. 2026. do 31. 3. 2027.</p>
             <p>Uz to se svaki mjesec plaćaju opskrbna naknada i naknada za mjernu uslugu, ukupno <strong>3,34 € s PDV-om</strong>. Račun za mjesec u kojem ste potrošili 100 kWh zato iznosi oko <strong>21,06 €</strong>.</p>
           </div>
@@ -159,7 +162,7 @@
             <div class="rok"><span class="rok-broj">21,33<small>€</small></span><span class="rok-opis">100 kWh iznad praga od 3.000 kWh</span><span class="rok-izvor">plavi model</span></div>
           </div>
 
-          <h3 class="podnaslov-teme">Cijena jednog kWh</h3>
+          <h2 class="nv3 podnaslov-teme">Cijena jednog kWh</h2>
           <table class="tab-rez"><thead><tr><th>Model i tarifa</th><th class="d">€/kWh s PDV-om</th></tr></thead><tbody>
             <tr><td>Plavi model (jedna tarifa)</td><td class="d">0,1773</td></tr>
             <tr><td>Bijeli model, viša tarifa</td><td class="d">0,1990</td></tr>
@@ -167,10 +170,10 @@
           </tbody></table>
           <p class="bilj">Zbroj energije, distribucije, prijenosa i naknade za OIE po kWh, uvećan za PDV <a class="iz" href="/izvori/#iz12">[12]</a><a class="iz" href="/izvori/#iz16">[16]</a><a class="iz" href="/izvori/#iz17">[17]</a>. Mjesečne naknade nisu uključene jer ne ovise o potrošnji.</p>
 
-          <div class="kutija upozorenje napomena-cijena"><h4><svg class="ikona" aria-hidden="true"><use href="#i-info"/></svg> Cijena energije nije isto što i cijena struje</h4>
-          <p>Kad se kaže da struja košta toliko eura po kWh, obično se misli samo na energiju, jednu od stavki računa. Za plavi model energija stoji 0,091 €/kWh, a s mrežarinom, naknadom za obnovljive izvore i PDV-om jedan kWh stoji 0,177 €. Uz to se svaki mjesec plaćaju opskrbna i mjerna naknada (3,34 € s PDV-om). Zato 300 kWh u jednom mjesecu ne košta samo 27,40 € (koliko stoji energija), nego 56,52 €. Kad uspoređujete cijene, provjerite uspoređujete li samo energiju ili ukupan iznos na računu.</p></div>
+          <div class="kutija upozorenje napomena-cijena"><h3 class="nv4"><svg class="ikona" aria-hidden="true"><use href="#i-info"/></svg> Cijena energije nije isto što i cijena struje</h3>
+          <p>Sama energija stoji 0,091 €/kWh, a s mrežom, naknadama i PDV-om 0,177 €. Kad uspoređujete ponude, provjerite što je uključeno.</p></div>
 
-          <h3 class="podnaslov-teme">Kako je izračunato</h3>
+          <h2 class="nv3 podnaslov-teme">Kako je izračunato</h2>
           <p class="bilj">Otvorite primjer koji vas zanima.</p>
           <details class="racun-detalji"><summary>Plavi model: 100 kWh</summary>
           <div class="tab-omot"><table class="tab-rez racun-stavke"><thead><tr><th>Stavka i formula (bez PDV-a)</th><th class="d">€</th></tr></thead><tbody><tr><td>Energija <a class="iz" href="/izvori/#iz12">[12]</a><small class="formula">100 kWh × 0,091324</small></td><td class="d">9,13</td></tr><tr><td>Distribucija <a class="iz" href="/izvori/#iz17">[17]</a><small class="formula">100 kWh × 0,037608</small></td><td class="d">3,76</td></tr><tr><td>Prijenos <a class="iz" href="/izvori/#iz17">[17]</a><small class="formula">100 kWh × 0,014716</small></td><td class="d">1,47</td></tr><tr><td>Naknada za OIE <a class="iz" href="/izvori/#iz16">[16]</a><small class="formula">100 kWh × 0,013239</small></td><td class="d">1,32</td></tr><tr><td>Solidarna naknada <a class="iz" href="/izvori/#iz14">[14]</a><a class="iz" href="/izvori/#iz15">[15]</a><small class="formula">100 kWh × 0,003982</small></td><td class="d">0,40</td></tr><tr><td>Popust na solidarnu naknadu <a class="iz" href="/izvori/#iz14">[14]</a><small class="formula">jednak solidarnoj naknadi</small></td><td class="d">-0,40</td></tr><tr class="zb"><td>Ukupno bez PDV-a</td><td class="d">15,68</td></tr><tr><td>PDV 13 %<small class="formula">15,68 × 0,13</small></td><td class="d">2,04</td></tr><tr class="uk"><td>100 kWh s PDV-om</td><td class="d">17,72 €</td></tr></tbody></table></div>
@@ -178,7 +181,7 @@
 
           <details class="racun-detalji"><summary>Bijeli model: 65 kWh u višoj i 35 kWh u nižoj tarifi</summary>
           <div class="tab-omot"><table class="tab-rez racun-stavke"><thead><tr><th>Stavka i formula (bez PDV-a)</th><th class="d">€</th></tr></thead><tbody><tr><td>Energija, viša tarifa <a class="iz" href="/izvori/#iz12">[12]</a><small class="formula">65 kWh × 0,097189</small></td><td class="d">6,32</td></tr><tr><td>Energija, niža tarifa <a class="iz" href="/izvori/#iz12">[12]</a><small class="formula">35 kWh × 0,047688</small></td><td class="d">1,67</td></tr><tr><td>Distribucija, VT <a class="iz" href="/izvori/#iz17">[17]</a><small class="formula">65 kWh × 0,044446</small></td><td class="d">2,89</td></tr><tr><td>Distribucija, NT <a class="iz" href="/izvori/#iz17">[17]</a><small class="formula">35 kWh × 0,020514</small></td><td class="d">0,72</td></tr><tr><td>Prijenos, VT <a class="iz" href="/izvori/#iz17">[17]</a><small class="formula">65 kWh × 0,021256</small></td><td class="d">1,38</td></tr><tr><td>Prijenos, NT <a class="iz" href="/izvori/#iz17">[17]</a><small class="formula">35 kWh × 0,008175</small></td><td class="d">0,29</td></tr><tr><td>Naknada za OIE <a class="iz" href="/izvori/#iz16">[16]</a><small class="formula">100 kWh × 0,013239</small></td><td class="d">1,32</td></tr><tr><td>Solidarna naknada <a class="iz" href="/izvori/#iz14">[14]</a><a class="iz" href="/izvori/#iz15">[15]</a><small class="formula">100 kWh × 0,003982</small></td><td class="d">0,40</td></tr><tr><td>Popust na solidarnu naknadu <a class="iz" href="/izvori/#iz14">[14]</a><small class="formula">jednak solidarnoj naknadi</small></td><td class="d">-0,40</td></tr><tr class="zb"><td>Ukupno bez PDV-a</td><td class="d">14,59</td></tr><tr><td>PDV 13 %<small class="formula">14,59 × 0,13</small></td><td class="d">1,90</td></tr><tr class="uk"><td>100 kWh s PDV-om</td><td class="d">16,49 €</td></tr></tbody></table></div>
-          <p class="bilj">Raspodjela 65 % / 35 % je <span class="oznaka-nase">naša pretpostavka</span>; stvarna ovisi o kućanstvu. Koji Vam se model isplati, izračunajte u alatu <a href="/bijeli-ili-plavi-model/">Bijeli ili plavi model</a>.</p>
+          <p class="bilj">Raspodjela 65 % / 35 % je <span class="oznaka-nase">naša pretpostavka</span>; stvarna ovisi o kućanstvu. Koji vam se model isplati, izračunajte u alatu <a href="/bijeli-ili-plavi-model/">Bijeli ili plavi model</a>.</p>
           </details>
 
           <details class="racun-detalji"><summary>Iznad praga od 3.000 kWh u šest mjeseci</summary>
@@ -186,7 +189,7 @@
           <div class="tab-omot"><table class="tab-rez racun-stavke"><thead><tr><th>Stavka i formula (bez PDV-a)</th><th class="d">€</th></tr></thead><tbody><tr><td>Energija <a class="iz" href="/izvori/#iz12">[12]</a><small class="formula">100 kWh × 0,123287</small></td><td class="d">12,33</td></tr><tr><td>Distribucija <a class="iz" href="/izvori/#iz17">[17]</a><small class="formula">100 kWh × 0,037608</small></td><td class="d">3,76</td></tr><tr><td>Prijenos <a class="iz" href="/izvori/#iz17">[17]</a><small class="formula">100 kWh × 0,014716</small></td><td class="d">1,47</td></tr><tr><td>Naknada za OIE <a class="iz" href="/izvori/#iz16">[16]</a><small class="formula">100 kWh × 0,013239</small></td><td class="d">1,32</td></tr><tr><td>Solidarna naknada <a class="iz" href="/izvori/#iz14">[14]</a><a class="iz" href="/izvori/#iz15">[15]</a><small class="formula">100 kWh × 0,003982</small></td><td class="d">0,40</td></tr><tr><td>Popust na solidarnu naknadu <a class="iz" href="/izvori/#iz14">[14]</a><small class="formula">jednak solidarnoj naknadi</small></td><td class="d">-0,40</td></tr><tr class="zb"><td>Ukupno bez PDV-a</td><td class="d">18,88</td></tr><tr><td>PDV 13 %<small class="formula">18,88 × 0,13</small></td><td class="d">2,45</td></tr><tr class="uk"><td>100 kWh s PDV-om</td><td class="d">21,33 €</td></tr></tbody></table></div>
           </details>
 
-          <h3 class="podnaslov-teme">Mjesečne naknade</h3>
+          <h2 class="nv3 podnaslov-teme">Mjesečne naknade</h2>
           <table class="tab-rez"><thead><tr><th>Naknada</th><th class="d">€/mj. bez PDV-a</th></tr></thead><tbody>
             <tr><td>Opskrbna naknada <span class="oznaka-nase">s primjera računa</span></td><td class="d">0,982</td></tr>
             <tr><td>Naknada za mjernu uslugu <a class="iz" href="/izvori/#iz17">[17]</a></td><td class="d">1,983</td></tr>
@@ -195,7 +198,7 @@
           <p class="bilj">Opskrbna naknada preuzeta je s primjera računa; kod drugih opskrbljivača može biti drukčija (tema <a href="/tumacenje-racuna/">Kako čitati račun za struju</a>).</p>
 
           <div class="kutija upozorenje">
-            <h4><svg class="ikona" aria-hidden="true"><use href="#i-warn"/></svg> Važno je znati</h4>
+            <h3 class="nv4"><svg class="ikona" aria-hidden="true"><use href="#i-warn"/></svg> Važno je znati</h3>
             <p>Cijene vrijede od 1. 10. 2026. do 31. 3. 2027. Iznosi su zaokruženi na cent po stavci, kao na računu, pa se mogu razlikovati za koji cent. Za svoju potrošnju i broj mjeseci koristite <a href="/informativni-izracun/">informativni izračun</a>.</p>
           </div>
 
@@ -219,8 +222,7 @@
   </div>
 </footer>
 
-<script src="/trazilica.js?v=1a3f4cd3"></script><script src="/script.js?v=20b1b7de"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
-  data-cf-beacon='{"token": "fbabf64d8c4d4df8980dca0297f5e22a"}'></script>
+<script src="/trazilica.js?v=66c8e918"></script><script src="/script.js?v=fbdf99af"></script>
+<script src="/brojac.js?v=4d1e87c7" defer></script>
 </body>
 </html>

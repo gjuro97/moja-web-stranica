@@ -541,3 +541,19 @@ if (obrazac) {
   window.addEventListener('hashchange', otvoriPojam);
   otvoriPojam();
 })();
+
+// Široke tablice: ako se pomiču u stranu, pokaži uputu i omogući pomicanje tipkovnicom
+(function () {
+  function oznaci() {
+    document.querySelectorAll('.tab-omot').forEach(function (o) {
+      var siroka = o.scrollWidth > o.clientWidth + 4, u = o.previousElementSibling;
+      var ima = u && u.classList.contains('tab-pomak');
+      if (siroka && !ima) {
+        var p = document.createElement('p');
+        p.className = 'tab-pomak'; p.textContent = 'Tablicu možete pomaknuti u stranu →';
+        o.parentNode.insertBefore(p, o); o.tabIndex = 0; o.setAttribute('role', 'region'); o.setAttribute('aria-label', 'Tablica, pomiče se u stranu');
+      } else if (!siroka && ima && o.clientWidth) { u.remove(); o.removeAttribute('tabindex'); o.removeAttribute('role'); o.removeAttribute('aria-label'); }
+    });
+  }
+  oznaci(); window.addEventListener('resize', oznaci);
+})();

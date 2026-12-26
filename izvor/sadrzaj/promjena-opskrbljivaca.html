@@ -1,0 +1,42 @@
+<div class="kutija savjet">
+<h4><svg class="ikona" aria-hidden="true"><use href="#i-bulb"/></svg> Kratki odgovor</h4>
+<p>Opskrbljivača možete promijeniti <strong>besplatno</strong> <a class="iz" href="/izvori/#iz74">[74]</a>, čl. 22. st. 2. Zahtjev podnosite samo novom opskrbljivaču <a class="iz" href="/izvori/#iz73">[73]</a>, čl. 6. Mijenja se samo dio računa: energija i naknada opskrbljivača. Mrežarina, naknada za OIE i PDV ostaju isti kod svih opskrbljivača <a class="iz" href="/izvori/#iz16">[16]</a><a class="iz" href="/izvori/#iz17">[17]</a>.</p>
+</div>
+
+<h2>Isplati li se promjena?</h2>
+<p>Od 1. 10. 2026. do 31. 3. 2027. cijenu energije za kućanstva određuje Uredba <a class="iz" href="/izvori/#iz12">[12]</a>, čl. 2. Ako je ugovorena cijena viša, naplaćuje se cijena iz Uredbe. Ako je ugovorena cijena niža, naplaćuje se ta niža cijena <a class="iz" href="/izvori/#iz12">[12]</a>, čl. 3. Zato promjena sada smanjuje račun samo ako novi opskrbljivač nudi cijenu nižu od propisane ili nižu mjesečnu naknadu.</p>
+<table class="tab-rez"><thead><tr><th>Ako je energija jeftinija za</th><th class="d">Račun je manji za</th><th class="d">Novi iznos</th></tr></thead><tbody>
+<tr><td>5 %</td><td class="d">{{=0.05*racun('bijeli',103,23,1,1).energija*(1+PDV)|2}} € ({{=5*racun('bijeli',103,23,1,1).energija*(1+PDV)/racun('bijeli',103,23,1,1).uk|1}} %)</td><td class="d">{{=racun('bijeli',103,23,1,1).uk-r2(0.05*racun('bijeli',103,23,1,1).energija*(1+PDV))|2}} €</td></tr>
+<tr><td>10 %</td><td class="d">{{=0.1*racun('bijeli',103,23,1,1).energija*(1+PDV)|2}} € ({{=10*racun('bijeli',103,23,1,1).energija*(1+PDV)/racun('bijeli',103,23,1,1).uk|1}} %)</td><td class="d">{{=racun('bijeli',103,23,1,1).uk-r2(0.1*racun('bijeli',103,23,1,1).energija*(1+PDV))|2}} €</td></tr>
+</tbody></table>
+<p class="bilj"><span class="oznaka-nase">naš izračun</span> Primjer mjesečnog računa od {{=racun('bijeli',103,23,1,1).uk|2}} € s PDV-om (bijeli model, 103 kWh više i 23 kWh niže tarife), uz iste ostale stavke. Postotci sniženja su samo primjer, a ne ponuda opskrbljivača.</p>
+
+<h2>Kako teče promjena</h2>
+<ol>
+<li><strong>Usporedite ponude.</strong> Popis aktivnih opskrbljivača i poveznicu na alat za usporedbu objavljuje HROTE, operator tržišta <a class="iz" href="/izvori/#iz75">[75]</a>. Kućanstva imaju pravo na besplatan pristup alatu za usporedbu <a class="iz" href="/izvori/#iz74">[74]</a>, čl. 24. st. 1. Nude li opskrbljivači s popisa ugovor kućanstvima, provjerite izravno kod njih.</li>
+<li><strong>Podnesite zahtjev novom opskrbljivaču.</strong> On vam pri potpisu mora dati svoje uvjete opskrbe <a class="iz" href="/izvori/#iz73">[73]</a>, čl. 6. i 7. Pripremite račun, OIB i broj obračunskog mjernog mjesta (OMM), jer operator po tim podacima provjerava zahtjev <a class="iz" href="/izvori/#iz73">[73]</a>, čl. 9.</li>
+<li><strong>Stari ugovor ne raskidate sami.</strong> Uz vaše ovlaštenje to čini operator sustava <a class="iz" href="/izvori/#iz73">[73]</a>, čl. 16. st. 3.</li>
+<li><strong>Novi ugovor počinje prvog dana u mjesecu</strong> <a class="iz" href="/izvori/#iz73">[73]</a>, čl. 16. st. 1. Potrošnja se dijeli prema očitanju ili procjeni stanja brojila na taj dan <a class="iz" href="/izvori/#iz73">[73]</a>, čl. 9. Zato taj dan fotografirajte brojilo.</li>
+<li><strong>Pričekajte konačni obračun.</strong> Stari opskrbljivač mora ga izdati u roku od četiri tjedna od početka novog ugovora i omogućiti povrat preplate <a class="iz" href="/izvori/#iz73">[73]</a>, čl. 17. st. 2. Usporedite stanje na obračunu sa svojom fotografijom.</li>
+</ol>
+
+<h2>Što provjeriti prije potpisa</h2>
+<ul>
+<li>Cijenu energije po kWh za svoj tarifni model i mjesečnu naknadu opskrbljivača, <strong>bez popusta i s popustom</strong>.</li>
+<li>Uvjete popusta: trajanje, način plaćanja, e-račun ili obvezno trajanje ugovora.</li>
+<li>Što vrijedi nakon isteka Uredbe, odnosno od 1. 4. 2027.</li>
+<li>Trajanje ugovora i trošak prijevremenog raskida, osobito kod fiksne cijene. Više o tim ugovorima: <a href="/europska-unija-i-trziste-struje/">Europska unija i tržište struje</a>.</li>
+<li>Imate li sunčanu elektranu: pisano pitajte novog opskrbljivača kako obračunava i otkupljuje predanu energiju.</li>
+</ul>
+
+<div class="kutija propis">
+<h4><svg class="ikona" aria-hidden="true"><use href="#i-book"/></svg> Predomislili ste se ili ste ostali bez opskrbljivača?</h4>
+<ul>
+<li>Ako u roku od 14 dana od sklapanja raskinete novi ugovor prema propisima o zaštiti potrošača, promjena se poništava i vraćate se starom opskrbljivaču <a class="iz" href="/izvori/#iz73">[73]</a>, čl. 19.</li>
+<li>Ako ugovor prestane, a novog opskrbljivača niste odabrali, kućanstvo automatski prelazi na univerzalnu uslugu <a class="iz" href="/izvori/#iz73">[73]</a>, čl. 18.</li>
+</ul>
+</div>
+
+<h2>Što se ne mijenja</h2>
+<p>Brojilo i mreža ostaju isti, a za njih je i dalje odgovoran operator distribucijskog sustava. Promjena opskrbljivača zato ne rješava sumnju u <a href="/neispravno-brojilo/">neispravno brojilo</a> ni pogrešno očitanje. Račun koji smatrate pogrešnim <a href="/podnosenje-prigovora/">osporite prigovorom</a> u roku, bez obzira na promjenu.</p>
+<p class="bilj">Izvori: <a class="iz" href="/izvori/#iz12">[12]</a><a class="iz" href="/izvori/#iz16">[16]</a><a class="iz" href="/izvori/#iz17">[17]</a><a class="iz" href="/izvori/#iz73">[73]</a><a class="iz" href="/izvori/#iz74">[74]</a><a class="iz" href="/izvori/#iz75">[75]</a>. Stranica ne preporučuje nijednog opskrbljivača.</p>

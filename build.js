@@ -7,7 +7,22 @@ const path = require('path');
 const IZVOR = path.join(__dirname, 'izvor');
 const JAVNO = path.join(__dirname, 'public');
 const cfg = JSON.parse(fs.readFileSync(path.join(IZVOR, 'stranice.json'), 'utf8'));
-const citaj = (...p) => fs.readFileSync(path.join(IZVOR, ...p), 'utf8').trim();
+const cijene = require('./cijene.js');
+cijene.upisiUAlate(JAVNO);
+const citaj = (...p) => { const t = cijene.popuni(fs.readFileSync(path.join(IZVOR, ...p), 'utf8').trim()); return p[0] === 'sadrzaj' ? razineNaslova(t) : t; };
+// Razine naslova u sadržaju: bez preskakanja (h1 → h2 → h3). Izgled ostaje isti preko klase nvN.
+function razineNaslova(html) {
+  const stog = [];
+  return html.replace(/<h([1-6])((?:\s[^>]*)?)>([\s\S]*?)<\/h\1>/g, (_, l, atr, tekst) => {
+    l = +l;
+    if (l === 1) { stog.length = 0; return '<h1' + atr + '>' + tekst + '</h1>'; }
+    while (stog.length && stog[stog.length - 1].l >= l) stog.pop();
+    const n = (stog.length ? stog[stog.length - 1].n : 1) + 1;
+    stog.push({ l, n });
+    if (n !== l) atr = /class="/.test(atr) ? atr.replace('class="', 'class="nv' + l + ' ') : atr + ' class="nv' + l + '"';
+    return '<h' + n + atr + '>' + tekst + '</h' + n + '>';
+  });
+}
 const crypto = require('crypto');
 const hashDat = (f) => { try { return crypto.createHash('md5').update(fs.readFileSync(path.join(JAVNO, f))).digest('hex').slice(0, 8); } catch (e) { return cfg.datum; } };
 const predlozak = citaj('predlozak.html');
@@ -45,7 +60,7 @@ function slozi(p) {
     .replace(/{{OPIS}}/g, esc(p.opis))
     .replace(/{{URL}}/g, url)
     .replace(/{{SLIKA}}/g, cfg.domena + cfg.slika)
-    .replace('{{VERZIJA}}', hashDat('style.css')).replace('{{VJS}}', hashDat('script.js')).replace('{{VTRAZI}}', hashDat('trazilica.js')).replace('{{VTEMA}}', hashDat('tema.js'))
+    .replace('{{VERZIJA}}', hashDat('style.css')).replace('{{VJS}}', hashDat('script.js')).replace('{{VBROJ}}', hashDat('brojac.js')).replace('{{VTRAZI}}', hashDat('trazilica.js')).replace('{{VTEMA}}', hashDat('tema.js'))
     .replace('{{HITNO}}', (!HITNO_TRAKA.includes(p.slug)) ? '' : '<a class="hitno-traka" href="/iskljucenje-struje/">' + ikonaSvg('i-iskljucenje') + '<span>Opomena ili prijetnja isključenjem? <strong>Pogledajte što napraviti</strong> ›</span></a>')
     .replace('{{GLAVA}}', p.glava || '')
     .replace('{{SIMBOLI}}', simboli)
@@ -82,7 +97,7 @@ const NESLUZBENO = {
   generator: 'Generator daje predložak teksta, a ne pravni savjet. Prije slanja provjerite podatke s računa, kome šaljete prigovor (opskrbljivaču ili HEP ODS-u) i rok od 20 dana od izdavanja računa.'
 };
 function nesluzbeno(vrsta) {
-  return '<div class="kutija upozorenje nesluzbeno"><h4>' + ikonaSvg('i-warn') + ' Ovo nije službena stranica HEP-a, HEP ODS-a ni HERA-e</h4><p>' + NESLUZBENO[vrsta] + ' <a href="/o-autoru/">O autoru i načinu rada</a></p></div>\n';
+  return '<div class="kutija upozorenje nesluzbeno"><h2 class="nv4">' + ikonaSvg('i-warn') + ' Ovo nije službena stranica HEP-a, HEP ODS-a ni HERA-e</h2><p>' + NESLUZBENO[vrsta] + ' <a href="/o-autoru/">O autoru i načinu rada</a></p></div>\n';
 }
 function dnevnikBlok() {
   if (!cfg.prikaziIzmjene) return '';
@@ -115,8 +130,10 @@ const SINONIMI = {
   'neispravno-brojilo': 'brojilo kvar neispravno vaga sat plomba tarife ne prebacuje',
   'zamjena-brojila': 'zamjena novo brojilo potvrda staro brojilo',
   'pametno-brojilo': 'pametno napredno brojilo daljinsko očitanje smart meter dinamična cijena podaci o potrošnji aplikacija satna potrošnja plc g3 koncentrator trafostanica lte gprs komunikacija isklopnik p1 port tipkalo gumb kpmo ograničenje snage ponovno uključenje iskra ie5 mt382 connect enter tipka gornja donja led ormarić tipkalo na ormariću brojilo isključilo struju prekoračenje snage nema struje uključiti opet landis e450 kvadrat',
+  'selidba-i-promjena-vlasnika': 'selidba preseljenje kupnja stana prijepis struje prijenos brojila promjena vlasnika promjena kupca najam najmoprimac podstanar najmodavac nasljedstvo solemnizacija javni bilježnik ugovor o najmu primopredaja dug prethodnog vlasnika',
   'dostava-ocitanja': 'očitanje stanje brojila slanje sms aplikacija 1.8.1 1.8.2 omm',
   'podnosenje-prigovora': 'prigovor žalba reklamacija rok 20 dana hera',
+  'prigovor-je-odbijen': 'odbijen prigovor odbili prigovor odbijena reklamacija nisu odgovorili nema odgovora žalba povjerenstvo za reklamacije hera državni inspektorat inspekcija mirenje medijacija tužba sud potrošač udruga pravna pomoć',
   'tumacenje-racuna': 'stavke računa mrežarina opskrbna naknada solidarna oie',
   'iskljucenje-struje': 'isključenje iskljucenje opomena pred isključenje dobio sam opomenu stigla opomena obavijest o obustavi isključit će mi struju neplaćen račun ne mogu platiti dug obustava ugroženi kupac energetsko siromaštvo zabrana isključenja zavod za socijalni rad naknada',
   'elektrana-koji-obracun': 'sunčana solarna elektrana solari fotonapon samoopskrba vlastita proizvodnja netiranje neto mjerenje neto obračun prosumer kućanstvo s elektranom',
@@ -125,6 +142,7 @@ const SINONIMI = {
   'elektrana-pogreske-na-racunu': 'prigovor elektrana solari višak nije obračunat pogreška predana energija',
   'europska-unija-i-trziste-struje': 'eu europska unija direktiva reforma tržišta netiranje odgoda fiksna cijena dinamična cijena dijeljenje energije pametno brojilo budućnost što dolazi',
   'kako-smanjiti-racun': 'ušteda smanjiti štednja niža tarifa baterija spremnik pohrana',
+  'promjena-opskrbljivaca': 'promijeniti opskrbljivača dobavljač jeftinija struja hep elektra hep opskrba hepi gen-i e.on petrol enna met usporedba ponuda hrote prelazak raskid ugovora univerzalna usluga',
   'koliko-kosta-100-kwh': 'cijena kwh koliko košta 100 kwh',
   'cijene-struje': 'cijene povijest eurostat europa',
   'placamo-li-skupo-struju': 'skupo plaće usporedba 2019 2022',
@@ -166,7 +184,7 @@ const elektraneBlok = '<section id="suncane-elektrane" class="blok blok-elektran
 
 // Blok "Alati i savjeti" na početnoj
 const alatiBlok = '<section id="alati-i-savjeti" class="blok"><div class="omot"><h2>Alati i savjeti</h2>' +
-  '<p class="podnaslov">Izračunajte račun, usporedite tarifne modele, saznajte kako smanjiti potrošnju i sastavite prigovor.</p>' +
+  '<p class="podnaslov">Izračunajte račun, usporedite tarifne modele, saznajte kako smanjiti potrošnju i što vrijedi pri selidbi.</p>' +
   '<div class="kartice kartice-alati">' + cfg.pocetna_blok.map(([slug, naslov, opis, klasa, sidro, ikona]) => {
     const t = sveStavke.find((x) => x.slug === slug) || {};
     return '<a class="kartica' + (klasa ? ' ' + klasa : '') + '" href="' + putanja(slug) + (sidro || '') + '"><span class="ikona-krug">' + ikonaSvg(ikona || t.ikona) +
@@ -260,3 +278,4 @@ fs.writeFileSync(path.join(JAVNO, '404.html'), slozi({
 }));
 
 console.log('Izgrađeno stranica: ' + (stranice.length + 1));
+if (new Date() > new Date(cijene.C.vrijediDo + 'T23:59:59')) console.log('UPOZORENJE: cijene su vrijedile do ' + cijene.DO + ' Ažurirajte izvor/cijene.json.');
