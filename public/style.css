@@ -1054,7 +1054,6 @@ a.tri-korak-link { display: flex; align-items: flex-start; gap: .9rem; flex: 1; 
 /* v84: znak da se široka tablica pomiče */
 .tab-pomak { margin: .5rem 0 -.2rem; font-size: .85rem; color: var(--prigusen); }
 .tab-omot:focus-visible { outline: 3px solid var(--plava); outline-offset: 2px; }
-.hero-gumbi { margin-top: 1.3rem; }
 html[data-tema="tamna"] .gumb-obrub, html[data-tema="tamna"] .gumb-obrub:hover { background: transparent; }
 
 /* Potvrda postavke brojača (samo uz ?brojac=ne ili ?brojac=da) */
