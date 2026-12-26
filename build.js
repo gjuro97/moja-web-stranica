@@ -32,6 +32,23 @@ const esc = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
 const bezTagova = (t) => t.replace(/<[^>]+>/g, '');
 const putanja = (slug) => (slug ? '/' + slug + '/' : '/');
 
+// Naziv stranice dodaje se samo ako cijeli naslov ostaje do 60 znakova (dulje Google skraćuje)
+function naslovZaGoogle(t) { const s = t + ' | ' + cfg.nazivSjedista; return s.length <= 60 ? s : t; }
+// Putanja (Početna › grupa › stranica) za Google, iz vidljive staze na stranici
+function putanjaOznaka(p) {
+  const m = /<nav class="staza"[^>]*>([\s\S]*?)<\/nav>/.exec(p.sadrzaj || '');
+  if (!m) return '';
+  const st = [...m[1].matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map((x) => ({ name: x[2], item: cfg.domena + x[1] }));
+  st.push({ name: /<span>([^<›]+)<\/span>\s*$/.exec(m[1])[1], item: cfg.domena + putanja(p.slug) });
+  return '\n  <script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: st.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: x.item })) }) + '</script>';
+}
+// Broj izvora na početnoj broji se sam iz popisa izvora
+function brojIzvora() {
+  const n = (fs.readFileSync(path.join(IZVOR, 'sadrzaj', 'izvori.html'), 'utf8').match(/id="iz\d+"/g) || []).length;
+  return n + (n % 10 === 1 && n % 100 !== 11 ? ' izvor' : ' izvora');
+}
+
 function ikonaSvg(id) { return '<svg class="ikona" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
 
 const sveStavke = [].concat(cfg.teme, cfg.elektrane, cfg.savjeti, cfg.alati);
@@ -62,15 +79,16 @@ function slozi(p) {
     .replace(/{{SLIKA}}/g, cfg.domena + cfg.slika)
     .replace('{{VERZIJA}}', hashDat('style.css')).replace('{{VJS}}', hashDat('script.js')).replace('{{VBROJ}}', hashDat('brojac.js')).replace('{{VTRAZI}}', hashDat('trazilica.js')).replace('{{VTEMA}}', hashDat('tema.js'))
     .replace('{{HITNO}}', (!HITNO_TRAKA.includes(p.slug)) ? '' : '<a class="hitno-traka" href="/iskljucenje-struje/">' + ikonaSvg('i-iskljucenje') + '<span>Opomena ili prijetnja isključenjem? <strong>Pogledajte što napraviti</strong> ›</span></a>')
-    .replace('{{GLAVA}}', p.glava || '')
+    .replace('{{GLAVA}}', () => (p.glava || '') + putanjaOznaka(p))
     .replace('{{SIMBOLI}}', simboli)
     .replace('{{IZBORNIK}}', izbornik)
     .replace('{{IZBORNIK_ELEKTRANE}}', mi(cfg.elektrane))
     .replace('{{IZBORNIK_SAVJETI}}', mi(cfg.savjeti))
-    .replace('{{IZBORNIK_ALATI}}', ['        <a href="/placamo-li-skupo-struju/#prije-kalk">Račun prije poskupljenja (kalkulator)</a>', mi(cfg.alati), '        <a href="/sastavi-prigovor/">Sastavi prigovor</a>'].join('\n'))
+    .replace('{{IZBORNIK_ALATI}}', ['        <a href="/sastavi-prigovor/">Napiši prigovor na račun</a>', mi(cfg.alati), '        <a href="/placamo-li-skupo-struju/#prije-kalk">Račun prije poskupljenja (kalkulator)</a>'].join('\n'))
     .replace('{{SKRIPTE}}', (p.skripte || []).map((x) => '\n<script src="' + x + '?v=' + hashDat(x.replace(/^\//, '')) + '"></script>').join(''))
     .replace('{{ISPIS}}', p.ispis ? '\n<div id="ispis" class="samo-ispis"></div>' : '')
     .replace('{{SADRZAJ}}', () => p.sadrzaj)
+    .replace('{{BROJ_IZVORA}}', brojIzvora())
     .replace(/{{PROVJERA}}/g, cfg.provjera);
 }
 
@@ -123,18 +141,18 @@ function odmahBlok(t) {
 // ---- Indeks za tražilicu u zaglavlju (public/trazilica.js) ----
 // Stranice (naslov, opis, koraci) i ključni pojmovi iz okvira "Što napraviti odmah"; sinonimi pomažu kad korisnik upiše svoj izraz.
 const SINONIMI = {
-  'naglo-povecanje-racuna': 'visok račun veći skup dvostruko povećanje',
+  'naglo-povecanje-racuna': 'naglo povećanje računa visok račun veći skup dvostruko povećanje',
   'provjera-racuna': 'provjera kontrola pogreška greška obračun stavke',
   'velika-doplata': 'doplata naknadni obračun razlika ponovni obračun dug',
-  'procijenjena-potrosnja': 'procjena akontacija nije očitano',
-  'neispravno-brojilo': 'brojilo kvar neispravno vaga sat plomba tarife ne prebacuje',
+  'procijenjena-potrosnja': 'procijenjena potrošnja procjena akontacija nije očitano',
+  'neispravno-brojilo': 'sumnja u neispravnost brojila kvar neispravno vaga sat plomba tarife ne prebacuje',
   'zamjena-brojila': 'zamjena novo brojilo potvrda staro brojilo',
   'pametno-brojilo': 'pametno napredno brojilo daljinsko očitanje smart meter dinamična cijena podaci o potrošnji aplikacija satna potrošnja plc g3 koncentrator trafostanica lte gprs komunikacija isklopnik p1 port tipkalo gumb kpmo ograničenje snage ponovno uključenje iskra ie5 mt382 connect enter tipka gornja donja led ormarić tipkalo na ormariću brojilo isključilo struju prekoračenje snage nema struje uključiti opet landis e450 kvadrat',
   'selidba-i-promjena-vlasnika': 'selidba preseljenje kupnja stana prijepis struje prijenos brojila promjena vlasnika promjena kupca najam najmoprimac podstanar najmodavac nasljedstvo solemnizacija javni bilježnik ugovor o najmu primopredaja dug prethodnog vlasnika',
   'dostava-ocitanja': 'očitanje stanje brojila slanje sms aplikacija 1.8.1 1.8.2 omm',
-  'podnosenje-prigovora': 'prigovor žalba reklamacija rok 20 dana hera',
+  'podnosenje-prigovora': 'podnošenje prigovora žalba reklamacija rok 20 dana hera',
   'prigovor-je-odbijen': 'odbijen prigovor odbili prigovor odbijena reklamacija nisu odgovorili nema odgovora žalba povjerenstvo za reklamacije hera državni inspektorat inspekcija mirenje medijacija tužba sud potrošač udruga pravna pomoć',
-  'tumacenje-racuna': 'stavke računa mrežarina opskrbna naknada solidarna oie',
+  'tumacenje-racuna': 'tumačenje računa stavke računa mrežarina opskrbna naknada solidarna oie',
   'iskljucenje-struje': 'isključenje iskljucenje opomena pred isključenje dobio sam opomenu stigla opomena obavijest o obustavi isključit će mi struju neplaćen račun ne mogu platiti dug obustava ugroženi kupac energetsko siromaštvo zabrana isključenja zavod za socijalni rad naknada',
   'elektrana-koji-obracun': 'sunčana solarna elektrana solari fotonapon samoopskrba vlastita proizvodnja netiranje neto mjerenje neto obračun prosumer kućanstvo s elektranom',
   'racun-sa-suncanom-elektranom': 'račun elektrana solari predana preuzeta energija višak umanjenje mrežarina zašto plaćam proizvodim više inverter aplikacija',
@@ -176,15 +194,15 @@ const rezultati = '<div class="kartice" id="rezultati" hidden>' + sveStavke.map(
   '<span class="ikona-krug">' + ikonaSvg(t.ikona) + '</span><span class="kartica-tekst"><strong>' + t.kratko + '</strong><span>' + t.sazetak + '</span></span></a>').join('') + '</div>';
 
 // Blok "Sunčane elektrane" na početnoj (zasebna cjelina, ispod problema)
-const elektraneBlok = '<section id="suncane-elektrane" class="blok blok-elektrane"><div class="omot"><h2>' + ikonaSvg('i-sun') + ' Imate sunčanu elektranu?</h2>' +
-  '<p class="podnaslov">Račun kućanstva s elektranom obračunava se po posebnim pravilima. Krenite od prve teme: koji se obračun primjenjuje na vas.</p>' +
+const elektraneBlok = '<section id="suncane-elektrane" class="blok blok-elektrane"><div class="omot elektrane-raspored"><div><h2>' + ikonaSvg('i-sun') + ' Imate sunčanu elektranu?</h2>' +
+  '<p class="podnaslov">Račun kućanstva s elektranom obračunava se po posebnim pravilima. Krenite od prve teme: koji se obračun primjenjuje na vas.</p></div>' +
   '<div class="kartice kartice-alati">' + cfg.elektrane.map((t) =>
     '<a class="kartica" href="' + putanja(t.slug) + '"><span class="ikona-krug">' + ikonaSvg(t.ikona) + '</span><span class="kartica-tekst"><strong>' + t.kratko + '</strong><span>' + t.sazetak + '</span></span></a>').join('') +
   '</div></div></section>';
 
 // Blok "Alati i savjeti" na početnoj
 const alatiBlok = '<section id="alati-i-savjeti" class="blok"><div class="omot"><h2>Alati i savjeti</h2>' +
-  '<p class="podnaslov">Izračunajte račun, usporedite tarifne modele, saznajte kako smanjiti potrošnju i što vrijedi pri selidbi.</p>' +
+  '<p class="podnaslov">Napišite prigovor, izračunajte račun i saznajte kako platiti manje.</p>' +
   '<div class="kartice kartice-alati">' + cfg.pocetna_blok.map(([slug, naslov, opis, klasa, sidro, ikona]) => {
     const t = sveStavke.find((x) => x.slug === slug) || {};
     return '<a class="kartica' + (klasa ? ' ' + klasa : '') + '" href="' + putanja(slug) + (sidro || '') + '"><span class="ikona-krug">' + ikonaSvg(ikona || t.ikona) +
@@ -199,7 +217,7 @@ const nazivSjedistaOznaka = '\n  <script type="application/ld+json">' + JSON.str
 }) + '</script>';
 stranice.push({
   slug: '', title: cfg.pocetna.title, opis: cfg.pocetna.opis, glava: preusmjerenje + nazivSjedistaOznaka,
-  sadrzaj: [citaj('pocetna-uvod.html'), citaj('pocetna-koraci.html'), citaj('pocetna-kartice.html'), elektraneBlok, alatiBlok, citaj('pocetna-rokovi.html'), citaj('pocetna-nadleznost.html')].join('\n\n')
+  sadrzaj: [citaj('pocetna-uvod.html'), citaj('pocetna-kartice.html'), citaj('pocetna-koraci.html'), elektraneBlok, alatiBlok, citaj('pocetna-rokovi.html'), citaj('pocetna-nadleznost.html')].join('\n\n')
 });
 
 // Teme
@@ -210,7 +228,7 @@ for (const t of cfg.teme) {
     '<h1 class="naslov-teme"><span class="ikona-krug">' + ikonaSvg(t.ikona) + '</span>' + t.naslov + '</h1>\n' +
     '<div class="sadrzaj stranica-teme">\n<p class="datum">' + ikonaSvg('i-cal') + ' Zadnja provjera propisa: ' + (t.provjera || '{{PROVJERA}}') + '</p>\n' + izmjenaRed(t.slug) + odmahBlok(t) + citaj('sadrzaj', t.slug + '.html') + '\n' + prijavaRed(t.slug) + '</div>\n' +
     '<h2 class="povezano-naslov">Povezano</h2>\n' + popisTema(t.srodno) + '\n</div></section>';
-  stranice.push({ slug: t.slug, title: t.title + ' | ' + cfg.nazivSjedista, opis: t.opis, sadrzaj });
+  stranice.push({ slug: t.slug, title: naslovZaGoogle(t.title), opis: t.opis, sadrzaj });
 }
 
 // Sunčane elektrane (kao teme: okvir "Što napraviti odmah", staza vodi na blok na početnoj)
@@ -221,7 +239,7 @@ for (const t of cfg.elektrane) {
     '<h1 class="naslov-teme"><span class="ikona-krug">' + ikonaSvg(t.ikona) + '</span>' + t.naslov + '</h1>\n' +
     '<div class="sadrzaj stranica-teme">\n<p class="datum">' + ikonaSvg('i-cal') + ' Zadnja provjera propisa: ' + (t.provjera || '{{PROVJERA}}') + '</p>\n' + izmjenaRed(t.slug) + odmahBlok(t) + citaj('sadrzaj', t.slug + '.html') + '\n' + prijavaRed(t.slug) + '</div>\n' +
     '<h2 class="povezano-naslov">Povezano</h2>\n' + popisTema(t.srodno) + '\n</div></section>';
-  stranice.push({ slug: t.slug, title: t.title + ' | ' + cfg.nazivSjedista, opis: t.opis, sadrzaj });
+  stranice.push({ slug: t.slug, title: naslovZaGoogle(t.title), opis: t.opis, sadrzaj });
 }
 
 // Savjeti i alati
@@ -234,7 +252,7 @@ for (const grupa of ['savjeti', 'alati']) {
       '<h1 class="naslov-teme"><span class="ikona-krug">' + ikonaSvg(t.ikona) + '</span>' + t.naslov + '</h1>\n' +
       '<div class="sadrzaj stranica-teme">\n<p class="datum">' + ikonaSvg('i-cal') + ' Zadnja provjera propisa i cijena: ' + (t.provjera || '{{PROVJERA}}') + '</p>\n' + izmjenaRed(t.slug) + (t.odluka ? nesluzbeno(t.odluka) : '') + (t.odmah ? odmahBlok(t) : '') + citaj('sadrzaj', t.slug + '.html') + '\n' + prijavaRed(t.slug) + '</div>\n' +
       '<h2 class="povezano-naslov">Povezano</h2>\n' + popisTema(t.srodno) + '\n</div></section>';
-    stranice.push({ slug: t.slug, title: t.title + ' | ' + cfg.nazivSjedista, opis: t.opis, sadrzaj, skripte: t.skripte || (grupa === 'alati' ? ['/alati.js'] : []) });
+    stranice.push({ slug: t.slug, title: naslovZaGoogle(t.title), opis: t.opis, sadrzaj, skripte: t.skripte || (grupa === 'alati' ? ['/alati.js'] : []) });
   }
 }
 
@@ -244,7 +262,7 @@ for (const o of cfg.ostale) {
     .replace('{{IZMJENE}}', () => dnevnikBlok())
     .replace('{{NESLUZBENO}}', () => (o.odluka ? nesluzbeno(o.odluka) : ''))
     .replace('{{IZMJENA}}', () => izmjenaRed(o.slug));
-  stranice.push({ slug: o.slug, title: o.title + ' | ' + cfg.nazivSjedista, opis: o.opis, ispis: o.ispis, sadrzaj: sad });
+  stranice.push({ slug: o.slug, title: naslovZaGoogle(o.title), opis: o.opis, ispis: o.ispis, sadrzaj: sad });
 }
 
 for (const p of stranice) {

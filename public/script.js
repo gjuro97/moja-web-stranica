@@ -466,7 +466,7 @@ if (obrazac) {
     if (broj) {
       info.textContent = 'Pronađeno tema: ' + broj;
     } else {
-      info.innerHTML = 'Nema rezultata. Pokušajte drugu riječ ili otvorite <a href="/sastavi-prigovor/">Sastavi prigovor</a>.';
+      info.innerHTML = 'Nema rezultata. Pokušajte drugu riječ ili otvorite <a href="/sastavi-prigovor/">Napiši prigovor</a>.';
     }
   });
 })();
