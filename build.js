@@ -52,7 +52,7 @@ function brojIzvora() {
 
 function ikonaSvg(id) { return '<svg class="ikona" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
 
-const sveStavke = [].concat(cfg.teme, cfg.elektrane, cfg.savjeti, cfg.alati);
+const sveStavke = [].concat(cfg.teme, cfg.razumijte, cfg.elektrane, cfg.savjeti, cfg.alati);
 function popisTema(slugovi) {
   const teme = slugovi.map((s) => sveStavke.find((t) => t.slug === s));
   return '<div class="tema-lista">' + teme.map((t) =>
@@ -83,9 +83,10 @@ function slozi(p) {
     .replace('{{GLAVA}}', () => (p.glava || '') + putanjaOznaka(p))
     .replace('{{SIMBOLI}}', simboli)
     .replace('{{IZBORNIK}}', izbornik)
+    .replace('{{IZBORNIK_RAZUMIJTE}}', mi(cfg.razumijte))
     .replace('{{IZBORNIK_ELEKTRANE}}', mi(cfg.elektrane))
     .replace('{{IZBORNIK_SAVJETI}}', mi(cfg.savjeti))
-    .replace('{{IZBORNIK_ALATI}}', ['        <a href="/sastavi-prigovor/">Napiši prigovor na račun</a>', mi(cfg.alati), '        <a href="/placamo-li-skupo-struju/#prije-kalk">Račun prije poskupljenja (kalkulator)</a>'].join('\n'))
+    .replace('{{IZBORNIK_ALATI}}', ['        <a href="/sastavi-prigovor/">Napiši prigovor ili zahtjev</a>', mi(cfg.alati), '        <a href="/placamo-li-skupo-struju/#prije-kalk">Račun prije poskupljenja (kalkulator)</a>'].join('\n'))
     .replace('{{SKRIPTE}}', (p.skripte || []).map((x) => '\n<script src="' + x + '?v=' + hashDat(x.replace(/^\//, '')) + '"></script>').join(''))
     .replace('{{ISPIS}}', p.ispis ? '\n<div id="ispis" class="samo-ispis"></div>' : '')
     .replace('{{SADRZAJ}}', () => p.sadrzaj)
@@ -116,7 +117,7 @@ const NESLUZBENO = {
   generator: 'Generator daje predložak teksta, a ne pravni savjet. Prije slanja provjerite podatke s računa, kome šaljete prigovor (opskrbljivaču ili HEP ODS-u) i rok od 20 dana od izdavanja računa.'
 };
 function nesluzbeno(vrsta) {
-  return '<div class="kutija upozorenje nesluzbeno"><h2 class="nv4">' + ikonaSvg('i-warn') + ' Ovo nije službena stranica HEP-a, HEP ODS-a ni HERA-e</h2><p>' + NESLUZBENO[vrsta] + ' <a href="/o-autoru/">O autoru i načinu rada</a></p></div>\n';
+  return '<div class="kutija upozorenje nesluzbeno"><h2 class="nv4">' + ikonaSvg('i-warn') + ' Ovo nije službena stranica HEP-a, HEP ODS-a ni HERA-e</h2><p>' + NESLUZBENO[vrsta] + ' <a href="/o-autoru/">Kako nastaje sadržaj</a></p></div>\n';
 }
 function dnevnikBlok() {
   if (!cfg.prikaziIzmjene) return '';
@@ -142,20 +143,22 @@ function odmahBlok(t) {
 // ---- Indeks za tražilicu u zaglavlju (public/trazilica.js) ----
 // Stranice (naslov, opis, koraci) i ključni pojmovi iz okvira "Što napraviti odmah"; sinonimi pomažu kad korisnik upiše svoj izraz.
 const SINONIMI = {
-  'naglo-povecanje-racuna': 'naglo povećanje računa visok račun veći skup dvostruko povećanje',
+  'naglo-povecanje-racuna': 'račun puno veći naglo povećanje računa visok račun veći skup dvostruko povećanje',
   'provjera-racuna': 'provjera kontrola pogreška greška obračun stavke',
-  'velika-doplata': 'doplata naknadni obračun razlika ponovni obračun dug',
+  'velika-doplata': 'velika doplata naknadni obračun razlika ponovni obračun dug',
   'procijenjena-potrosnja': 'procijenjena potrošnja procjena akontacija nije očitano',
   'neispravno-brojilo': 'sumnja u neispravnost brojila kvar neispravno vaga sat plomba tarife ne prebacuje',
   'zamjena-brojila': 'zamjena novo brojilo potvrda staro brojilo',
   'pametno-brojilo': 'pametno napredno brojilo daljinsko očitanje smart meter dinamična cijena podaci o potrošnji aplikacija satna potrošnja plc g3 koncentrator trafostanica lte gprs komunikacija isklopnik p1 port tipkalo gumb kpmo ograničenje snage ponovno uključenje iskra ie5 mt382 connect enter tipka gornja donja led ormarić tipkalo na ormariću brojilo isključilo struju prekoračenje snage nema struje uključiti opet landis e450 kvadrat',
   'selidba-i-promjena-vlasnika': 'selidba preseljenje kupnja stana prijepis struje prijenos brojila promjena vlasnika promjena kupca najam najmoprimac podstanar najmodavac nasljedstvo solemnizacija javni bilježnik ugovor o najmu primopredaja dug prethodnog vlasnika',
-  'dostava-ocitanja': 'očitanje stanje brojila slanje sms aplikacija 1.8.1 1.8.2 omm',
+  'dostava-ocitanja': 'dostava očitanja očitanje stanje brojila slanje sms aplikacija 1.8.1 1.8.2 omm',
   'podnosenje-prigovora': 'podnošenje prigovora žalba reklamacija rok 20 dana hera',
   'prigovor-je-odbijen': 'odbijen prigovor odbili prigovor odbijena reklamacija nisu odgovorili nema odgovora žalba povjerenstvo za reklamacije hera državni inspektorat inspekcija mirenje medijacija tužba sud potrošač udruga pravna pomoć',
   'tumacenje-racuna': 'tumačenje računa stavke računa mrežarina opskrbna naknada solidarna oie',
   'iskljucenje-struje': 'isključenje iskljucenje opomena pred isključenje dobio sam opomenu stigla opomena obavijest o obustavi isključit će mi struju neplaćen račun ne mogu platiti dug obustava ugroženi kupac energetsko siromaštvo zabrana isključenja zavod za socijalni rad naknada',
   'elektrana-koji-obracun': 'sunčana solarna elektrana solari fotonapon samoopskrba vlastita proizvodnja netiranje neto mjerenje neto obračun prosumer kućanstvo s elektranom',
+  'kako-nastaje-racun': 'kako nastaje račun od čega se sastoji tko određuje cijenu struje hera vlada mrežarina naknade pdv udio energije kome ide novac',
+  'preuzeta-i-predana-energija': 'preuzeta predana energija solari inverter zašto plaćam proizvodim više aplikacija',
   'racun-sa-suncanom-elektranom': 'račun elektrana solari predana preuzeta energija višak umanjenje mrežarina zašto plaćam proizvodim više inverter aplikacija',
   'vrijednost-predane-energije': 'otkup viška cijena viška predana energija kso pkc 0,9 solari elektrana',
   'elektrana-pogreske-na-racunu': 'prigovor elektrana solari višak nije obračunat pogreška predana energija',
@@ -170,7 +173,7 @@ const SINONIMI = {
   'sastavi-prigovor': 'generator prigovor obrazac predložak pismo',
   'kontakt': 'kontakt pitanje poruka prijava pogreške',
   'izvori': 'izvori propisi pravilnik narodne novine',
-  'o-autoru': 'autor tko stoji iza',
+  'o-autoru': 'o autoru način rada metodologija autor tko stoji iza',
   'za-poduzetnike': 'poduzetnik poduzetništvo obrt tvrtka firma poslovni prostor opg ustanova udruga 250.000 kwh oib jalova snaga elektrana'
 };
 const pojamId = (p) => 'pojam-' + p.toLowerCase().replace(/[čć]/g, 'c').replace(/š/g, 's').replace(/ž/g, 'z').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -195,20 +198,21 @@ const rezultati = '<div class="kartice" id="rezultati" hidden>' + sveStavke.map(
   '<span class="ikona-krug">' + ikonaSvg(t.ikona) + '</span><span class="kartica-tekst"><strong>' + t.kratko + '</strong><span>' + t.sazetak + '</span></span></a>').join('') + '</div>';
 
 // Blok "Sunčane elektrane" na početnoj (zasebna cjelina, ispod problema)
-const elektraneBlok = '<section id="suncane-elektrane" class="blok blok-elektrane"><div class="omot elektrane-raspored"><div><h2>' + ikonaSvg('i-sun') + ' Imate sunčanu elektranu?</h2>' +
-  '<p class="podnaslov">Račun kućanstva s elektranom obračunava se po posebnim pravilima. Krenite od prve teme: koji se obračun primjenjuje na vas.</p></div>' +
+const elektraneBlok = '<section id="suncane-elektrane" class="blok blok-elektrane"><div class="omot"><h2>' + ikonaSvg('i-sun') + ' Imate sunčanu elektranu?</h2>' +
+  '<p class="podnaslov">Račun kućanstva s elektranom obračunava se po posebnim pravilima. Krenite od prve teme: koji se obračun primjenjuje na vas.</p>' +
   '<div class="kartice kartice-alati">' + cfg.elektrane.map((t) =>
     '<a class="kartica" href="' + putanja(t.slug) + '"><span class="ikona-krug">' + ikonaSvg(t.ikona) + '</span><span class="kartica-tekst"><strong>' + t.kratko + '</strong><span>' + t.sazetak + '</span></span></a>').join('') +
+  '<a class="kartica" href="/informativni-izracun/#elektrana"><span class="ikona-krug">' + ikonaSvg('i-chart') + '</span><span class="kartica-tekst"><strong>Izračun za elektranu</strong><span>Koliki će biti račun.</span></span></a>' +
   '</div></div></section>';
 
-// Blok "Alati i savjeti" na početnoj
-const alatiBlok = '<section id="alati-i-savjeti" class="blok"><div class="omot"><h2>Alati i savjeti</h2>' +
-  '<p class="podnaslov">Napišite prigovor, izračunajte račun i saznajte kako platiti manje.</p>' +
-  '<div class="kartice kartice-alati">' + cfg.pocetna_blok.map(([slug, naslov, opis, klasa, sidro, ikona]) => {
+// Blok s alatima, razumijevanjem računa i savjetima na početnoj (tri stupca, isti nazivi kao u izborniku)
+function sidroGrupe(n) { return 'grupa-' + n.toLowerCase().replace(/č/g, 'c').replace(/ /g, '-'); }
+const alatiBlok = '<section id="alati-i-savjeti" class="blok" aria-label="Alati, razumijevanje računa i savjeti"><div class="omot stupci">' + cfg.pocetna_blok.map((g) =>
+  '<div id="' + sidroGrupe(g.naslov) + '"><h2>' + g.naslov + '</h2><div class="kartice kartice-alati">' + g.kartice.map(([slug, naslov, opis, klasa, sidro, ikona]) => {
     const t = sveStavke.find((x) => x.slug === slug) || {};
     return '<a class="kartica' + (klasa ? ' ' + klasa : '') + '" href="' + putanja(slug) + (sidro || '') + '"><span class="ikona-krug">' + ikonaSvg(ikona || t.ikona) +
       '</span><span class="kartica-tekst"><strong>' + naslov + '</strong><span>' + opis + '</span></span></a>';
-  }).join('') + '</div></div></section>';
+  }).join('') + '</div></div>').join('') + '</div></section>';
 
 // Početna
 // Oznaka za Google: naziv stranice (prikazuje se uz adresu u rezultatima pretrage), samo na početnoj
@@ -244,12 +248,12 @@ for (const t of cfg.elektrane) {
 }
 
 // Savjeti i alati
-const nazivGrupe = { savjeti: 'Savjeti i cijene', alati: 'Alati' };
-for (const grupa of ['savjeti', 'alati']) {
+const nazivGrupe = { razumijte: 'Razumijte račun', savjeti: 'Savjeti', alati: 'Alati' };
+for (const grupa of ['razumijte', 'savjeti', 'alati']) {
   for (const t of cfg[grupa]) {
     const sadrzaj =
       '<section class="blok"><div class="omot">\n' +
-      '<nav class="staza" aria-label="Staza"><a href="/">Početna</a> <span>›</span> <a href="/#alati-i-savjeti">' + nazivGrupe[grupa] + '</a> <span>›</span> <span>' + t.kratko + '</span></nav>\n' +
+      '<nav class="staza" aria-label="Staza"><a href="/">Početna</a> <span>›</span> <a href="/#' + sidroGrupe(nazivGrupe[grupa]) + '">' + nazivGrupe[grupa] + '</a> <span>›</span> <span>' + t.kratko + '</span></nav>\n' +
       '<h1 class="naslov-teme"><span class="ikona-krug">' + ikonaSvg(t.ikona) + '</span>' + t.naslov + '</h1>\n' +
       '<div class="sadrzaj stranica-teme">\n<p class="datum">' + ikonaSvg('i-cal') + ' Zadnja provjera propisa i cijena: ' + (t.provjera || '{{PROVJERA}}') + '</p>\n' + izmjenaRed(t.slug) + (t.odluka ? nesluzbeno(t.odluka) : '') + (t.odmah ? odmahBlok(t) : '') + citaj('sadrzaj', t.slug + '.html') + '\n' + prijavaRed(t.slug) + '</div>\n' +
       '<h2 class="povezano-naslov">Povezano</h2>\n' + popisTema(t.srodno) + '\n</div></section>';

@@ -1,5 +1,5 @@
 {
- "_uputa": "Jedino mjesto za adrese područja HEP ODS-a (generator i tablica u temi Prigovor na račun). Nakon izmjene pokrenite: node build.js.",
+ "_uputa": "Jedino mjesto za adrese područja HEP ODS-a (generator i tablica u temi Kako podnijeti prigovor). Nakon izmjene pokrenite: node build.js.",
  "provjereno": "26. 12. 2026.",
  "podrucja": [
   ["Elektra Bjelovar", "bjelovar", "406", "elektra-bjelovar/74"],

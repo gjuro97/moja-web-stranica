@@ -1,17 +1,4 @@
-          <div class="kutija savjet">
-            <h4><svg class="ikona" aria-hidden="true"><use href="#i-bulb"/></svg> Ukratko: kome ide novac s računa</h4>
-            <p><strong>Opskrbljivaču</strong> plaćate energiju, <strong>operatorima mreže</strong> (HEP-ODS i HOPS) mrežarinu, a <strong>državi i sustavu poticanja</strong> PDV i naknade. U našem primjeru energija čini oko 42 % računa, mrežarina 36 %, a ostatak su naknade i PDV. Opskrbljivača možete birati, a mrežarina, naknada za OIE i PDV jednaki su kod svih.</p>
-          </div>
-          
-<h2>Tko je tko na računu</h2>
-<p>Račun za struju skuplja stavke više subjekata. Svaki ima svoju ulogu, a cijene ne određuje isti subjekt.</p>
-<table class="tab-rez kartice-mob"><thead><tr><th>Uloga</th><th>Što radi</th><th>Primjer</th></tr></thead><tbody>
-<tr><td>Opskrbljivač</td><td data-oznaka="Što radi">Prodaje energiju i izdaje jedinstveni račun, koji sadrži trošak opskrbe, naknadu za korištenje mreže i ostale naknade <a class="iz" href="/izvori/#iz6">[6]</a>.</td><td data-oznaka="Primjer">HEP Elektra (univerzalna usluga za kućanstva), HEP Opskrba (tržišna opskrba), drugi opskrbljivači</td></tr>
-<tr><td>Operator distribucijskog sustava</td><td data-oznaka="Što radi">Distribucija električne energije i očitanje brojila; odgovoran je za točnost očitanih mjernih podataka <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 50.</td><td data-oznaka="Primjer">HEP-ODS</td></tr>
-<tr><td>Operator prijenosnog sustava</td><td data-oznaka="Što radi">Prijenos električne energije visokonaponskom mrežom.</td><td data-oznaka="Primjer">HOPS</td></tr>
-<tr><td>Regulator</td><td data-oznaka="Što radi">Određuje iznose tarifnih stavki za prijenos i distribuciju te donosi Pravilnik o općim uvjetima za korištenje mreže i opskrbu <a class="iz" href="/izvori/#iz17">[17]</a><a class="iz" href="/izvori/#iz1">[1]</a>.</td><td data-oznaka="Primjer">HERA</td></tr>
-<tr><td>Vlada</td><td data-oznaka="Što radi">Uredbom određuje cijenu energije za kućanstva za pojedino šestomjesečno razdoblje (npr. prag od 3.000 kWh) <a class="iz" href="/izvori/#iz12">[12]</a>.</td><td data-oznaka="Primjer">Uredba NN 101/2026</td></tr>
-</tbody></table>
+<p>Ovdje je gdje što piše i što znači koja stavka. Kako se dolazi do iznosa i tko određuje cijene: <a href="/kako-nastaje-racun/">Kako nastaje račun?</a></p>
 
 <h2>Gdje na računu pronaći bitne podatke</h2>
 <p>Tri podatka najčešće trebate za prigovor, dostavu očitanja ili razgovor s opskrbljivačem: broj obračunskog mjernog mjesta (OMM), broj brojila i način očitanja.</p>
@@ -36,11 +23,6 @@
 
 <div class="kutija neovisnost"><h4><svg class="ikona" aria-hidden="true"><use href="#i-info"/></svg> Jedinstveni i odvojeni račun</h4>
 <p><strong>Jedinstveni račun:</strong> sve je na računu opskrbljivača. <strong>Odvojeni računi:</strong> opskrbljivač šalje račun za energiju, a operator račun za mrežu <a class="iz" href="/izvori/#iz6">[6]</a>.</p></div>
-
-<h2>Koliko je u računu energije, a koliko ostalog</h2>
-<div class="ploca"><svg class="graf" viewBox="0 0 700 46" role="img" aria-label="Udio stavki u iznosu računa: energija 42 %, mrežarina 36 %, naknade 10 %, PDV 11 %"><rect x="0.0" y="4" width="297.1" height="36" fill="#2878B5" stroke="#fff" stroke-width="2"/><text x="148.5" y="28" text-anchor="middle" font-size="14" font-weight="700" style="fill:#fff">42 %</text><rect x="297.1" y="4" width="251.6" height="36" fill="#16324F" stroke="#fff" stroke-width="2"/><text x="422.9" y="28" text-anchor="middle" font-size="14" font-weight="700" style="fill:#fff">36 %</text><rect x="548.7" y="4" width="70.9" height="36" fill="#8aa0b5" stroke="#fff" stroke-width="2"/><text x="584.1" y="28" text-anchor="middle" font-size="14" font-weight="700" style="fill:#fff">10 %</text><rect x="619.5" y="4" width="80.5" height="36" fill="#d9a441" stroke="#fff" stroke-width="2"/><text x="659.8" y="28" text-anchor="middle" font-size="14" font-weight="700" style="fill:#fff">11 %</text></svg><div class="legenda"><span><i style="background:#2878B5"></i>Energija</span><span><i style="background:#16324F"></i>Mrežarina (distribucija, prijenos, mjerna usluga)</span><span><i style="background:#8aa0b5"></i>Naknade (OIE, opskrbna)</span><span><i style="background:#d9a441"></i>PDV</span></div>
-<p class="bilj"><strong>Primjer:</strong> 103 kWh više i 23 kWh niže tarife, {{=racun('bijeli',103,23,1,1).uk|2}} € s PDV-om. Kad bi energija poskupjela 10 %, račun bi porastao {{=10*racun('bijeli',103,23,1,1).energija*(1+PDV)/racun('bijeli',103,23,1,1).uk|1}} % <span class="oznaka-nase">naš izračun</span>.</p></div>
-<p class="bilj">Izvori: <a class="iz" href="/izvori/#iz1">[1]</a><a class="iz" href="/izvori/#iz6">[6]</a><a class="iz" href="/izvori/#iz10">[10]</a><a class="iz" href="/izvori/#iz12">[12]</a><a class="iz" href="/izvori/#iz14">[14]</a><a class="iz" href="/izvori/#iz15">[15]</a><a class="iz" href="/izvori/#iz16">[16]</a><a class="iz" href="/izvori/#iz17">[17]</a>.</p>
 
 <h2>Vaša prava uz račun</h2>
 <div class="kutija propis">

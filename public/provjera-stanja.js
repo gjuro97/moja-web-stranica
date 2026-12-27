@@ -1,4 +1,4 @@
-/* Usporedba završnog stanja s računa i stanja na brojilu (tema Račun puno veći). Sve se računa u pregledniku.
+/* Usporedba završnog stanja s računa i stanja na brojilu (tema Zašto je račun veći?). Sve se računa u pregledniku.
    Cijene upisuje build.js iz izvor/cijene.json. */
 (function () {
   'use strict';

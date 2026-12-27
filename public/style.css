@@ -795,9 +795,8 @@ a.tri-korak-link::after { content:""; position:absolute; inset:0; border-radius:
   #kartice-osnovne > .kartica, .kartice.kartice-alati > .kartica, .tri-korak { min-height:10.4rem; padding:1.2rem; }
   :is(#kartice-osnovne, .kartice.kartice-alati) > .kartica::after, .tri-korak::after { top:1.9rem; right:1.2rem; transform:none; }
   .tri-korak { align-items:flex-start; } a.tri-korak-link { align-items:flex-start; }
-  .elektrane-raspored { display:grid; grid-template-columns:calc((100% - 1.5rem) / 3) 1fr; gap:.75rem; align-items:center; }
-  .elektrane-raspored .kartice.kartice-alati { grid-template-columns:1fr 1fr; margin:0; }
-  .elektrane-raspored > div:first-child { padding-right:1.2rem; }
+  .stupci { display:grid; grid-template-columns:repeat(3, 1fr); gap:.75rem; }
+  .stupci .kartice.kartice-alati { grid-template-columns:1fr; }
 }
 .hero-povjerenje { margin:0; font-size:.95rem; color:#b9cde0; }
 .hero-povjerenje a { color:#fff; }
@@ -1117,3 +1116,20 @@ html[data-tema="tamna"] .gumb-obrub, html[data-tema="tamna"] .gumb-obrub:hover {
 /* v91: zahtjev HEP ODS-u u generatoru */
 .skupina { display:grid; gap:.3rem; }
 .skupina[hidden], .samo-racun[hidden], .samo-ods[hidden], #g-stvarno-skup[hidden] { display:none !important; }
+
+/* v92: stupci na početnoj, klikabilni rokovi, tablica Kome se obratiti */
+@media (max-width:899px) { .stupci > div + div { margin-top:1.8rem; } }
+.stupci > div { scroll-margin-top:5rem; }
+a.rok-veza { color:inherit; text-decoration:none; }
+a.rok-veza:hover, a.rok-veza:focus-visible { border-color:var(--plava); }
+a.rok-veza .rok-opis { text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+.tab-kome { max-width:52rem; } .tab-kome td:last-child { white-space:nowrap; width:9.5rem; }
+.kome-o, .kome-h { display:inline-block; padding:.2rem .7rem; border-radius:999px; font-size:.92rem; }
+.kome-o { background:var(--plava-svijetla); color:var(--plava); } .kome-h { background:var(--zelena); color:var(--zelena-tamna); }
+.kome-veze { display:flex; flex-wrap:wrap; gap:.6rem; }
+@media (max-width:480px) { .tab-kome td { padding-left:.5rem; padding-right:.5rem; font-size:.95rem; } .tab-kome td:last-child { width:7.6rem; } }
+.tab-kome { display:table; width:100%; }
+.logo-podnaslov { white-space:nowrap; }
+@media (min-width:900px) and (max-width:1479px) { .logo-podnaslov { display:none; } }
+.sastav-traka { display:flex; gap:2px; border-radius:8px; overflow:hidden; margin-bottom:.6rem; }
+.sastav-traka span { flex-basis:0; text-align:center; font-weight:700; font-size:.95rem; padding:.55rem 0; white-space:nowrap; }

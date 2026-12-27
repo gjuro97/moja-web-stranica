@@ -61,7 +61,7 @@
       if (izAdrese) { el('g-razlog').value = razlog; nacin('racun'); }
       if (zahtjev) { el('g-zahtjev').value = zahtjev; nacin('ods'); }
     }
-    if (s) {   // stanja prenesena iz usporedbe u temi Račun puno veći
+    if (s) {   // stanja prenesena iz usporedbe u temi Zašto je račun veći?
       if (s.vt) { el('g-stvarno').checked = true; el('g-vt').value = s.vt; el('g-nt').value = s.nt; el('g-dat-oc').value = s.datum; }
       if (!el('g-opis').value) { el('g-opis').value = s.opis; }
     }

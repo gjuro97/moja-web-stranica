@@ -1,7 +1,7 @@
 <section id="generator" class="blok">
     <div class="omot">
-      <h1 class="naslov-stranice"><svg class="ikona naslov-ikona" aria-hidden="true"><use href="#i-doc"/></svg> Napiši prigovor na račun</h1>
-      <p class="podnaslov">Odaberite razlog, upišite podatke s računa i dobit ćete gotov tekst koji možete kopirati, ispisati ili poslati e-poštom. Ako vam treba samo očitanje ili potvrda, napišite zahtjev HEP ODS-u.</p>
+      <h1 class="naslov-stranice"><svg class="ikona naslov-ikona" aria-hidden="true"><use href="#i-doc"/></svg> Napiši prigovor ili zahtjev</h1>
+      <p class="podnaslov">Odaberite što želite, upišite podatke i dobit ćete gotov tekst koji možete kopirati, ispisati ili poslati e-poštom.</p>
       {{NESLUZBENO}}
 
       <div class="privatnost-mala"><svg class="ikona" aria-hidden="true"><use href="#i-shield"/></svg> <span>Tekst se sastavlja u vašem pregledniku i ne šalje se ni na jedan poslužitelj. Upisano ostaje sačuvano dok ne zatvorite karticu. Na tuđem računalu na kraju kliknite „Očisti obrazac”.</span></div>
@@ -13,6 +13,7 @@
             <legend>Što želite?</legend>
             <label class="privola"><input type="radio" name="g-nacin" value="racun" checked> <span><strong>Osporiti račun</strong>: prigovor na iznos ili obračun</span></label>
             <label class="privola"><input type="radio" name="g-nacin" value="ods"> <span><strong>Zatražiti nešto od HEP ODS-a</strong>: očitanje brojila, potvrda o zamjeni, ispravak očitanja</span></label>
+            <p class="polje-pomoc">Želite samo poslati stanje brojila? Za to ne treba dopis: <a href="/dostava-ocitanja/" class="ref">Dostava stanja brojila</a>.</p>
           </fieldset>
 
           <div class="skupina samo-ods" hidden>
@@ -82,7 +83,7 @@
           </div>
           <div class="oznaka-red"><label for="g-mjesto">Broj obračunskog mjernog mjesta (OMM) <span class="obavezno">*</span></label><button type="button" class="upitnik" aria-expanded="false" aria-controls="p-omm" aria-label="Gdje piše OMM?">?</button></div>
           <input type="text" id="g-mjesto" inputmode="numeric" maxlength="10" pattern="[0-9]*" autocomplete="off" aria-describedby="g-mjesto-poruka">
-          <p class="polje-pomoc" id="g-mjesto-poruka" aria-live="polite">OMM ima 10 znamenki i nalazi se na poleđini računa. <a href="/dostava-ocitanja/" class="ref">Dostava očitanja</a></p>
+          <p class="polje-pomoc" id="g-mjesto-poruka" aria-live="polite">OMM ima 10 znamenki i nalazi se na poleđini računa. <a href="/dostava-ocitanja/" class="ref">Dostava stanja brojila</a></p>
           <div class="isjecak" id="p-omm" hidden><figure><img src="/slike/isjecak-omm-hepi.png" width="900" height="177" loading="lazy" alt="Isječak poleđine računa Hepi s crveno označenim brojem obračunskog mjesta"><figcaption>HEP Opskrba (Hepi), poleđina</figcaption></figure><figure><img src="/slike/isjecak-omm-elektra.png" width="900" height="101" loading="lazy" alt="Isječak računa HEP Elektre s crveno označenim brojem obračunskog mjesta"><figcaption>HEP Elektra, „Obračun po mjestu potrošnje”</figcaption></figure><p class="polje-pomoc">Izmišljeni podaci. Izgled računa ovisi o opskrbljivaču i godini.</p></div>
 
           <div class="skupina samo-racun">
@@ -105,7 +106,7 @@
             <span id="g-stvarno-tekst">Želim račun prema stvarnoj potrošnji i dostavljam očitanje brojila</span>
           </label>
           <div id="g-ocitanje" class="ocitanje" hidden>
-            <p class="polje-pomoc">Upišite samo cijele brojeve u kWh. Na digitalnom brojilu pričekajte da se pojavi šifra registra (<a href="/dostava-ocitanja/" class="ref">Dostava očitanja</a>).</p>
+            <p class="polje-pomoc">Upišite samo cijele brojeve u kWh. Na digitalnom brojilu pričekajte da se pojavi šifra registra (<a href="/dostava-ocitanja/" class="ref">Dostava stanja brojila</a>).</p>
             <label for="g-dat-oc">Datum očitanja <span class="obavezno">*</span></label>
             <input type="date" id="g-dat-oc">
             <div class="red">
@@ -177,7 +178,7 @@
             <p class="polje-pomoc" id="g-rok-odluke" aria-live="polite"></p>
             <button type="button" class="gumb gumb-sekundarni" id="g-kalendar"><svg class="ikona" aria-hidden="true"><use href="#i-cal"/></svg> Dodaj u kalendar</button>
           </details>
-          <p class="mala">Više o rokovima i postupku u temi <a href="/podnosenje-prigovora/" class="ref">Prigovor na račun</a>.</p>
+          <p class="mala">Više o rokovima i postupku u temi <a href="/podnosenje-prigovora/" class="ref">Kako podnijeti prigovor</a>.</p>
         </div>
       </div>
       {{IZMJENA}}
