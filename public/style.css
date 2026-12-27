@@ -1113,3 +1113,7 @@ html[data-tema="tamna"] .gumb-obrub, html[data-tema="tamna"] .gumb-obrub:hover {
 .ps .red { align-items:end; }
 .tab-podrucja td { overflow-wrap:anywhere; font-size:.93rem; }
 @media (max-width:480px) { .tab-podrucja td { font-size:.84rem; padding-left:.4rem; padding-right:.4rem; } .tab-podrucja td:first-child { width:36%; } }
+
+/* v91: zahtjev HEP ODS-u u generatoru */
+.skupina { display:grid; gap:.3rem; }
+.skupina[hidden], .samo-racun[hidden], .samo-ods[hidden], #g-stvarno-skup[hidden] { display:none !important; }

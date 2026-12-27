@@ -876,12 +876,13 @@
   ]
  ],
  "dnevnik": [
+  {"iso": "2026-12-27", "datum": "27. 12. 2026.", "stranica": "sastavi-prigovor", "stranice": ["sastavi-prigovor", "podnosenje-prigovora", "zamjena-brojila", "procijenjena-potrosnja", "neispravno-brojilo", "prigovor-je-odbijen"], "tekst": "Generator piše i zahtjev HEP ODS-u (očitanje, potvrda o zamjeni, ispravak očitanja). Popis onoga što ide izravno HEP ODS-u [93]. Uklonjen nedostupan izvor [91]."},
   {"iso": "2026-12-26", "datum": "26. 12. 2026.", "stranica": "sastavi-prigovor", "stranice": ["sastavi-prigovor", "naglo-povecanje-racuna", "podnosenje-prigovora", "dostava-ocitanja"], "tekst": "Prigovor: isječci računa, čuvanje nacrta, slanje e-poštom i podsjetnik. Usporedba stanja s računa i brojila. Adrese svih područja HEP ODS-a."},
   {"iso": "2026-12-26", "datum": "26. 12. 2026.", "stranica": "informativni-izracun", "tekst": "Početna: problemi prvi, novi nazivi tema i jednake kartice; napomene u izračunu premještene ispod alata."},
   {"iso": "2026-12-26", "datum": "26. 12. 2026.", "stranica": "pametno-brojilo", "stranice": ["pametno-brojilo", "placamo-li-skupo-struju", "cijene-struje", "europska-unija-i-trziste-struje", "selidba-i-promjena-vlasnika", "tumacenje-racuna", "podnosenje-prigovora", "prigovor-je-odbijen", "naglo-povecanje-racuna", "velika-doplata", "provjera-racuna", "procijenjena-potrosnja", "neispravno-brojilo", "zamjena-brojila", "racun-sa-suncanom-elektranom", "elektrana-koji-obracun", "kako-smanjiti-racun", "koliko-kosta-100-kwh", "informativni-izracun", "za-poduzetnike"], "tekst": "Skraćen tekst na 20 stranica, bez ponavljanja."},
   {"iso": "2026-12-24", "datum": "24. 12. 2026.", "stranica": "iskljucenje-struje", "tekst": "Tema skraćena i bez ponavljanja; prava, rokovi i izvori ostali su isti."},
   {"iso": "2026-12-24", "datum": "24. 12. 2026.", "stranica": "prigovor-je-odbijen", "tekst": "Dodana zabrana isključenja zbog razloga pritužbe ([36], čl. 14., novi čl. 43.a st. 2.)."},
-  {"iso": "2026-12-24", "datum": "24. 12. 2026.", "stranica": "prigovor-je-odbijen", "tekst": "Nova tema: što nakon odbijenog prigovora ([82]–[91])."},
+  {"iso": "2026-12-24", "datum": "24. 12. 2026.", "stranica": "prigovor-je-odbijen", "tekst": "Nova tema: što nakon odbijenog prigovora ([82]–[90])."},
   {"iso": "2026-12-24", "datum": "24. 12. 2026.", "stranica": "podnosenje-prigovora", "tekst": "Ispravljen redoslijed nakon odbijenog prigovora: prvo povjerenstvo za reklamacije, zatim HERA ([82], čl. 27.; [87])."},
   {
    "iso": "2026-12-24",

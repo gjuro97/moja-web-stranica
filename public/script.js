@@ -80,6 +80,44 @@ var RAZLOZI = {
   }
 };
 
+// Zahtjevi koji idu izravno HEP ODS-u, bez osporavanja računa
+var ZAHTJEVI_ODS = {
+  ocitanje: {
+    predmet: 'Zahtjev za očitanje brojila i obrazloženje procjene',
+    uvod: function (omm) { return 'na obračunskom mjestu br. ' + omm + ' potrošnja se obračunava po procjeni jer brojilo nije očitano.'; },
+    traze: [
+      'datum zadnjeg očitanja brojila i razlog zbog kojeg poslije nije očitano',
+      'obrazloženje na kojoj se osnovi procjena temelji (čl. 66. ' + PRAVILNIK + ')',
+      'očitanje brojila, a ako ga dva puta uzastopno niste mogli očitati pri redovnom očitanju, ugradnju naprednog brojila ili izmještanje mjernog mjesta o vašem trošku (čl. 64. st. 4. Pravilnika)'
+    ],
+    info: 'Nakon dva uzastopna neuspjela redovna očitanja HEP ODS mora o svom trošku ugraditi napredno brojilo ili izmjestiti mjerno mjesto, a vi to morate omogućiti (čl. 64. st. 4. i 5.).'
+  },
+  potvrda: {
+    predmet: 'Zahtjev za potvrdu o zamjeni brojila',
+    uvod: function (omm) {
+      var d = datum(v('g-zamjena'));
+      return 'brojilo na obračunskom mjestu br. ' + omm + ' zamijenjeno je' + (d ? ' ' + d : '') + ', a potvrda o zamjeni nije mi dostavljena.';
+    },
+    traze: ['potvrdu o izvršenim radovima, plombama, završnom očitanju starog i početnom očitanju novog brojila (čl. 88. st. 1. ' + PRAVILNIK + ')'],
+    info: 'HEP ODS potvrdu izdaje u roku od 15 dana od zamjene (čl. 88. st. 1.).'
+  },
+  ispravak: {
+    predmet: 'Zahtjev za ispravak pogrešno očitanog stanja brojila',
+    uvod: function (omm) { return 'stanje brojila na obračunskom mjestu br. ' + omm + ' pogrešno je očitano.'; },
+    traze: [
+      'ponovno očitanje brojila (čl. 85. st. 6. ' + PRAVILNIK + ')',
+      'ponovni obračun za razdoblja na koja se pogreška odnosi i obavijest opskrbljivaču (čl. 85. st. 1. Pravilnika)'
+    ],
+    info: 'Količina se tada određuje prema ponovnom očitanju koje provodi HEP ODS (čl. 85. st. 6.).'
+  }
+};
+function zaOds() { return odabrano('g-nacin') === 'ods'; }
+// Očitanje je obavezno kod ispravka, a inače samo ako je kućica označena
+function trebaOcitanje() {
+  if (zaOds() && v('g-zahtjev') !== 'ocitanje') { return v('g-zahtjev') === 'ispravak'; }
+  return !!(gStvarno && gStvarno.checked);
+}
+
 function v(id) {
   var el = document.getElementById(id);
   return el ? el.value.trim() : '';
@@ -161,7 +199,7 @@ document.addEventListener('input', function (e) {
   var d = new Date(), z = function (n) { return n < 10 ? '0' + n : '' + n; };
   var danas = d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
   var min = (d.getFullYear() - 5) + '-01-01';
-  ['g-datum', 'g-od', 'g-do', 'g-dat-oc'].forEach(function (id) {
+  ['g-datum', 'g-od', 'g-do', 'g-dat-oc', 'g-zamjena'].forEach(function (id) {
     var el = document.getElementById(id); if (el) { el.max = danas; el.min = min; }
   });
 })();
@@ -170,6 +208,8 @@ var gStvarno = document.getElementById('g-stvarno');
 (function () {
   try {
     var r = new URLSearchParams(location.search).get('razlog'), sel = document.getElementById('g-razlog');
+    var z = new URLSearchParams(location.search).get('zahtjev'), zs = document.getElementById('g-zahtjev');
+    if (zs && Object.prototype.hasOwnProperty.call(ZAHTJEVI_ODS, z)) { zs.value = z; document.querySelector('input[name="g-nacin"][value="ods"]').checked = true; }
     if (r && sel && RAZLOZI[r] && sel.querySelector('option[value="' + r + '"]')) { sel.value = r; }
   } catch (e) {}
 })();
@@ -177,6 +217,7 @@ var gStvarno = document.getElementById('g-stvarno');
 function odabrano(ime) { var x = document.querySelector('input[name="' + ime + '"]:checked'); return x ? x.value : ''; }
 function nazivPodrucja() { var p = document.getElementById('g-podrucje'); return p && p.value ? ', ' + p.options[p.selectedIndex].text : ''; }
 function primatelj() {
+  if (zaOds()) { return { kome: 'ods', zadano: 'HEP-Operator distribucijskog sustava d.o.o.' + nazivPodrucja() }; }
   var vrsta = odabrano('g-vrsta'), dio = odabrano('g-dio');
   var dioSkup = document.getElementById('g-dio-skup'), info = document.getElementById('g-primatelj-info');
   if (dioSkup) { dioSkup.hidden = vrsta !== 'odvojeni'; }
@@ -186,8 +227,10 @@ function primatelj() {
   else if (vrsta === 'odvojeni' && dio === 'mreza') { kome = 'ods'; tekst = 'Prigovor na račun za korištenje mreže šaljete <strong>operatoru sustava (HEP ODS)</strong> (čl. 127. st. 3.).'; }
   else if (vrsta === 'odvojeni') { tekst = 'Odaberite na koji se račun prigovor odnosi.'; }
   var razlog = v('g-razlog');
-  if (tekst && (razlog === 'brojilo' || razlog === 'zamjena' || razlog === 'tarifa')) {
-    tekst += ' Provjeru brojila organizira operator (HEP ODS) na vaš pisani zahtjev (čl. 92.), pa mu takav zahtjev možete uputiti i izravno.';
+  if (tekst && kome !== 'ods') {
+    if (razlog === 'brojilo' || razlog === 'tarifa') { tekst += ' Provjeru brojila organizira HEP ODS na vaš pisani zahtjev (čl. 92. st. 1.).'; }
+    if (razlog === 'zamjena') { tekst += ' Potvrdu o zamjeni izdaje HEP ODS (čl. 88. st. 1.). Ako račun ne osporavate, gore odaberite zahtjev HEP ODS-u.'; }
+    if (razlog === 'procjena') { tekst += ' Procjenu radi HEP ODS (čl. 66.). Ako račun ne osporavate, gore odaberite zahtjev HEP ODS-u.'; }
   }
   if (info && tekst) { info.innerHTML = tekst + ' <a class="iz" href="/izvori/#iz1">[1]</a>'; }
   var polje = document.getElementById('g-primatelj');
@@ -199,6 +242,16 @@ function primatelj() {
 function danasUTC() { var d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()); }
 function osvjeziRok() {
   var box = document.getElementById('g-rok'); if (!box) { return; }
+  if (zaOds()) {   // rok za potvrdu o zamjeni: 15 dana od zamjene (čl. 88. st. 1.)
+    var zam = v('g-zahtjev') === 'potvrda' ? v('g-zamjena') : '';
+    box.className = 'rok-status'; box.textContent = '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(zam)) {
+      var rz = Date.parse(zam) + 15 * 86400000, prosao = rz < danasUTC();
+      box.className = 'rok-status ' + (prosao ? 'upozorenje' : 'u-roku');
+      box.innerHTML = '<strong>Rok HEP ODS-a za potvrdu ' + (prosao ? 'istekao je ' : 'traje do ') + datum(new Date(rz).toISOString().slice(0, 10)) + '</strong> (<a class="iz" href="/izvori/#iz1">[1]</a>, čl. 88. st. 1.)';
+    }
+    return;
+  }
   var iso = v('g-datum');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) { box.className = 'rok-status'; box.textContent = ''; return; }
   var d = iso.split('-'), izdan = Date.UTC(+d[0], +d[1] - 1, +d[2]);
@@ -228,21 +281,28 @@ function provjeriObavezna(oznaci) {
     el.classList.toggle('nevazece', los && (oznaci || pokusano));
     if (los) { nedostaje.push(naziv); if (!prvo) { prvo = el; } }
   }
+  var ods = zaOds();
+  if (ods) { trazi('g-podrucje', 'distribucijsko područje'); }
   var vrsta = odabrano('g-vrsta');
   var vrstaSkup = document.getElementById('g-vrsta-skup');
-  if (!vrsta) { nedostaje.push('vrsta računa (jedinstveni ili odvojeni)'); if (!prvo) { prvo = document.querySelector('input[name="g-vrsta"]'); } }
+  if (ods) { /* podaci o računu nisu potrebni */ }
+  else if (!vrsta) { nedostaje.push('vrsta računa (jedinstveni ili odvojeni)'); if (!prvo) { prvo = document.querySelector('input[name="g-vrsta"]'); } }
   else if (vrsta === 'odvojeni' && !odabrano('g-dio')) { nedostaje.push('na koji se račun prigovor odnosi'); if (!prvo) { prvo = document.querySelector('input[name="g-dio"]'); } }
-  if (vrstaSkup) { vrstaSkup.classList.toggle('nevazece', (oznaci || pokusano) && (!vrsta || (vrsta === 'odvojeni' && !odabrano('g-dio')))); }
+  if (vrstaSkup) { vrstaSkup.classList.toggle('nevazece', !ods && (oznaci || pokusano) && (!vrsta || (vrsta === 'odvojeni' && !odabrano('g-dio')))); }
+  if (!ods) {
   trazi('g-primatelj', 'naziv primatelja (opskrbljivač s računa)', v('g-primatelj') === '' && !primatelj().zadano);
   trazi('g-racun', 'broj računa (6 do 24 znaka: znamenke i crtice)', !/^\d[\d-]{4,22}\d$/.test(v('g-racun')));
   trazi('g-datum', 'datum računa');
+  }
   var omm = v('g-mjesto').replace(/\s+/g, '');
   trazi('g-mjesto', 'OMM (točno 10 znamenki)', !/^\d{10}$/.test(omm));
+  if (!ods) {
   trazi('g-od', 'razdoblje od');
   trazi('g-do', 'razdoblje do', v('g-do') === '' || (v('g-od') !== '' && v('g-do') < v('g-od')));
   if (v('g-od') && v('g-do') && v('g-do') < v('g-od')) { nedostaje[nedostaje.length - 1] = 'razdoblje: datum „do” ne smije biti prije datuma „od”'; }
   if (v('g-od') && v('g-datum') && v('g-od') > v('g-datum')) { trazi('g-od', 'razdoblje: obračunsko razdoblje ne može početi nakon datuma računa', true); }
-  if (gStvarno && gStvarno.checked) {
+  }
+  if (trebaOcitanje()) {
     trazi('g-dat-oc', 'datum očitanja');
     trazi('g-vt', 'stanje registra 1.8.1 (VT), do 7 znamenki', !/^\d{1,7}$/.test(v('g-vt')));
   }
@@ -277,7 +337,7 @@ function spremnoZaSlanje() {
 
 var gOcitanje = document.getElementById('g-ocitanje');
 function osvjeziOcitanje() {
-  if (gOcitanje && gStvarno) { gOcitanje.hidden = !gStvarno.checked; }
+  if (gOcitanje && gStvarno) { gOcitanje.hidden = !trebaOcitanje(); }
 }
 
 function sastavi() {
@@ -292,12 +352,12 @@ function sastavi() {
   var nt = provjeriBroj('g-nt', 'g-nt-poruka', false);
   osvjeziOcitanje();
 
-  var ocitanje = '';
-  if (gStvarno && gStvarno.checked) {
+  var ods = zaOds(), ocitanje = '';
+  if (trebaOcitanje()) {
     ocitanje = 'Dostavljam očitanje brojila na dan ' + ili(datum(v('g-dat-oc')), 'datum očitanja') +
       ': registar 1.8.1 (VT) ' + ili(vt, 'stanje VT') + ' kWh' +
       (nt ? ', registar 1.8.2 (NT) ' + nt + ' kWh' : '') +
-      '. Molim da se račun za navedeno razdoblje obračuna prema stvarnoj potrošnji, a ne prema procjeni.';
+      (ods ? '.' : '. Molim da se račun za navedeno razdoblje obračuna prema stvarnoj potrošnji, a ne prema procjeni.');
   }
 
   var tekst =
@@ -319,6 +379,18 @@ function sastavi() {
     ili(v('g-ime'), 'ime i prezime') + '\n' +
     ili(v('g-adresa'), 'adresa') +
     (v('g-kontakt') ? '\n' + v('g-kontakt') : '');
+
+  if (ods) {
+    var z = ZAHTJEVI_ODS[v('g-zahtjev')] || ZAHTJEVI_ODS.ocitanje;
+    tekst = 'Primatelj: ' + pr.zadano + '\n\n' +
+      'Predmet: ' + z.predmet + '\n\n' +
+      'Poštovani,\n\n' + z.uvod(ili(omm, 'broj obračunskog mjernog mjesta')) +
+      (opis ? '\n\n' + opis : '') + (ocitanje ? '\n\n' + ocitanje : '') + '\n\n' +
+      (z.traze.length > 1 ? 'Molim:\n' + z.traze.map(function (x, i) { return (i + 1) + '. ' + x; }).join('\n') : 'Molim ' + z.traze[0] + '.') + '\n\n' +
+      'Molim pisani odgovor u roku od 15 dana od primitka (čl. 13. Pravilnika o uvjetima kvalitete opskrbe električnom energijom, NN 84/22).\n\n' +
+      'S poštovanjem,\n' + ili(v('g-ime'), 'ime i prezime') + '\n' + ili(v('g-adresa'), 'adresa') +
+      (v('g-kontakt') ? '\n' + v('g-kontakt') : '');
+  }
 
   document.getElementById('g-izlaz').textContent = tekst;
   document.getElementById('ispis').textContent = tekst;

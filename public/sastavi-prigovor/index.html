@@ -31,7 +31,7 @@
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script src="/tema.js?v=548e6151"></script>
-  <link rel="stylesheet" href="/style.css?v=54e02ca4">
+  <link rel="stylesheet" href="/style.css?v=d3a12029">
 </head>
 <body>
 
@@ -148,7 +148,7 @@
 <section id="generator" class="blok">
     <div class="omot">
       <h1 class="naslov-stranice"><svg class="ikona naslov-ikona" aria-hidden="true"><use href="#i-doc"/></svg> Napiši prigovor na račun</h1>
-      <p class="podnaslov">Odaberite razlog, upišite podatke s računa i dobit ćete gotov tekst koji možete kopirati, ispisati ili poslati e-poštom.</p>
+      <p class="podnaslov">Odaberite razlog, upišite podatke s računa i dobit ćete gotov tekst koji možete kopirati, ispisati ili poslati e-poštom. Ako vam treba samo očitanje ili potvrda, napišite zahtjev HEP ODS-u.</p>
       <div class="kutija upozorenje nesluzbeno"><h2 class="nv4"><svg class="ikona" aria-hidden="true"><use href="#i-warn"/></svg> Ovo nije službena stranica HEP-a, HEP ODS-a ni HERA-e</h2><p>Generator daje predložak teksta, a ne pravni savjet. Prije slanja provjerite podatke s računa, kome šaljete prigovor (opskrbljivaču ili HEP ODS-u) i rok od 20 dana od izdavanja računa. <a href="/o-autoru/">O autoru i načinu rada</a></p></div>
 
 
@@ -157,6 +157,28 @@
       <div class="generator">
         <form class="generator-polja" id="gen-obrazac">
           <p class="mala obavezno-napomena">Polja označena sa <span class="obavezno">*</span> su obavezna.</p>
+          <fieldset class="izbor-primatelja">
+            <legend>Što želite?</legend>
+            <label class="privola"><input type="radio" name="g-nacin" value="racun" checked> <span><strong>Osporiti račun</strong>: prigovor na iznos ili obračun</span></label>
+            <label class="privola"><input type="radio" name="g-nacin" value="ods"> <span><strong>Zatražiti nešto od HEP ODS-a</strong>: očitanje brojila, potvrda o zamjeni, ispravak očitanja</span></label>
+          </fieldset>
+
+          <div class="skupina samo-ods" hidden>
+            <label for="g-zahtjev">Što tražite? <span class="obavezno">*</span></label>
+            <select id="g-zahtjev">
+              <option value="ocitanje">Brojilo se ne očitava, dobivam procjene</option>
+              <option value="potvrda">Nemam potvrdu o zamjeni brojila</option>
+              <option value="ispravak">Stanje brojila je pogrešno očitano</option>
+            </select>
+            <p class="polje-pomoc" id="g-zahtjev-info" aria-live="polite"></p>
+            <div id="g-zamjena-skup" class="skupina" hidden>
+              <label for="g-zamjena">Datum zamjene brojila (ako ga znate)</label>
+              <input type="date" id="g-zamjena">
+            </div>
+            <p class="polje-pomoc">Sumnjate u ispravnost brojila? Za provjeru HEP ODS ima <a href="/neispravno-brojilo/#sluzbeni-obrazac" class="ref">službeni obrazac</a>.</p>
+          </div>
+
+          <div class="skupina samo-racun">
           <label for="g-razlog">Razlog prigovora <span class="obavezno">*</span></label>
           <select id="g-razlog">
             <option value="visok">Račun je znatno veći od uobičajenog</option>
@@ -179,12 +201,14 @@
             </div>
             <p class="polje-pomoc" id="g-primatelj-info" aria-live="polite">Ne znate? Na <a href="/tumacenje-racuna/" class="ref">primjeru računa</a> provjerite izdaje li račun samo opskrbljivač.</p>
           </fieldset>
+          </div>
           <div id="g-podrucje-skup" hidden>
             <label for="g-podrucje">Vaše distribucijsko područje (HEP ODS)</label>
             <select id="g-podrucje"><option value="">Odaberite</option></select>
             <p class="polje-pomoc" id="g-podrucje-info" aria-live="polite"></p>
           </div>
 
+          <div class="skupina samo-racun">
           <label for="g-primatelj">Naziv primatelja (prepišite s računa) <span class="obavezno">*</span></label>
           <input type="text" id="g-primatelj" maxlength="120" placeholder="npr. naziv opskrbljivača s računa">
 
@@ -203,11 +227,13 @@
           <div class="isjecak" id="p-racun" hidden><figure><img src="/slike/isjecak-broj-racuna-hepi.png" width="900" height="420" loading="lazy" alt="Isječak računa Hepi s crveno označenim brojem računa"><figcaption>HEP Opskrba (Hepi)</figcaption></figure><figure><img src="/slike/isjecak-broj-racuna-elektra.png" width="900" height="93" loading="lazy" alt="Isječak računa HEP Elektre s crveno označenim brojem računa"><figcaption>HEP Elektra (račun iz 2019.)</figcaption></figure><p class="polje-pomoc">Izmišljeni podaci. Izgled računa ovisi o opskrbljivaču i godini.</p></div>
           <div class="isjecak" id="p-datum" hidden><p class="polje-pomoc">Upišite <strong>datum izdavanja</strong>, a ne datum dospijeća. Od izdavanja teče rok od 20 dana <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 127. st. 1.</p></div>
 
+          </div>
           <div class="oznaka-red"><label for="g-mjesto">Broj obračunskog mjernog mjesta (OMM) <span class="obavezno">*</span></label><button type="button" class="upitnik" aria-expanded="false" aria-controls="p-omm" aria-label="Gdje piše OMM?">?</button></div>
           <input type="text" id="g-mjesto" inputmode="numeric" maxlength="10" pattern="[0-9]*" autocomplete="off" aria-describedby="g-mjesto-poruka">
           <p class="polje-pomoc" id="g-mjesto-poruka" aria-live="polite">OMM ima 10 znamenki i nalazi se na poleđini računa. <a href="/dostava-ocitanja/" class="ref">Dostava očitanja</a></p>
           <div class="isjecak" id="p-omm" hidden><figure><img src="/slike/isjecak-omm-hepi.png" width="900" height="177" loading="lazy" alt="Isječak poleđine računa Hepi s crveno označenim brojem obračunskog mjesta"><figcaption>HEP Opskrba (Hepi), poleđina</figcaption></figure><figure><img src="/slike/isjecak-omm-elektra.png" width="900" height="101" loading="lazy" alt="Isječak računa HEP Elektre s crveno označenim brojem obračunskog mjesta"><figcaption>HEP Elektra, „Obračun po mjestu potrošnje”</figcaption></figure><p class="polje-pomoc">Izmišljeni podaci. Izgled računa ovisi o opskrbljivaču i godini.</p></div>
 
+          <div class="skupina samo-racun">
           <div class="red">
             <div>
               <div class="oznaka-red"><label for="g-od">Razdoblje od <span class="obavezno">*</span></label><button type="button" class="upitnik" aria-expanded="false" aria-controls="p-razd" aria-label="Gdje piše razdoblje?">?</button></div>
@@ -221,9 +247,10 @@
 
           <div class="isjecak" id="p-razd" hidden><figure><img src="/slike/isjecak-razdoblje-hepi.png" width="900" height="208" loading="lazy" alt="Isječak računa Hepi s crveno označenim razdobljem obračuna"><figcaption>HEP Opskrba (Hepi), poleđina</figcaption></figure><figure><img src="/slike/isjecak-razdoblje-elektra.png" width="900" height="204" loading="lazy" alt="Isječak računa HEP Elektre s crveno označenim stupcima Datum od i Datum do"><figcaption>HEP Elektra: prvi „Datum od” i zadnji „Datum do”</figcaption></figure><p class="polje-pomoc">Izmišljeni podaci. Izgled računa ovisi o opskrbljivaču i godini.</p></div>
 
-          <label class="privola" for="g-stvarno">
+          </div>
+          <label class="privola" for="g-stvarno" id="g-stvarno-skup">
             <input type="checkbox" id="g-stvarno">
-            <span>Želim račun prema stvarnoj potrošnji i dostavljam očitanje brojila</span>
+            <span id="g-stvarno-tekst">Želim račun prema stvarnoj potrošnji i dostavljam očitanje brojila</span>
           </label>
           <div id="g-ocitanje" class="ocitanje" hidden>
             <p class="polje-pomoc">Upišite samo cijele brojeve u kWh. Na digitalnom brojilu pričekajte da se pojavi šifra registra (<a href="/dostava-ocitanja/" class="ref">Dostava očitanja</a>).</p>
@@ -260,16 +287,22 @@
         <div class="generator-izlaz">
           <div id="g-rok" class="rok-status" aria-live="polite"></div>
           <div id="g-nedostaje" class="poruka-upozorenje" aria-live="polite" hidden></div>
-          <h2 class="nv3">Vaš prigovor</h2>
+          <h2 id="g-izlaz-naslov" class="nv3">Vaš prigovor</h2>
           <pre id="g-izlaz" class="predlozak" aria-live="polite"></pre>
           <div class="kutija upozorenje kutija-mala">
             <h3 class="nv4"><svg class="ikona" aria-hidden="true"><use href="#i-warn"/></svg> Prije slanja provjerite tekst</h3>
-            <ul>
+            <ul class="samo-racun">
               <li>Usporedite broj računa, datum, OMM i razdoblje s računom.</li>
               <li>Provjerite primatelja i je li prigovor u roku od 20 dana od izdavanja računa <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 127. st. 1.</li>
               <li><strong>Nesporni dio računa morate platiti do dospijeća</strong> <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 127. st. 4. Prigovor se odnosi samo na sporni dio.</li>
               <li>Pošaljite prigovor pisanim putem i sačuvajte kopiju te dokaz o slanju.</li>
-              <li>Priložite dokaze: račun, fotografiju brojila i, ako je brojilo zamijenjeno, potvrdu o zamjeni.</li>
+              <li>Priložite dokaze: račun, fotografiju brojila i, ako je brojilo zamijenjeno i imate je, potvrdu o zamjeni.</li>
+            </ul>
+            <ul class="samo-ods" hidden>
+              <li>Usporedite OMM s računom.</li>
+              <li><strong>Zahtjev nije prigovor na račun.</strong> Ako je račun pogrešan, podnesite i prigovor u roku od 20 dana od izdavanja <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 127. st. 1.</li>
+              <li>Pošaljite zahtjev pisanim putem i sačuvajte kopiju te dokaz o slanju.</li>
+              <li>Priložite fotografiju brojila ako je imate.</li>
             </ul>
           </div>
           <div class="generator-gumbi">
@@ -284,9 +317,10 @@
           <p id="g-slanje-info" class="slanje-info" role="status" hidden></p>
           <span id="g-kopirano" class="kopirano" role="status" aria-live="polite"></span>
           <details class="racun-detalji">
-            <summary>Nakon slanja: podsjetnik na rok za odluku</summary>
-            <p>Odluka mora stići u roku od 15 dana od primitka urednog prigovora <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 127. st. 5.</p>
-            <label for="g-primljeno">Kad je prigovor zaprimljen?</label>
+            <summary>Nakon slanja: podsjetnik na rok za odgovor</summary>
+            <p class="samo-ods" hidden>Standard za odgovor na pisani upit ili prigovor je 15 dana od primitka <a class="iz" href="/izvori/#iz93">[93]</a>, čl. 13. i Prilog 1.</p>
+            <p class="samo-racun">Odluka mora stići u roku od 15 dana od primitka urednog prigovora <a class="iz" href="/izvori/#iz1">[1]</a>, čl. 127. st. 5.</p>
+            <label for="g-primljeno">Kad je dopis zaprimljen?</label>
             <input type="date" id="g-primljeno">
             <p class="polje-pomoc" id="g-rok-odluke" aria-live="polite"></p>
             <button type="button" class="gumb gumb-sekundarni" id="g-kalendar"><svg class="ikona" aria-hidden="true"><use href="#i-cal"/></svg> Dodaj u kalendar</button>
@@ -308,8 +342,8 @@
 </footer>
 
 <div id="ispis" class="samo-ispis"></div>
-<script src="/trazilica.js?v=848b0fc2"></script><script src="/script.js?v=b5615dea"></script>
-<script src="/prigovor.js?v=665d5b40"></script>
+<script src="/trazilica.js?v=848b0fc2"></script><script src="/script.js?v=317255b3"></script>
+<script src="/prigovor.js?v=6aaa0d0d"></script>
 <script src="/brojac.js?v=4d1e87c7" defer></script>
 </body>
 </html>
