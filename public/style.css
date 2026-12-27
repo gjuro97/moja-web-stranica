@@ -795,8 +795,6 @@ a.tri-korak-link::after { content:""; position:absolute; inset:0; border-radius:
   #kartice-osnovne > .kartica, .kartice.kartice-alati > .kartica, .tri-korak { min-height:10.4rem; padding:1.2rem; }
   :is(#kartice-osnovne, .kartice.kartice-alati) > .kartica::after, .tri-korak::after { top:1.9rem; right:1.2rem; transform:none; }
   .tri-korak { align-items:flex-start; } a.tri-korak-link { align-items:flex-start; }
-  .stupci { display:grid; grid-template-columns:repeat(3, 1fr); gap:.75rem; }
-  .stupci .kartice.kartice-alati { grid-template-columns:1fr; }
 }
 .hero-povjerenje { margin:0; font-size:.95rem; color:#b9cde0; }
 .hero-povjerenje a { color:#fff; }
@@ -1118,8 +1116,6 @@ html[data-tema="tamna"] .gumb-obrub, html[data-tema="tamna"] .gumb-obrub:hover {
 .skupina[hidden], .samo-racun[hidden], .samo-ods[hidden], #g-stvarno-skup[hidden] { display:none !important; }
 
 /* v92: stupci na početnoj, klikabilni rokovi, tablica Kome se obratiti */
-@media (max-width:899px) { .stupci > div + div { margin-top:1.8rem; } }
-.stupci > div { scroll-margin-top:5rem; }
 a.rok-veza { color:inherit; text-decoration:none; }
 a.rok-veza:hover, a.rok-veza:focus-visible { border-color:var(--plava); }
 a.rok-veza .rok-opis { text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
@@ -1133,3 +1129,7 @@ a.rok-veza .rok-opis { text-decoration:underline; text-underline-offset:3px; tex
 @media (min-width:900px) and (max-width:1479px) { .logo-podnaslov { display:none; } }
 .sastav-traka { display:flex; gap:2px; border-radius:8px; overflow:hidden; margin-bottom:.6rem; }
 .sastav-traka span { flex-basis:0; text-align:center; font-weight:700; font-size:.95rem; padding:.55rem 0; white-space:nowrap; }
+/* v94: Alati, Razumijte račun i Savjeti kao tri odvojene cjeline */
+.blok-grupa { padding-top:2.2rem; padding-bottom:2.4rem; }
+.blok-grupa.blok-elektrane { padding-bottom:2.4rem; }
+.tri-koraka-blok { padding-bottom:2.4rem; }

@@ -198,21 +198,21 @@ const rezultati = '<div class="kartice" id="rezultati" hidden>' + sveStavke.map(
   '<span class="ikona-krug">' + ikonaSvg(t.ikona) + '</span><span class="kartica-tekst"><strong>' + t.kratko + '</strong><span>' + t.sazetak + '</span></span></a>').join('') + '</div>';
 
 // Blok "Sunčane elektrane" na početnoj (zasebna cjelina, ispod problema)
-const elektraneBlok = '<section id="suncane-elektrane" class="blok blok-elektrane"><div class="omot"><h2>' + ikonaSvg('i-sun') + ' Imate sunčanu elektranu?</h2>' +
+const elektraneBlok = '<section id="suncane-elektrane" class="blok blok-bijeli blok-grupa blok-elektrane"><div class="omot"><h2>' + ikonaSvg('i-sun') + ' Imate sunčanu elektranu?</h2>' +
   '<p class="podnaslov">Račun kućanstva s elektranom obračunava se po posebnim pravilima. Krenite od prve teme: koji se obračun primjenjuje na vas.</p>' +
   '<div class="kartice kartice-alati">' + cfg.elektrane.map((t) =>
     '<a class="kartica" href="' + putanja(t.slug) + '"><span class="ikona-krug">' + ikonaSvg(t.ikona) + '</span><span class="kartica-tekst"><strong>' + t.kratko + '</strong><span>' + t.sazetak + '</span></span></a>').join('') +
   '<a class="kartica" href="/informativni-izracun/#elektrana"><span class="ikona-krug">' + ikonaSvg('i-chart') + '</span><span class="kartica-tekst"><strong>Izračun za elektranu</strong><span>Koliki će biti račun.</span></span></a>' +
   '</div></div></section>';
 
-// Blok s alatima, razumijevanjem računa i savjetima na početnoj (tri stupca, isti nazivi kao u izborniku)
+// Blok s alatima, razumijevanjem računa i savjetima na početnoj (tri zasebne cjeline, isti nazivi kao u izborniku)
 function sidroGrupe(n) { return 'grupa-' + n.toLowerCase().replace(/č/g, 'c').replace(/ /g, '-'); }
-const alatiBlok = '<section id="alati-i-savjeti" class="blok" aria-label="Alati, razumijevanje računa i savjeti"><div class="omot stupci">' + cfg.pocetna_blok.map((g) =>
-  '<div id="' + sidroGrupe(g.naslov) + '"><h2>' + g.naslov + '</h2><div class="kartice kartice-alati">' + g.kartice.map(([slug, naslov, opis, klasa, sidro, ikona]) => {
+const alatiBlok = cfg.pocetna_blok.map((g, i) =>
+  '<section id="' + sidroGrupe(g.naslov) + '" class="blok blok-grupa' + (i % 2 ? ' blok-bijeli' : '') + '"><div class="omot"><h2>' + g.naslov + '</h2><p class="podnaslov">' + g.opis + '</p><div class="kartice kartice-alati">' + g.kartice.map(([slug, naslov, opis, klasa, sidro, ikona]) => {
     const t = sveStavke.find((x) => x.slug === slug) || {};
     return '<a class="kartica' + (klasa ? ' ' + klasa : '') + '" href="' + putanja(slug) + (sidro || '') + '"><span class="ikona-krug">' + ikonaSvg(ikona || t.ikona) +
       '</span><span class="kartica-tekst"><strong>' + naslov + '</strong><span>' + opis + '</span></span></a>';
-  }).join('') + '</div></div>').join('') + '</div></section>';
+  }).join('') + '</div></div></section>').join('\n');
 
 // Početna
 // Oznaka za Google: naziv stranice (prikazuje se uz adresu u rezultatima pretrage), samo na početnoj

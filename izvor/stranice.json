@@ -1429,7 +1429,8 @@
      "Usporedba tarifnih modela",
      "Bijeli ili plavi model?"
     ]
-   ]
+   ],
+   "opis": "Napišite dopis ili izračunajte svoj račun."
   },
   {
    "naslov": "Razumijte račun",
@@ -1452,7 +1453,8 @@
      "",
      "i-euro"
     ]
-   ]
+   ],
+   "opis": "Što plaćate i zašto baš toliko."
   },
   {
    "naslov": "Savjeti",
@@ -1475,7 +1477,8 @@
      "Selidba, kupnja i najam",
      "Prijenos računa i stari dug."
     ]
-   ]
+   ],
+   "opis": "Manji račun, novi opskrbljivač i selidba."
   }
  ]
 }
