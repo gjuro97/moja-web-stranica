@@ -281,7 +281,7 @@
       pilule('c-skup', [['nova', 'Novi obračun (zahtjev od 1. 1. 2026.)'], ['prijelazna', 'Netiranje (skupina 1 ili 2)']], 'nova') +
       '<div id="c-vrsta-okvir"><span class="polje-oznaka">Vrsta kupca (piše u ugovoru o opskrbi)</span>' +
       pilule('c-vrsta', [['so', 'Samoopskrba (kSO)'], ['vp', 'Vlastita proizvodnja (0,9)']], 'so') +
-      '<div class="mreza-polja dva" id="c-kso-okvir">' + polje('c-kso', 'Faktor kSO (od 0 do 1)', 'text', '1', 'inputmode="decimal" maxlength="5"') + '</div></div>' +
+      '<p class="bilj" id="c-kso-okvir">Za kućanstva faktor kSO iznosi 1, prema poticajnom okviru HERA-e <a class="iz" href="/izvori/#iz35">[35]</a>.</p></div>' +
       '<p class="bilj">Ne znate skupinu? <a href="/elektrana-koji-obracun/#brzo">Brzo prepoznajte svoju skupinu</a>. Netiranje (obračun razlike po tarifi) imaju skupine 1 i 2.</p>' +
       '<span class="polje-oznaka">Tarifni model</span>' + pilule('c-mod', [['plavi', 'Plavi (jedna tarifa)'], ['bijeli', 'Bijeli (viša/niža)']], 'bijeli') +
       '<h3>2. Energija u mjesecu (kWh, s računa ili brojila)</h3>' +
@@ -307,6 +307,14 @@
     el('c-gumb').addEventListener('click', izracunajElektranu);
     osvjeziElektranu();
   }
+  // Prag se u ovoj kartici ne obračunava (unosi se samo jedan mjesec), pa se uvijek navodi.
+  function napomenaPraga(kwh) {
+    var sest = kwh * 6, izvor = ' <a class="iz" href="/izvori/#iz12">[12]</a>';
+    if (sest > CIJENE.PRAG) {
+      return poruka('upozorenje', '<strong>Prag od 3.000 kWh nije uračunat.</strong> Uz ' + broj(kwh) + ' kWh svaki mjesec u šest biste mjeseci došli do ' + broj(sest) + ' kWh. Za potrošnju iznad praga energija je 35 % skuplja' + izvor + ', pa bi ukupni trošak bio veći.');
+    }
+    return '<p class="bilj">Prag od 3.000 kWh u šest mjeseci nije uračunat. Za potrošnju iznad njega energija je 35 % skuplja' + izvor + '.</p>';
+  }
   function izracunajElektranu() {
     var C = CIJENE, greske = [];
     var skup = document.querySelector('input[name="c-skup"]:checked').value, vrsta = document.querySelector('input[name="c-vrsta"]:checked').value;
@@ -314,11 +322,7 @@
     var pv = cijeliBroj('c-pv', bijeli ? 'Preuzeto u višoj tarifi' : 'Preuzeto', greske), pn = bijeli ? cijeliBroj('c-pn', 'Preuzeto u nižoj tarifi', greske) : 0;
     var iv = cijeliBroj('c-iv', bijeli ? 'Predano u višoj tarifi' : 'Predano', greske), inn = bijeli ? cijeliBroj('c-in', 'Predano u nižoj tarifi', greske) : 0;
     var opsk = parseDec(el('c-opsk').value); if (!isFinite(opsk) || opsk < 0 || opsk > 20) { greske.push('Opskrbna naknada: upišite mjesečni iznos u eurima bez PDV-a, između 0 i 20, npr. 0,982.'); }
-    var f = 0.9;
-    if (skup === 'nova' && vrsta === 'so') {
-      f = parseDec(el('c-kso').value);
-      if (!isFinite(f) || f < 0 || f > 1) { greske.push('Faktor kSO: upišite broj od 0 do 1, npr. 1 ili 0,9. Zakon propisuje da ne može biti veći od 1.'); }
-    }
+    var f = vrsta === 'so' ? 1 : 0.9;   // kSO = 1 za kućanstva: HERA, Poticajni okvir (16. 7. 2026.)
     if (greske.length) { el('c-rez').innerHTML = poruka('greska', greske.map(esc).join('<br>')); return; }
     var h = upozorenjaCijena(null) + '<div class="ploca"><h3>Rezultat</h3>', ukupnoPlatiti;
     if (skup === 'nova') {
@@ -329,12 +333,13 @@
       var ci = epi < eii ? f * pkc * epi / eii : f * pkc;
       var umanj = r2(ci * eii);
       ukupnoPlatiti = r2(Math.max(rez.ukupno - umanj, 0));
-      h += '<div class="racun-ukupno"><span>Za platiti nakon umanjenja</span><strong>' + eur(ukupnoPlatiti) + '\u00a0€</strong></div>' +
+      h += '<div class="racun-ukupno"><span>Procjena: za platiti nakon umanjenja</span><strong>' + eur(ukupnoPlatiti) + '\u00a0€</strong></div>' +
         '<table class="tab-bez"><tbody>' +
-        '<tr><td>Račun za svu preuzetu energiju (' + broj(epi) + ' kWh), s PDV-om</td><td class="d">' + eur(rez.ukupno) + '\u00a0€</td></tr>' +
+        '<tr><td>Račun za svu preuzetu energiju (' + broj(epi) + ' kWh), s PDV-om<small class="formula">' + eur(rez.bez) + ' € + PDV ' + eur(rez.pdv) + ' €</small></td><td class="d">' + eur(rez.ukupno) + '\u00a0€</td></tr>' +
         '<tr><td>Umanjenje za predanu energiju (' + broj(eii) + ' kWh) <a class="iz" href="/izvori/#iz32">[32]</a>' +
         '<small class="formula">PKC = ' + fmt(en, 4) + ' € / ' + broj(epi) + ' kWh = ' + f6(pkc) + ' €/kWh; cijena predanog kWh = ' + fmt(f, 2) + ' × PKC' + (epi < eii ? ' × ' + broj(epi) + ' / ' + broj(eii) : '') + ' = ' + f6(ci) + ' €/kWh; ' + broj(eii) + ' kWh × ' + f6(ci) + '</small></td><td class="d">−' + eur(umanj) + '\u00a0€</td></tr>' +
-        '<tr class="uk"><td>Za platiti</td><td class="d">' + eur(ukupnoPlatiti) + '\u00a0€</td></tr></tbody></table>' +
+        '<tr class="uk"><td>Za platiti (procjena)</td><td class="d">' + eur(ukupnoPlatiti) + '\u00a0€</td></tr></tbody></table>' +
+        '<p class="bilj">Umanjenje oduzimamo od iznosa s PDV-om. Na računu nove skupine to još nismo provjerili, pa je iznos procjena.</p>' + napomenaPraga(epi) +
         (epi < eii ? poruka('upozorenje', 'Predali ste više nego što ste preuzeli, pa je cijena predanog kWh umanjena omjerom preuzeto / predano. Umanjenje zato iznosi najviše ' + fmt(f, 2) + ' × vrijednost preuzete energije.') : '') +
         '<h3>Račun prije umanjenja</h3>' + tablicaRacuna(rez, 'Prije umanjenja');
     } else {
@@ -354,7 +359,7 @@
           '</small></td><td class="d">−' + eur(otk) + '\u00a0€</td></tr>' : '') +
         '<tr class="uk"><td>' + (ukupnoPlatiti < 0 ? 'Preplata' : 'Za platiti') + '</td><td class="d">' + eur(Math.abs(ukupnoPlatiti)) + '\u00a0€</td></tr></tbody></table>' +
         (ukupnoPlatiti < 0 ? poruka('upozorenje', 'Vrijednost viška veća je od računa. HEP Opskrba u svojim uvjetima navodi da ostatak prenosi na buduća obračunska razdoblja <a class="iz" href="/izvori/#iz38">[38]</a>; kod drugog opskrbljivača provjerite njegove uvjete.') : '') +
-        '<h3>Račun za razliku</h3>' + tablicaRacuna(rez2, 'Prije otkupa viška');
+        napomenaPraga(Math.max(nv, 0) + Math.max(nn, 0)) + '<h3>Račun za razliku</h3>' + tablicaRacuna(rez2, 'Prije otkupa viška');
     }
     h += '<p class="bilj">Informativni izračun za jedan mjesec, po cijenama koje vrijede od ' + CIJENE_OD + ' do ' + CIJENE_DO + ' Pretpostavke (cijena za otkup, PDV i umanjenje, prag) opisane su ispod alata u okviru „Kartica Sunčana elektrana: kako računa”. <a href="/vrijednost-predane-energije/">Kako se vrednuje predana energija</a></p></div>';
     el('c-rez').innerHTML = h;

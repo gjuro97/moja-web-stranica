@@ -207,7 +207,7 @@ const rezultati = '<div class="kartice" id="rezultati" hidden>' + sveStavke.map(
 
 // Naslovnica: račun sa stavkama koje se otvaraju (details, radi i bez skripte), problemi i područja
 const crtez = (c) => '<svg class="n-crtez" viewBox="0 0 64 64" aria-hidden="true">' + c + '</svg>';
-const racunBlok = (ime) => '<div class="n-racun"><div class="n-racun-vrh"><span class="n-racun-znak"><svg viewBox="84 28 32 38" aria-hidden="true"><path d="M103.5 31 87.5 50.5h10.500L95.5 63.500 112.500 43.500h-10.500z" fill="#FFC93C"/></svg></span><h2>Od čega se sastoji račun?<small>Dodirnite stavku</small></h2></div>' +
+const racunBlok = (ime) => '<div class="n-racun"><div class="n-racun-vrh"><span class="n-racun-znak"><svg viewBox="84 28 32 38" aria-hidden="true"><path d="M103.5 31 87.5 50.5h10.500L95.5 63.500 112.500 43.500h-10.500z" fill="#FFC93C"/></svg></span><h2>Od čega se sastoji račun?<small>Odaberite stavku</small></h2></div>' +
   cfg.racun_stavke.map(([ik, naziv, opis, veza, tekst], i) => '<details name="' + ime + '"' + (i === 1 ? ' open' : '') + '><summary><span class="n-lupa">' + ikonaSvg(ik) + '</span><span class="n-stavka">' + naziv + '</span><i aria-hidden="true"></i></summary>' +
     '<div class="n-objasnjenje"><p>' + opis + '</p><a href="' + veza + '">' + tekst + ' →</a></div></details>').join('') + '<p class="n-racun-dno"><a href="/procijenjena-potrosnja/">Provjerite i očitanje</a>: je li stanje očitano ili procijenjeno?</p></div>';
 const malaKartica = (href, naslov, opis, ik, klasa) => '<a class="n-kartica' + (klasa ? ' ' + klasa : '') + '" href="' + href + '"><span class="n-ik">' + ikonaSvg(ik) + '</span><span class="n-kartica-tekst"><strong>' + naslov + '</strong><small>' + opis.replace(/\.$/, '') + '</small></span></a>';

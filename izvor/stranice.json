@@ -644,6 +644,18 @@
   {
    "iso": "2026-12-28",
    "datum": "28. 12. 2026.",
+   "stranica": "informativni-izracun",
+   "stranice": [
+    "informativni-izracun",
+    "vrijednost-predane-energije",
+    "kako-nastaje-racun",
+    "pametno-brojilo"
+   ],
+   "tekst": "Kalkulator za sunčanu elektranu: upozorenje o pragu od 3.000 kWh, kSO = 1 za kućanstva i oznaka procjene. Dodano zašto 1 kWh na računu stoji više od cijene energije."
+  },
+  {
+   "iso": "2026-12-28",
+   "datum": "28. 12. 2026.",
    "stranica": "sastavi-prigovor",
    "stranice": [
     "sastavi-prigovor",
@@ -1733,7 +1745,7 @@
   [
    "i-bolt",
    "Energija",
-   "Struja koju ste potrošili. Cijenu za kućanstva određuje Vlada uredbom.",
+   "Struja koju ste preuzeli iz mreže. Cijenu za kućanstva određuje uredba, a ostale stavke obračunavaju se zasebno.",
    "/cijene-struje/",
    "Pregled cijena"
   ],

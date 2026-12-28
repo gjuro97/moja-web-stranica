@@ -19,6 +19,15 @@
 <p class="bilj">Udjeli su zaokruženi, pa zbroj ne mora biti točno 100 %. Opskrbna naknada je s primjera računa HEP Opskrbe; kod drugih opskrbljivača može biti drukčija. Solidarna naknada nije prikazana jer je poništava jednak popust <a class="iz" href="/izvori/#iz14">[14]</a>. Iznosi u eurima: <a href="/koliko-kosta-100-kwh/">Koliko košta 100 kWh struje</a>.</p>
 <div class="kutija savjet"><h4><svg class="ikona" aria-hidden="true"><use href="#i-bulb"/></svg> Zašto račun ne raste jednako kao cijena?</h4><p>Energija je samo dio računa. Kad bi u ovom primjeru poskupjela 10 %, račun bi porastao {{=10*racun('plavi',100,0,1,1).energija*(1+PDV)/racun('plavi',100,0,1,1).uk|1}} % <span class="oznaka-nase">naš izračun</span>. Kako su se cijene mijenjale: <a href="/cijene-struje/">Pregled cijena struje</a>.</p></div>
 
+<h2>Zašto 1 kWh na računu stoji više od cijene energije?</h2>
+<p>Cijena energije u plavom modelu je {{=EN.JT|4}} €/kWh bez PDV-a <a class="iz" href="/izvori/#iz12">[12]</a>. Na računu joj se dodaju mrežarina, naknade i PDV. Mjerna usluga i opskrbna naknada plaćaju se svaki mjesec jednako, bez obzira na potrošnju, pa je uz malu potrošnju prosječna cijena po kWh viša.</p>
+<table class="tab-rez kartice-mob"><thead><tr><th>Potrošnja u mjesecu</th><th class="d">Račun</th><th class="d">Prosjek po kWh</th><th class="d">Udio fiksnih naknada</th></tr></thead><tbody>
+<tr><td><strong>50 kWh</strong></td><td class="d" data-oznaka="Račun">{{=racun('plavi',50,0,1,1).uk|2}} €</td><td class="d" data-oznaka="Prosjek po kWh">{{=racun('plavi',50,0,1,1).uk/50|3}} €</td><td class="d" data-oznaka="Udio fiksnih naknada">{{=100*(MJ+OPSK)*(1+PDV)/racun('plavi',50,0,1,1).uk|0}} %</td></tr>
+<tr><td><strong>100 kWh</strong></td><td class="d" data-oznaka="Račun">{{=racun('plavi',100,0,1,1).uk|2}} €</td><td class="d" data-oznaka="Prosjek po kWh">{{=racun('plavi',100,0,1,1).uk/100|3}} €</td><td class="d" data-oznaka="Udio fiksnih naknada">{{=100*(MJ+OPSK)*(1+PDV)/racun('plavi',100,0,1,1).uk|0}} %</td></tr>
+<tr><td><strong>300 kWh</strong></td><td class="d" data-oznaka="Račun">{{=racun('plavi',300,0,1,1).uk|2}} €</td><td class="d" data-oznaka="Prosjek po kWh">{{=racun('plavi',300,0,1,1).uk/300|3}} €</td><td class="d" data-oznaka="Udio fiksnih naknada">{{=100*(MJ+OPSK)*(1+PDV)/racun('plavi',300,0,1,1).uk|0}} %</td></tr>
+</tbody></table>
+<p class="bilj">Naš izračun, plavi model, s PDV-om, uz opskrbnu naknadu s primjera računa HEP Opskrbe.</p>
+
 <h2>Tko je tko</h2>
 <table class="tab-rez kartice-mob"><thead><tr><th>Uloga</th><th>Što radi</th><th>Primjer</th></tr></thead><tbody>
 <tr><td>Opskrbljivač</td><td data-oznaka="Što radi">Prodaje energiju i izdaje jedinstveni račun, koji sadrži trošak opskrbe, naknadu za korištenje mreže i ostale naknade <a class="iz" href="/izvori/#iz6">[6]</a>.</td><td data-oznaka="Primjer">HEP Elektra (univerzalna usluga za kućanstva), HEP Opskrba (tržišna opskrba), drugi opskrbljivači</td></tr>
