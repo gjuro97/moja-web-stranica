@@ -58,7 +58,8 @@
      "p": "Što je nesporni dio",
      "d": "Dio računa s kojim se slažete. Platite ga do dospijeća i kad ste podnijeli prigovor; prigovor se odnosi samo na sporni dio. [1], čl. 127. st. 4."
     }
-   ]
+   ],
+   "provjera": "28. 12. 2026."
   },
   {
    "slug": "velika-doplata",
@@ -66,8 +67,9 @@
    "kratko": "Neočekivana doplata",
    "naslov": "Velika doplata za struju: što kažu propisi o naknadnom obračunu",
    "title": "Velika doplata za struju: što kažu propisi",
-   "opis": "Stigla je velika doplata za struju? Tri najčešća razloga, kako se određuje količina pri ponovnom obračunu, rokovi i što napraviti.",
+   "opis": "Stigla je velika doplata za struju? Mogući razlozi, kako se određuje količina pri ponovnom obračunu, rokovi i što napraviti.",
    "srodno": [
+    "mjesecne-akontacije",
     "naglo-povecanje-racuna",
     "podnosenje-prigovora",
     "tumacenje-racuna"
@@ -81,7 +83,7 @@
     },
     {
      "k": "Utvrdite razlog doplate",
-     "p": "Tri najčešća razloga",
+     "p": "Mogući razlozi",
      "d": "Obračun razlike nakon razdoblja [4]; ponovni obračun zbog pogreške u mjernim podacima [1], čl. 85.; potrošnja iznad praga od 3.000 kWh u šest mjeseci [12]."
     },
     {
@@ -103,7 +105,8 @@
      "p": "Što je nesporni dio",
      "d": "Dio računa s kojim se slažete. Platite ga do dospijeća i kad ste podnijeli prigovor; prigovor se odnosi samo na sporni dio. [1], čl. 127. st. 4."
     }
-   ]
+   ],
+   "provjera": "28. 12. 2026."
   },
   {
    "slug": "procijenjena-potrosnja",
@@ -113,10 +116,10 @@
    "title": "Račun za struju po procjeni: kada je dopušten",
    "opis": "Računi za struju stižu po procjeni? Kad operator smije procijeniti potrošnju, što možete učiniti i kako dostaviti očitanje.",
    "srodno": [
+    "mjesecne-akontacije",
     "dostava-ocitanja",
     "tumacenje-racuna",
-    "podnosenje-prigovora",
-    "pametno-brojilo"
+    "podnosenje-prigovora"
    ],
    "sazetak": "Brojilo nitko nije očitao.",
    "odmah": [
@@ -148,6 +151,11 @@
       "Napiši prigovor"
      ]
     }
+   ],
+   "provjera": "27. 12. 2026.",
+   "upozorenje": [
+    "Stižu vam računi po procjeni? Ne čekajte zamjenu brojila.",
+    "Ako je procjena bila preniska, razlika se naplaćuje kad se utvrdi stvarno stanje. Dostavite očitanje odmah, a na račun koji nije točan prigovorite u roku od 20 dana od izdavanja [1], čl. 127. st. 1."
    ]
   },
   {
@@ -193,7 +201,8 @@
       "Napiši prigovor"
      ]
     }
-   ]
+   ],
+   "provjera": "27. 12. 2026."
   },
   {
    "slug": "zamjena-brojila",
@@ -238,7 +247,8 @@
       "Napiši prigovor"
      ]
     }
-   ]
+   ],
+   "provjera": "27. 12. 2026."
   },
   {
    "slug": "dostava-ocitanja",
@@ -275,7 +285,8 @@
      "p": "Zašto čuvati dokaz o očitanju",
      "d": "Ako račun ipak stigne po procjeni, dokaz prilažete prigovoru."
     }
-   ]
+   ],
+   "provjera": "28. 12. 2026."
   },
   {
    "slug": "podnosenje-prigovora",
@@ -325,7 +336,8 @@
       "Prigovor je odbijen: što sada"
      ]
     }
-   ]
+   ],
+   "provjera": "27. 12. 2026."
   },
   {
    "slug": "prigovor-je-odbijen",
@@ -629,6 +641,38 @@
   }
  ],
  "dnevnik": [
+  {
+   "iso": "2026-12-28",
+   "datum": "28. 12. 2026.",
+   "stranica": "",
+   "stranice": [
+    "",
+    "racun-i-cijene",
+    "alati",
+    "savjeti",
+    "suncane-elektrane"
+   ],
+   "tekst": "Nova naslovnica s tražilicom i računom na kojem se otvaraju stavke; nove stranice područja: Račun i cijene, Alati, Savjeti i Sunčane elektrane."
+  },
+  {
+   "iso": "2026-12-28",
+   "datum": "28. 12. 2026.",
+   "stranica": "mjesecne-akontacije",
+   "stranice": [
+    "",
+    "mjesecne-akontacije",
+    "placamo-li-skupo-struju",
+    "kako-nastaje-racun",
+    "dostava-ocitanja",
+    "velika-doplata",
+    "elektrana-pogreske-na-racunu",
+    "procijenjena-potrosnja",
+    "zamjena-brojila",
+    "o-autoru",
+    "kontakt"
+   ],
+   "tekst": "Nova tema „Mjesečne akontacije”; skraćena tema „Plaćamo li skupo struju?”, a „Kako nastaje račun?” sada prikazuje udjele umjesto iznosa. Upozorenje uz račune po procjeni, dopunjen opis autora i rok odgovora na upite."
+  },
   {
    "iso": "2026-12-27",
    "datum": "27. 12. 2026.",
@@ -1200,15 +1244,59 @@
    "kratko": "Kako nastaje račun?",
    "naslov": "Kako nastaje račun za struju i tko određuje cijenu?",
    "title": "Kako nastaje račun za struju i tko određuje cijenu?",
-   "opis": "Od brojila do računa: koliko plaćate energiju, mrežu, naknade i PDV, tko određuje koju cijenu i kome ide novac. Primjer za 100 kWh.",
+   "opis": "Od brojila do računa: tko određuje cijenu energije, mreže i naknada, koliki je udio svake i kome ide novac.",
    "sazetak": "Tko određuje cijenu i kome ide.",
    "srodno": [
+    "mjesecne-akontacije",
     "tumacenje-racuna",
     "koliko-kosta-100-kwh",
-    "cijene-struje",
-    "provjera-racuna"
+    "cijene-struje"
    ],
    "provjera": "27. 12. 2026."
+  },
+  {
+   "slug": "mjesecne-akontacije",
+   "ikona": "i-cal",
+   "kratko": "Mjesečne akontacije",
+   "naslov": "Mjesečne akontacije za struju: kako nastaju i kako ih promijeniti",
+   "title": "Mjesečne akontacije za struju: kako ih promijeniti",
+   "opis": "Akontacije za struju su previsoke ili preniske? Kako se određuju, kako zatražiti promjenu iznosa, što je s preplatom i kako plaćati stvarnu potrošnju.",
+   "sazetak": "Previsoke ili preniske rate.",
+   "srodno": [
+    "velika-doplata",
+    "procijenjena-potrosnja",
+    "dostava-ocitanja",
+    "kako-nastaje-racun"
+   ],
+   "provjera": "28. 12. 2026.",
+   "odmah": [
+    {
+     "k": "Provjerite plaćate li akontacije",
+     "p": "Tko ih ima",
+     "d": "Kućanstva s polugodišnjim obračunom: priključna snaga do uključivo 22 kW i brojilo bez daljinskog očitanja. [1], čl. 55. st. 3. Kod mjesečnog obračuna svaki je mjesec račun."
+    },
+    {
+     "k": "Na zadnjem obračunu pronađite rok za promjenu",
+     "p": "Dva roka",
+     "d": "Polugodišnji račun mora sadržavati iznose akontacija i rok za promjenu predviđene potrošnje. [1], čl. 130. st. 5. Za osporavanje samih iznosa portal gov.hr navodi 15 dana od izdavanja, pisano opskrbljivaču. [3]"
+    },
+    {
+     "k": "Očitajte brojilo i usporedite s predviđenim kWh",
+     "p": "Što usporediti",
+     "d": "Oduzmite stanje sa zadnjeg obračuna od današnjeg i usporedite s predviđenim kWh za iste mjesece. Predviđene mjesečne količine su na računu. [1], čl. 130. st. 5.",
+     "l": [
+      "/dostava-ocitanja/",
+      "Kako očitati brojilo"
+     ]
+    },
+    {
+     "k": "Zatražite promjenu preko opskrbljivača",
+     "l": [
+      "/mjesecne-akontacije/#promjena",
+      "Što upisati u zahtjev"
+     ]
+    }
+   ]
   },
   {
    "slug": "tumacenje-racuna",
@@ -1249,7 +1337,8 @@
       "Koliko košta 100 kWh"
      ]
     }
-   ]
+   ],
+   "provjera": "28. 12. 2026."
   },
   {
    "slug": "provjera-racuna",
@@ -1318,6 +1407,7 @@
    "opis": "Koliko kućanstva plaćaju struju u Hrvatskoj u odnosu na susjede i prosjek EU-a te kako su se cijene mijenjale od 2019. (Eurostat).",
    "sazetak": "Cijene struje kroz godine i u usporedbi s EU-om.",
    "srodno": [
+    "placamo-li-skupo-struju",
     "kako-smanjiti-racun",
     "bijeli-ili-plavi-model",
     "tumacenje-racuna"
@@ -1330,7 +1420,7 @@
    "naslov": "Plaćamo li skupo struju?",
    "title": "Plaćamo li skupo struju? Cijene prije i danas",
    "opis": "Usporedba cijene struje za kućanstva prije poskupljenja 2022. i danas, udio računa u plaći, kalkulator računa po starim cijenama i ilustrativna uplatnica.",
-   "sazetak": "Usporedite račun prije poskupljenja i danas, uz udio u plaći.",
+   "sazetak": "Stara i današnja cijena, uz udio u plaći.",
    "skripte": [
     "/prije.js"
    ],
@@ -1407,78 +1497,217 @@
    ]
   }
  ],
- "pocetna_blok": [
+ "podrucja": [
   {
-   "naslov": "Alati",
-   "kartice": [
+   "slug": "racun-i-cijene",
+   "kratko": "Račun i cijene",
+   "grupa": "razumijte",
+   "staroSidro": "grupa-racun-i-cijene",
+   "naslov": "Račun i cijene struje",
+   "title": "Račun i cijene struje: sve teme",
+   "opis": "Kako nastaje račun za struju, što znače stavke, koliko košta struja i kako se određuju mjesečne akontacije. Sve teme na jednom mjestu.",
+   "uvod": "Što plaćate, tko određuje cijenu i kako provjeriti račun.",
+   "istaknuto": [
     [
-     "sastavi-prigovor",
+     "/kako-nastaje-racun/",
+     "Kako nastaje račun?"
+    ],
+    [
+     "/mjesecne-akontacije/",
+     "Mjesečne akontacije"
+    ],
+    [
+     "/placamo-li-skupo-struju/",
+     "Plaćamo li skupo struju?"
+    ]
+   ],
+   "crtez": "<rect x=\"14\" y=\"6\" width=\"36\" height=\"52\" rx=\"6\" fill=\"var(--ilu-1)\"/><path d=\"M22 20h20M22 29h20M22 38h11\" stroke=\"#fff\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"46\" cy=\"47\" r=\"12\" fill=\"var(--ilu-2)\"/><path d=\"M50.5 42.8a6 6 0 1 0 0 8.4M38.5 45.3h8M38.5 48.7h8\" stroke=\"#fff\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/>",
+   "dodatno": []
+  },
+  {
+   "slug": "alati",
+   "kratko": "Alati",
+   "grupa": "alati",
+   "staroSidro": "grupa-alati",
+   "naslov": "Alati za račun i prigovor",
+   "title": "Alati za račun za struju i prigovor",
+   "opis": "Napišite prigovor ili zahtjev, izračunajte račun za struju i usporedite tarifne modele. Besplatno, izravno u pregledniku.",
+   "uvod": "Napišite dopis ili izračunajte svoj račun.",
+   "istaknuto": [
+    [
+     "/sastavi-prigovor/",
+     "Napiši prigovor ili zahtjev"
+    ],
+    [
+     "/informativni-izracun/",
+     "Informativni izračun"
+    ],
+    [
+     "/bijeli-ili-plavi-model/",
+     "Usporedba tarifnih modela"
+    ]
+   ],
+   "crtez": "<rect x=\"12\" y=\"6\" width=\"40\" height=\"52\" rx=\"7\" fill=\"var(--ilu-1)\"/><rect x=\"19\" y=\"13\" width=\"26\" height=\"11\" rx=\"3\" fill=\"#fff\"/><g fill=\"#fff\" opacity=\".85\"><rect x=\"19\" y=\"30\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"28.5\" y=\"30\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"19\" y=\"41\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"28.5\" y=\"41\" width=\"7\" height=\"7\" rx=\"2\"/></g><rect x=\"38\" y=\"30\" width=\"7\" height=\"18\" rx=\"2.5\" fill=\"var(--ilu-3)\"/>",
+   "dodatno": [
+    [
+     "/sastavi-prigovor/",
      "Napiši prigovor ili zahtjev",
      "Gotov tekst za slanje.",
-     "",
-     "",
-     "i-doc"
+     "i-doc",
+     "prije"
     ],
     [
-     "informativni-izracun",
-     "Informativni izračun",
-     "Koliki će biti račun."
-    ],
-    [
-     "bijeli-ili-plavi-model",
-     "Usporedba tarifnih modela",
-     "Bijeli ili plavi model?"
-    ]
-   ],
-   "opis": "Napišite dopis ili izračunajte svoj račun."
-  },
-  {
-   "naslov": "Razumijte račun",
-   "kartice": [
-    [
-     "kako-nastaje-racun",
-     "Kako nastaje račun?",
-     "Tko određuje cijenu i kome ide."
-    ],
-    [
-     "cijene-struje",
-     "Pregled cijena",
-     "Kroz godine i prema EU-u."
-    ],
-    [
-     "placamo-li-skupo-struju",
-     "Plaćamo li skupo struju?",
-     "Stara i današnja cijena.",
-     "",
-     "",
+     "/placamo-li-skupo-struju/#prije-kalk",
+     "Račun prije poskupljenja",
+     "Usporedba s cijenama do 31. 3. 2022.",
      "i-euro"
     ]
-   ],
-   "opis": "Što plaćate i zašto baš toliko."
+   ]
   },
   {
-   "naslov": "Savjeti",
-   "kartice": [
+   "slug": "savjeti",
+   "kratko": "Savjeti",
+   "grupa": "savjeti",
+   "staroSidro": "grupa-savjeti",
+   "naslov": "Savjeti za kućanstva",
+   "title": "Savjeti za struju u kućanstvu",
+   "opis": "Kako smanjiti račun za struju, promijeniti opskrbljivača i prenijeti račun kod selidbe, kupnje ili najma stana.",
+   "uvod": "Manji račun, novi opskrbljivač i selidba.",
+   "istaknuto": [
     [
-     "kako-smanjiti-racun",
-     "Kako smanjiti račun",
-     "Provjerene mjere i savjeti."
+     "/kako-smanjiti-racun/",
+     "Kako smanjiti račun"
     ],
     [
-     "promjena-opskrbljivaca",
-     "Promjena opskrbljivača",
-     "Postupak i isplati li se.",
-     "",
-     "",
-     "i-network"
+     "/promjena-opskrbljivaca/",
+     "Promjena opskrbljivača"
     ],
     [
-     "selidba-i-promjena-vlasnika",
-     "Selidba, kupnja i najam",
-     "Prijenos računa i stari dug."
+     "/selidba-i-promjena-vlasnika/",
+     "Selidba, kupnja i najam"
     ]
    ],
-   "opis": "Manji račun, novi opskrbljivač i selidba."
+   "crtez": "<path d=\"M32 5a20 20 0 0 0-11 36.7c2 1.5 3 3.300 3 5.300h16c0-2 1-3.800 3-5.300A20 20 0 0 0 32 5z\" fill=\"var(--ilu-3)\"/><path d=\"M26 27l6 6 6-6M32 33v13\" stroke=\"#fff\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M25 52h14M28 58h8\" stroke=\"var(--ilu-1)\" stroke-width=\"4\" stroke-linecap=\"round\"/>",
+   "dodatno": []
+  },
+  {
+   "slug": "suncane-elektrane",
+   "kratko": "Sunčane elektrane",
+   "grupa": "elektrane",
+   "staroSidro": "suncane-elektrane",
+   "naslov": "Sunčane elektrane: račun i obračun",
+   "title": "Sunčane elektrane: račun i obračun",
+   "opis": "Račun kućanstva sa sunčanom elektranom: koji se obračun primjenjuje, kako se vrednuje predana energija i što provjeriti na računu.",
+   "uvod": "Račun kućanstva s elektranom obračunava se po posebnim pravilima. Krenite od prve teme.",
+   "istaknuto": [
+    [
+     "/elektrana-koji-obracun/",
+     "Koji obračun imate?"
+    ],
+    [
+     "/racun-sa-suncanom-elektranom/",
+     "Račun s elektranom"
+    ],
+    [
+     "/elektrana-pogreske-na-racunu/",
+     "Pogreške u obračunu"
+    ]
+   ],
+   "crtez": "<circle cx=\"42\" cy=\"18\" r=\"9\" fill=\"var(--ilu-3)\"/><path d=\"M42 2v3M58 18h-3M53.300 6.700l-2.200 2.200M30.700 6.700l2.200 2.200\" stroke=\"var(--ilu-3)\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M14 30h36l8 24H6z\" fill=\"var(--ilu-1)\"/><path d=\"M26 30l-4 24M38 30l4 24M10 42h44\" stroke=\"#fff\" stroke-width=\"2.4\"/>",
+   "dodatno": [
+    [
+     "/informativni-izracun/#elektrana",
+     "Izračun za elektranu",
+     "Koliki će biti račun.",
+     "i-chart"
+    ]
+   ]
   }
+ ],
+ "problemi": [
+  [
+   "iskljucenje-struje",
+   "Ne mogu platiti račun",
+   "Opomena ili isključenje",
+   "i-iskljucenje"
+  ],
+  [
+   "tumacenje-racuna",
+   "Ne razumijem svoj račun",
+   "Što znači koja stavka",
+   "i-receipt"
+  ],
+  [
+   "naglo-povecanje-racuna",
+   "Zašto je račun veći?",
+   "Iznos je naglo skočio",
+   "i-trend"
+  ],
+  [
+   "velika-doplata",
+   "Neočekivana doplata",
+   "Stigla je nakon obračuna",
+   "i-euro"
+  ],
+  [
+   "procijenjena-potrosnja",
+   "Račun po procjeni",
+   "Brojilo nitko nije očitao",
+   "i-chart"
+  ],
+  [
+   "dostava-ocitanja",
+   "Dostava stanja brojila",
+   "Kako očitati i poslati",
+   "i-clock"
+  ],
+  [
+   "neispravno-brojilo",
+   "Brojilo krivo mjeri?",
+   "Kako zatražiti provjeru",
+   "i-gauge"
+  ],
+  [
+   "zamjena-brojila",
+   "Zamjena brojila",
+   "Koju potvrdu tražiti",
+   "i-swap"
+  ],
+  [
+   "podnosenje-prigovora",
+   "Kako podnijeti prigovor",
+   "Rok, kome i kako",
+   "i-doc"
+  ]
+ ],
+ "racun_stavke": [
+  [
+   "i-bolt",
+   "Energija",
+   "Struja koju ste potrošili. Cijenu za kućanstva određuje Vlada uredbom.",
+   "/cijene-struje/",
+   "Pregled cijena"
+  ],
+  [
+   "i-network",
+   "Mreža",
+   "Prijenos i distribucija struje do vašeg brojila. Cijena je ista kod svih opskrbljivača.",
+   "/kako-nastaje-racun/",
+   "Kako nastaje račun"
+  ],
+  [
+   "i-receipt",
+   "Naknade i PDV",
+   "Naknada za obnovljive izvore, opskrbna naknada i porez.",
+   "/tumacenje-racuna/",
+   "Što znači koja stavka"
+  ],
+  [
+   "i-gauge",
+   "Očitanje brojila",
+   "Na računu piše je li potrošnja očitana ili procijenjena.",
+   "/procijenjena-potrosnja/",
+   "Račun po procjeni"
+  ]
  ]
 }

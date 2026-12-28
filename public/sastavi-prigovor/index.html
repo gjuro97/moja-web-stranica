@@ -31,7 +31,7 @@
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script src="/tema.js?v=548e6151"></script>
-  <link rel="stylesheet" href="/style.css?v=d0a2aef6">
+  <link rel="stylesheet" href="/style.css?v=4d52649a">
 </head>
 <body>
 
@@ -96,18 +96,6 @@
       </div>
     </details>
     <details class="padajuci">
-      <summary>Razumijte račun <svg class="ikona" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-      <div class="padajuci-popis">
-        <a href="/kako-nastaje-racun/">Kako nastaje račun?</a>
-        <a href="/tumacenje-racuna/">Ne razumijem svoj račun</a>
-        <a href="/provjera-racuna/">Provjera računa korak po korak</a>
-        <a href="/koliko-kosta-100-kwh/">Koliko košta 100 kWh struje</a>
-        <a href="/cijene-struje/">Pregled cijena struje</a>
-        <a href="/placamo-li-skupo-struju/">Plaćamo li skupo struju?</a>
-        <a href="/pametno-brojilo/">Pametno brojilo</a>
-      </div>
-    </details>
-    <details class="padajuci">
       <summary>Sunčane elektrane <svg class="ikona" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
       <div class="padajuci-popis">
         <a href="/elektrana-koji-obracun/">Koji obračun imate?</a>
@@ -118,12 +106,16 @@
       </div>
     </details>
     <details class="padajuci">
-      <summary>Savjeti <svg class="ikona" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <summary>Račun i cijene <svg class="ikona" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
       <div class="padajuci-popis">
-        <a href="/kako-smanjiti-racun/">Kako smanjiti račun za struju</a>
-        <a href="/promjena-opskrbljivaca/">Promjena opskrbljivača</a>
-        <a href="/selidba-i-promjena-vlasnika/">Selidba, kupnja i najam</a>
-        <a href="/europska-unija-i-trziste-struje/">EU i što dolazi</a>
+        <a href="/kako-nastaje-racun/">Kako nastaje račun?</a>
+        <a href="/mjesecne-akontacije/">Mjesečne akontacije</a>
+        <a href="/tumacenje-racuna/">Ne razumijem svoj račun</a>
+        <a href="/provjera-racuna/">Provjera računa korak po korak</a>
+        <a href="/koliko-kosta-100-kwh/">Koliko košta 100 kWh struje</a>
+        <a href="/cijene-struje/">Pregled cijena struje</a>
+        <a href="/placamo-li-skupo-struju/">Plaćamo li skupo struju?</a>
+        <a href="/pametno-brojilo/">Pametno brojilo</a>
       </div>
     </details>
     <details class="padajuci">
@@ -135,7 +127,15 @@
         <a href="/placamo-li-skupo-struju/#prije-kalk">Račun prije poskupljenja (kalkulator)</a>
       </div>
     </details>
-    <a href="/kontakt/">Kontakt</a>
+    <details class="padajuci">
+      <summary>Savjeti <svg class="ikona" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <div class="padajuci-popis">
+        <a href="/kako-smanjiti-racun/">Kako smanjiti račun za struju</a>
+        <a href="/promjena-opskrbljivaca/">Promjena opskrbljivača</a>
+        <a href="/selidba-i-promjena-vlasnika/">Selidba, kupnja i najam</a>
+        <a href="/europska-unija-i-trziste-struje/">EU i što dolazi</a>
+      </div>
+    </details>
     <button type="button" class="tema-gumb" id="tema-gumb" aria-label="Prebaci na tamnu temu" title="Tamna / svijetla tema"><svg class="ikona i-mjesec" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ikona i-sunce" aria-hidden="true"><use href="#i-sun"/></svg></button>
   </nav>
 </header>
@@ -200,7 +200,7 @@
 
           <fieldset class="izbor-primatelja" id="g-vrsta-skup">
             <legend>Kakav račun imate? <span class="obavezno">*</span></legend>
-            <label class="privola"><input type="radio" name="g-vrsta" value="jedinstveni"> <span><strong>Jedinstveni račun</strong>: opskrba i mreža na jednom računu (najčešće kod kućanstava)</span></label>
+            <label class="privola"><input type="radio" name="g-vrsta" value="jedinstveni"> <span><strong>Jedinstveni račun</strong>: opskrba i mreža na jednom računu</span></label>
             <label class="privola"><input type="radio" name="g-vrsta" value="odvojeni"> <span><strong>Odvojeni računi</strong>: poseban račun za korištenje mreže od operatora</span></label>
             <div id="g-dio-skup" hidden>
               <p class="polje-oznaka">Na koji se račun prigovor odnosi? <span class="obavezno">*</span></p>
@@ -350,7 +350,7 @@
 </footer>
 
 <div id="ispis" class="samo-ispis"></div>
-<script src="/trazilica.js?v=9adb522c"></script><script src="/script.js?v=317255b3"></script>
+<script src="/trazilica.js?v=f5fafe49"></script><script src="/script.js?v=a31da55e"></script>
 <script src="/prigovor.js?v=6832d01a"></script>
 <script src="/brojac.js?v=4d1e87c7" defer></script>
 </body>

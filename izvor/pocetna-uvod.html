@@ -1,11 +1,18 @@
 <!-- ============ UVOD ============ -->
-  <section class="hero">
-    <div class="omot">
-      <p class="oznaka"><svg class="ikona" aria-hidden="true"><use href="#i-shield"/></svg> Neslužbeni vodič za kućanstva</p>
-      <h1>Razumijte svoj račun za struju</h1>
-      <p class="hero-pod">Saznajte što plaćate, koja su vaša prava i kako postupiti ako nešto nije u redu.</p>
-      <p class="hero-povjerenje">Besplatno · bez oglasa · <a href="/izvori/">{{BROJ_IZVORA}}</a> · nije stranica HEP-a</p>
+  <section class="hero n-hero">
+    <div class="omot n-omot n-hero-red">
+      <div class="n-hero-tekst">
+        <p class="oznaka"><svg class="ikona" aria-hidden="true"><use href="#i-shield"/></svg> Neslužbeni vodič za kućanstva</p>
+        <h1>Razumijte svoj račun za struju</h1>
+        <p class="hero-pod">Saznajte što plaćate, koja su vaša prava i kako postupiti ako nešto nije u redu.</p>
+        <form class="n-trazi" id="n-trazi" role="search" action="/">
+          <label class="samo-citac" for="n-trazi-polje">Pretražite teme i pojmove</label>
+          <input type="search" id="n-trazi-polje" maxlength="60" autocomplete="off" placeholder="Npr. doplata, rok…" aria-describedby="n-trazi-broj">
+          <button type="submit">Traži</button>
+          <div class="n-rezultati" id="n-rezultati" hidden><p class="trazi-broj" id="n-trazi-broj" aria-live="polite"></p><ul class="trazi-rezultati" id="n-trazi-popis"></ul></div>
+        </form>
+        <p class="hero-povjerenje">Uz upute navodimo <a href="/izvori/">propis i izvor</a> · besplatno · bez oglasa</p>
+      </div>
+      <div class="n-racun-siroko">{{RACUN_D}}</div>
     </div>
   </section>
-
-  

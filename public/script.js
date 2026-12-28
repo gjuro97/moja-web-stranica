@@ -567,9 +567,9 @@ if (obrazac) {
   prijedlozi.innerHTML = PRIJ.map(function (p) { return '<button type="button" class="trazi-cip">' + p + '</button>'; }).join('');
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
-  function trazi() {
+  function trazi() { prijedlozi.hidden = norm(polje.value).trim() !== ''; prikazi(polje, popis, broj); }
+  function prikazi(polje, popis, broj) {
     var q = norm(polje.value).trim();
-    prijedlozi.hidden = q !== '';
     if (q.length < 2) { popis.innerHTML = ''; broj.textContent = ''; return; }
     var rijeci = q.split(/\s+/).filter(function (r) { return r.length > 1; });
     var rez = [];
@@ -601,6 +601,20 @@ if (obrazac) {
   prijedlozi.addEventListener('click', function (e) { var b = e.target.closest('.trazi-cip'); if (b) { polje.value = b.textContent; trazi(); polje.focus(); } });
   ploca.addEventListener('keydown', function (e) { if (e.key === 'Escape') { zatvori(); } });
   popis.addEventListener('click', function (e) { if (e.target.closest('a')) { ploca.hidden = true; gumb.setAttribute('aria-expanded', 'false'); } });
+  // Tražilica u uvodu naslovnice: rezultati se otvaraju odmah ispod polja
+  var nObrazac = document.getElementById('n-trazi');
+  if (nObrazac) {
+    var nPolje = document.getElementById('n-trazi-polje'), nOkvir = document.getElementById('n-rezultati');
+    var nTrazi = function () {
+      prikazi(nPolje, document.getElementById('n-trazi-popis'), document.getElementById('n-trazi-broj'));
+      nOkvir.hidden = norm(nPolje.value).trim().length < 2;
+    };
+    nPolje.addEventListener('input', nTrazi);
+    nPolje.addEventListener('focus', nTrazi);
+    nObrazac.addEventListener('submit', function (e) { e.preventDefault(); nTrazi(); nPolje.focus(); });
+    nObrazac.addEventListener('keydown', function (e) { if (e.key === 'Escape') { nOkvir.hidden = true; } });
+    document.addEventListener('click', function (e) { if (!nObrazac.contains(e.target)) { nOkvir.hidden = true; } });
+  }
   document.addEventListener('click', function (e) { if (!ploca.hidden && !ploca.contains(e.target) && !gumb.contains(e.target)) { ploca.hidden = true; gumb.setAttribute('aria-expanded', 'false'); } });
 })();
 
