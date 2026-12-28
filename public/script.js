@@ -28,14 +28,14 @@ var PRAVILNIK = 'Pravilnika o općim uvjetima za korištenje mreže i opskrbu el
 
 var RAZLOZI = {
   visok: {
-    tekst: 'iznos je znatno veći od uobičajenog',
+    tekst: 'je iznos znatno veći od uobičajenog',
     zahtjevi: [
       'pregled očitanja i procjena obračunatih u navedenom razdoblju',
       'obrazloženje načina obračuna spornog iznosa'
     ]
   },
   procjena: {
-    tekst: 'račun je obračunat po procjeni, a ne po stvarnom očitanju',
+    tekst: 'je račun obračunat po procjeni, a ne po stvarnom očitanju',
     zahtjevi: [
       'pregled očitanja i procjena obračunatih u navedenom razdoblju',
       'obrazloženje na kojoj se osnovi procjena temelji',
@@ -45,19 +45,18 @@ var RAZLOZI = {
   zamjena: {
     tekst: 'nakon zamjene brojila nemam potvrdu o završnom stanju starog i početnom stanju novog brojila',
     zahtjevi: [
-      'potvrdu o izvršenim radovima, plombama, završnom očitanju starog i početnom očitanju novog brojila (čl. 88. ' + PRAVILNIK + ')',
-      'datum zamjene brojila'
+      'potvrdu o izvršenim radovima, plombama, završnom očitanju starog i početnom očitanju novog brojila (čl. 88. ' + PRAVILNIK + ')'
     ]
   },
   brojilo: {
     tekst: 'sumnjam u ispravnost brojila',
     zahtjevi: [
-      'organiziranje provjere ispravnosti (funkcionalnosti i točnosti) brojila (čl. 92. ' + PRAVILNIK + ')',
-      'pisanu obavijest o troškovima provjere'
+      'provjeru ispravnosti brojila (čl. 92. ' + PRAVILNIK + ')',
+      'podatak o trošku provjere'
     ]
   },
   naknadni: {
-    tekst: 'obračunat mi je neočekivani naknadni iznos (doplata)',
+    tekst: 'mi je obračunat neočekivani naknadni iznos (doplata)',
     zahtjevi: [
       'obrazloženje iznosa i razdoblja na koje se odnosi',
       'pregled očitanja i procjena za to razdoblje'
@@ -83,14 +82,13 @@ var RAZLOZI = {
 // Zahtjevi koji idu izravno HEP ODS-u, bez osporavanja računa
 var ZAHTJEVI_ODS = {
   ocitanje: {
-    predmet: 'Zahtjev za očitanje brojila i obrazloženje procjene',
+    predmet: 'Zahtjev za obrazloženje procjene potrošnje',
     uvod: function (omm) { return 'na obračunskom mjestu br. ' + omm + ' potrošnja se obračunava po procjeni jer brojilo nije očitano.'; },
     traze: [
       'datum zadnjeg očitanja brojila i razlog zbog kojeg poslije nije očitano',
-      'obrazloženje na kojoj se osnovi procjena temelji (čl. 66. ' + PRAVILNIK + ')',
-      'očitanje brojila, a ako ga dva puta uzastopno niste mogli očitati pri redovnom očitanju, ugradnju naprednog brojila ili izmještanje mjernog mjesta o vašem trošku (čl. 64. st. 4. Pravilnika)'
+      'obrazloženje na kojoj se osnovi procjena temelji (čl. 66. ' + PRAVILNIK + ')'
     ],
-    info: 'Nakon dva uzastopna neuspjela redovna očitanja HEP ODS mora o svom trošku ugraditi napredno brojilo ili izmjestiti mjerno mjesto, a vi to morate omogućiti (čl. 64. st. 4. i 5.).'
+    info: 'Najbrže je sami dostaviti stanje brojila. Ako od HEP ODS-a zatražite izvanredno očitanje, ono se obračunava prema cjeniku nestandardnih usluga (čl. 62. st. 3.).'
   },
   potvrda: {
     predmet: 'Zahtjev za potvrdu o zamjeni brojila',
@@ -106,7 +104,7 @@ var ZAHTJEVI_ODS = {
     uvod: function (omm) { return 'stanje brojila na obračunskom mjestu br. ' + omm + ' pogrešno je očitano.'; },
     traze: [
       'ponovno očitanje brojila (čl. 85. st. 6. ' + PRAVILNIK + ')',
-      'ponovni obračun za razdoblja na koja se pogreška odnosi i obavijest opskrbljivaču (čl. 85. st. 1. Pravilnika)'
+      'ponovni obračun za razdoblja na koja se pogreška odnosi (čl. 85. st. 1. Pravilnika)'
     ],
     info: 'Količina se tada određuje prema ponovnom očitanju koje provodi HEP ODS (čl. 85. st. 6.).'
   }
@@ -345,7 +343,8 @@ function sastavi() {
   var pr = primatelj();
   osvjeziRok();
   if (pokusano) { provjeriObavezna(false); }
-  var zahtjevi = r.zahtjevi.map(function (z, i) { return (i + 1) + '. ' + z; }).join('\n');
+  // Jedan zahtjev piše se u rečenici, a više njih kao numerirani popis
+  var popisMolbi = function (l) { return l.length > 1 ? 'Molim:\n' + l.map(function (x, i) { return (i + 1) + '. ' + x; }).join('\n') : 'Molim ' + l[0] + '.'; };
   var opis = v('g-opis');
   var omm = provjeriBroj('g-mjesto', 'g-mjesto-poruka', true);
   var vt = provjeriBroj('g-vt', 'g-vt-poruka', false);
@@ -357,7 +356,7 @@ function sastavi() {
     ocitanje = 'Dostavljam očitanje brojila na dan ' + ili(datum(v('g-dat-oc')), 'datum očitanja') +
       ': registar 1.8.1 (VT) ' + ili(vt, 'stanje VT') + ' kWh' +
       (nt ? ', registar 1.8.2 (NT) ' + nt + ' kWh' : '') +
-      (ods ? '.' : '. Molim da se račun za navedeno razdoblje obračuna prema stvarnoj potrošnji, a ne prema procjeni.');
+      (ods ? '.' : '. Molim da se račun za navedeno razdoblje obračuna prema stvarnoj potrošnji.');
   }
 
   var tekst =
@@ -372,9 +371,8 @@ function sastavi() {
     ', jer ' + r.tekst + '.' +
     (opis ? '\n\n' + opis : '') +
     (ocitanje ? '\n\n' + ocitanje : '') + '\n\n' +
-    'Molim vas da mi dostavite:\n' + zahtjevi + '\n\n' +
-    'Nesporni dio računa platit ću do dospijeća.\n\n' +
-    'Molim pisanu odluku o prigovoru u roku od 15 dana od primitka urednog prigovora (čl. 127. st. 5. ' + PRAVILNIK + ').\n\n' +
+    popisMolbi(r.zahtjevi) + '\n\n' +
+    'Molim pisani odgovor.\n\n' +
     'S poštovanjem,\n' +
     ili(v('g-ime'), 'ime i prezime') + '\n' +
     ili(v('g-adresa'), 'adresa') +
@@ -386,8 +384,8 @@ function sastavi() {
       'Predmet: ' + z.predmet + '\n\n' +
       'Poštovani,\n\n' + z.uvod(ili(omm, 'broj obračunskog mjernog mjesta')) +
       (opis ? '\n\n' + opis : '') + (ocitanje ? '\n\n' + ocitanje : '') + '\n\n' +
-      (z.traze.length > 1 ? 'Molim:\n' + z.traze.map(function (x, i) { return (i + 1) + '. ' + x; }).join('\n') : 'Molim ' + z.traze[0] + '.') + '\n\n' +
-      'Molim pisani odgovor u roku od 15 dana od primitka (čl. 13. Pravilnika o uvjetima kvalitete opskrbe električnom energijom, NN 84/22).\n\n' +
+      popisMolbi(z.traze) + '\n\n' +
+      (z === ZAHTJEVI_ODS.potvrda ? '' : 'Molim pisani odgovor.\n\n') +
       'S poštovanjem,\n' + ili(v('g-ime'), 'ime i prezime') + '\n' + ili(v('g-adresa'), 'adresa') +
       (v('g-kontakt') ? '\n' + v('g-kontakt') : '');
   }

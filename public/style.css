@@ -783,7 +783,6 @@ a.tri-korak-link::after { content:""; position:absolute; inset:0; border-radius:
 .tri-korak .kartica-tekst { gap:0; }
 .kartica-hitno { box-shadow:inset 0 0 0 1px var(--hitno); }
 #kartice-osnovne > .kartica-hitno::after { color:var(--hitno); }
-.blok-elektrane .kartica::after { color:var(--sunce) !important; }
 @media (max-width:379px) { #kartice-osnovne > .kartica, .kartice.kartice-alati > .kartica, .tri-korak { min-height:7rem; } }
 @media (min-width:640px) {
   #kartice-osnovne, .kartice.kartice-alati, .tri-koraka { grid-template-columns:1fr 1fr; }
@@ -930,34 +929,10 @@ html[data-tema="tamna"] .rok-status.greska { background: #3a1a18; border-color: 
 @media print { .trazi-gumb, .trazilica { display: none !important; } }
 
 /* Cjelina "Sunčane elektrane" na početnoj */
-:root { --sunce: #b35900; --sunce-pozadina: #fff1e0; --sunce-rub: #e08a2e; --sunce-rub-jak: #c46a0a; }
-html[data-tema="tamna"] { --sunce: #f4b46a; --sunce-pozadina: #3a2812; --sunce-rub: #a86a26; --sunce-rub-jak: #e39a4a; }
-.blok-elektrane h2 .ikona { width: 1.15em; height: 1.15em; vertical-align: -0.18em; margin-right: 0.25rem; color: var(--sunce); }
-.blok-elektrane .kartica { border-color: var(--sunce-rub); }
-.blok-elektrane .kartica:hover, .blok-elektrane .kartica:focus-visible { border-color: var(--sunce-rub-jak); box-shadow: 0 4px 14px rgba(196, 106, 10, 0.18); }
-.blok-elektrane .ikona-krug { background: var(--sunce-pozadina); color: var(--sunce); }
 .tab-bez small.formula { display: block; color: var(--prigusen); font-size: 0.85rem; }
 
 /* Teme o sunčanim elektranama: narančasti gumbi, obrubi i ikone; tekst (naslovi, poveznice) ostaje u osnovnim bojama radi čitljivosti */
-:root { --sunce-gumb: #b35900; --sunce-gumb-hover: #934900; }
-html[data-tema="tamna"] { --sunce-gumb: #b35900; --sunce-gumb-hover: #c96a12; }
-.tema-sunce .ikona-krug { background: var(--sunce-pozadina); color: var(--sunce); }
-.tema-sunce .odmah { border-color: var(--sunce-rub-jak); }
-.tema-sunce .odmah-koraci > li::before { background: var(--sunce-gumb); }
-.tema-sunce .ikonice li > .ikona,
-.tema-sunce .kutija.propis :is(h4,.nv4) .ikona,
-.tema-sunce .tema-link .strelica,
-.tema-sunce .dokumenti-naslov .ikona { color: var(--sunce); }
-.tema-sunce .cip, html[data-tema="tamna"] .tema-sunce .cip { background: var(--sunce-gumb); color: #fff; }
-.tema-sunce .cip:hover, html[data-tema="tamna"] .tema-sunce .cip:hover { background: var(--sunce-gumb-hover); color: #fff; }
-.tema-sunce .tema-link:hover { border-color: var(--sunce-rub-jak); box-shadow: 0 4px 14px rgba(196, 106, 10, 0.16); }
-.tema-sunce .pojam { border-color: var(--sunce-rub); }
 /* Kartica "Sunčana elektrana" u informativnom izračunu */
-.kartice-tab #tab-c[aria-selected="true"], html[data-tema="tamna"] .kartice-tab #tab-c[aria-selected="true"] { background: var(--sunce-gumb); border-color: var(--sunce-gumb); color: #fff; }
-#ploca-c .gumb { background: var(--sunce-gumb); }
-#ploca-c .gumb:hover { background: var(--sunce-gumb-hover); }
-#ploca-c .pilule input { accent-color: var(--sunce-gumb); }
-#ploca-c .pilule label:has(input:checked) { background: var(--sunce-pozadina); border-color: var(--sunce-rub-jak); }
 
 /* Brojevi uz primjer računa (odgovaraju oznakama na slici) */
 .oznake-primjera { list-style: none; counter-reset: ozn; padding: 0; margin: 0.8rem 0 1rem; }
@@ -998,8 +973,9 @@ html[data-tema="tamna"] .hitno-traka { color: #ffb4ad; }
 /* Slika brojila s oznakama tipki */
 .podnaslov-mali { font-size: 1rem; margin: 1.1rem 0 .5rem; }
 .brojila-slika { margin: .6rem 0 1.2rem; }
-.brojila-red { display: grid; grid-template-columns: 558fr 700fr; gap: .8rem; align-items: end; max-width: 760px; margin: 0 auto; }
-.brojila-red img, .ormaric-slika svg { display: block; width: 100%; height: auto; border: 1px solid var(--rub); border-radius: 8px; background: #fff; }
+.brojila-red { display: grid; grid-template-columns: 535fr 682fr; gap: 1.2rem; align-items: end; max-width: 760px; margin: 0 auto; }
+.brojila-red img { display: block; width: 100%; height: auto; }
+.ormaric-slika svg { display: block; width: 100%; height: auto; border: 1px solid var(--rub); border-radius: 8px; background: #fff; }
 .brojila-slika figcaption, .ormaric-slika figcaption { font-size: .9rem; color: var(--prigusen); margin-top: .5rem; }
 .znacka { display: inline-flex; align-items: center; justify-content: center; width: 1.35rem; height: 1.35rem; border-radius: 5px; color: #fff; font-weight: 700; font-size: .85rem; vertical-align: middle; }
 .znacka.z1 { background: #2f6fa8; } .znacka.z2 { background: #d0102a; }
@@ -1209,7 +1185,7 @@ html[data-tema="tamna"] { --ilu-1:#4a97d6; --ilu-2:#2b5f8f; }
   .n-mreza:not(.n-mreza-2) > :last-child:nth-child(odd) { grid-column:1 / -1; justify-self:center; width:calc((100% - .55rem) / 2); } }
 @media (min-width:960px) {
   .n-hero-red { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:2.6rem; align-items:center; } .n-hero h1 { font-size:2.7rem; }
-  .n-racun-siroko { display:block; min-height:22.4rem; } .n-racun-usko { display:none; }
+  .n-racun-siroko { display:block; min-height:28.3rem; } .n-racun-usko { display:none; }
   .n-mreza:not(.n-mreza-2) { grid-template-columns:repeat(3,1fr); gap:.75rem; } .n-mreza:not(.n-mreza-2) > :last-child:nth-child(odd) { grid-column:auto; justify-self:stretch; width:auto; }
   .n-kartica { min-height:4.9rem; }
   .n-podrucja { grid-template-columns:repeat(4,1fr); } .n-podrucje { padding-bottom:3rem; } .n-podrucje .n-sve { top:auto; right:auto; left:1.1rem; bottom:.7rem; }
@@ -1219,9 +1195,26 @@ body:has(.n-hero) .trazi-gumb { display:none; }
 @media (min-width:900px) { body:has(.n-hero) .nav { margin-left:auto; } }
 @media (min-width:1200px) { body:has(.n-hero) .header { padding-left:calc((100% - 1120px) / 2 + 1.25rem); padding-right:calc((100% - 1120px) / 2 + 1.25rem); } }
 .hero-povjerenje a, .n-stavka { white-space:nowrap; }
-.n-racun summary { font-size:1rem; } .n-racun summary i { width:3.4rem; }
+.n-racun summary { font-size:1rem; } .n-racun summary i { flex:0 1 3.4rem; min-width:.8rem; }
 @media (min-width:1200px) { .n-gumbi { flex-wrap:nowrap; } .n-gumbi .gumb { padding:.75rem .7rem; font-size:.95rem; white-space:nowrap; } }
 @media print { .n-trazi { display:none; } }
 html .n-racun .n-objasnjenje a, html[data-tema="tamna"] .n-racun .n-objasnjenje a { color:#1F6BA5; }
 html .n-hero .hero-povjerenje a, html[data-tema="tamna"] .n-hero .hero-povjerenje a { color:#fff; }
 html[data-tema="tamna"] .n-gumbi .gumb-sekundarni { background:var(--plava-svijetla); color:var(--tamna); }
+
+/* ===== v103: plavi uvod na svim stranicama ===== */
+.n-uvod { padding:1.2rem 0 1.4rem; color:#e6eef6; background:linear-gradient(120deg,#10273f,#16324F 55%,#1f5583); }
+.n-uvod .staza { margin-bottom:.9rem; color:#b9cde0; } .n-uvod .staza a { color:#fff; text-decoration:underline; text-underline-offset:3px; }
+.n-uvod :is(.naslov-teme, .naslov-stranice) { display:flex; align-items:center; gap:.9rem; margin:0; font-size:1.5rem; line-height:1.25; color:#fff; text-wrap:balance; }
+.n-uvod .podnaslov { margin:.8rem 0 0; color:#e6eef6; } .n-uvod .datum { margin:.8rem 0 0 !important; padding:0; color:#b9cde0; background:none; border:0; }
+.n-plocica, .n-uvod h1 > .ikona-krug, .n-uvod h1 > .ikona { flex:none; display:grid; place-items:center; box-sizing:border-box; width:3.2rem; height:3.2rem; border-radius:14px; background:#fff; color:#1F6BA5; --ilu-1:#1F6BA5; --ilu-2:#16324F; }
+.n-uvod h1 > .ikona { padding:.75rem; } .n-plocica .n-crtez { width:2.5rem; height:2.5rem; }
+.n-uvod-hitno h1 > .ikona-krug { background:#B3261E; color:#fff; }
+.n-uvod a:focus-visible { outline:3px solid #7DB8EA; outline-offset:2px; border-radius:4px; }
+.n-uvod + .blok { padding-top:1.6rem; } .n-uvod + .blok .sadrzaj > :first-child { margin-top:0; }
+@media (min-width:900px) { .n-uvod { padding:1.8rem 0 2rem; } .n-uvod :is(.naslov-teme, .naslov-stranice) { font-size:2rem; gap:1.1rem; } .n-plocica, .n-uvod h1 > .ikona-krug, .n-uvod h1 > .ikona { width:4rem; height:4rem; } .n-uvod h1 > .ikona { padding:1rem; } .n-plocica .n-crtez { width:3.1rem; height:3.1rem; } .n-uvod h1 > .ikona-krug .ikona { width:2rem; height:2rem; } .n-uvod + .blok { padding-top:2.2rem; } }
+@media print { .n-uvod { padding:0; background:none; } .n-uvod, .n-uvod :is(h1, .podnaslov, .datum, .staza, .staza a) { color:#000 !important; } .n-plocica, .n-uvod h1 > :is(.ikona-krug, .ikona) { display:none; } }
+@media (max-width:379px) { .tab-rez:not(.kartice-mob) { font-size:.85rem; } .tab-rez:not(.kartice-mob) :is(th, td) { padding-left:.3rem; padding-right:.3rem; overflow-wrap:break-word; } }
+.n-racun-dno { margin:.5rem 0 .2rem; padding:.7rem .6rem 0; border-top:1px solid #d9e2ec; font-size:.92rem; line-height:1.4; color:#3d4d5c; }
+html .n-racun .n-racun-dno a { color:#1F6BA5; font-weight:600; }
+@media (max-width:359px) { .n-racun summary i { display:none; } .n-racun summary::after { margin-left:auto; } }

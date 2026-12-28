@@ -69,6 +69,12 @@ const preusmjerenje = '\n  <script src="/preusmjerenje.js?v=' + hashDat('preusmj
 
 // Traka „Hitno” prikazuje se samo uz teme čiji razlozi mogu dovesti do neplaćanja i opomene
 const HITNO_TRAKA = ['naglo-povecanje-racuna', 'velika-doplata', 'procijenjena-potrosnja', 'podnosenje-prigovora'];
+// Plavi uvod na svim stranicama osim naslovnice: staza, naslov, podnaslov i datum izdvajaju se iznad sadržaja
+function plaviUvod(s) {
+  return s.replace(/^\s*(<section[^>]*>)\s*<div class="omot( uzak)?">\s*(<nav class="staza"[\s\S]*?<\/nav>)?\s*(<h1[\s\S]*?<\/h1>)\s*(<p class="podnaslov">[\s\S]*?<\/p>)?\s*(<div class="sadrzaj stranica-teme">)?\s*(<p class="datum">[\s\S]*?<\/p>)?/,
+    (m, sekcija, uzak, staza, h1, pod, sad, datum) => '<div class="n-uvod' + (/tema-hitno/.test(sekcija) ? ' n-uvod-hitno' : '') + '"><div class="omot' + (uzak || '') + '">' + [staza, h1, pod, datum].filter(Boolean).join('\n') + '</div></div>\n' +
+      sekcija + '<div class="omot' + (uzak || '') + '">\n' + (sad || ''));
+}
 function slozi(p) {
   const url = cfg.domena + putanja(p.slug);
   const mi = (lista) => lista.map((t) => '        <a href="' + putanja(t.slug) + '">' + t.kratko + '</a>').join('\n');
@@ -89,7 +95,7 @@ function slozi(p) {
     .replace('{{IZBORNIK_ALATI}}', ['        <a href="/sastavi-prigovor/">Napiši prigovor ili zahtjev</a>', mi(cfg.alati), '        <a href="/placamo-li-skupo-struju/#prije-kalk">Račun prije poskupljenja (kalkulator)</a>'].join('\n'))
     .replace('{{SKRIPTE}}', (p.skripte || []).map((x) => '\n<script src="' + x + '?v=' + hashDat(x.replace(/^\//, '')) + '"></script>').join(''))
     .replace('{{ISPIS}}', p.ispis ? '\n<div id="ispis" class="samo-ispis"></div>' : '')
-    .replace('{{SADRZAJ}}', () => p.sadrzaj)
+    .replace('{{SADRZAJ}}', () => (p.slug === '' ? p.sadrzaj : plaviUvod(p.sadrzaj)))
     .replace('{{BROJ_IZVORA}}', brojIzvora())
     .replace(/{{PROVJERA}}/g, cfg.provjera);
 }
@@ -201,9 +207,9 @@ const rezultati = '<div class="kartice" id="rezultati" hidden>' + sveStavke.map(
 
 // Naslovnica: račun sa stavkama koje se otvaraju (details, radi i bez skripte), problemi i područja
 const crtez = (c) => '<svg class="n-crtez" viewBox="0 0 64 64" aria-hidden="true">' + c + '</svg>';
-const racunBlok = (ime) => '<div class="n-racun"><div class="n-racun-vrh"><span class="n-racun-znak"><svg viewBox="84 28 32 38" aria-hidden="true"><path d="M103.5 31 87.5 50.5h10.500L95.5 63.500 112.500 43.500h-10.500z" fill="#FFC93C"/></svg></span><h2>Što je na računu?<small>Dodirnite stavku</small></h2></div>' +
+const racunBlok = (ime) => '<div class="n-racun"><div class="n-racun-vrh"><span class="n-racun-znak"><svg viewBox="84 28 32 38" aria-hidden="true"><path d="M103.5 31 87.5 50.5h10.500L95.5 63.500 112.500 43.500h-10.500z" fill="#FFC93C"/></svg></span><h2>Od čega se sastoji račun?<small>Dodirnite stavku</small></h2></div>' +
   cfg.racun_stavke.map(([ik, naziv, opis, veza, tekst], i) => '<details name="' + ime + '"' + (i === 1 ? ' open' : '') + '><summary><span class="n-lupa">' + ikonaSvg(ik) + '</span><span class="n-stavka">' + naziv + '</span><i aria-hidden="true"></i></summary>' +
-    '<div class="n-objasnjenje"><p>' + opis + '</p><a href="' + veza + '">' + tekst + ' →</a></div></details>').join('') + '</div>';
+    '<div class="n-objasnjenje"><p>' + opis + '</p><a href="' + veza + '">' + tekst + ' →</a></div></details>').join('') + '<p class="n-racun-dno"><a href="/procijenjena-potrosnja/">Provjerite i očitanje</a>: je li stanje očitano ili procijenjeno?</p></div>';
 const malaKartica = (href, naslov, opis, ik, klasa) => '<a class="n-kartica' + (klasa ? ' ' + klasa : '') + '" href="' + href + '"><span class="n-ik">' + ikonaSvg(ik) + '</span><span class="n-kartica-tekst"><strong>' + naslov + '</strong><small>' + opis.replace(/\.$/, '') + '</small></span></a>';
 const problemiBlok = '<section id="problemi" class="blok"><div class="omot n-omot"><h2>Što vas muči?</h2><p class="podnaslov">Odaberite situaciju koja najviše sliči vašoj.</p><div class="n-mreza">' +
   cfg.problemi.map(([slug, naslov, opis, ik]) => malaKartica(putanja(slug), naslov, opis, ik, slug === 'iskljucenje-struje' ? 'n-hitno' : '')).join('') +
@@ -227,8 +233,8 @@ stranice.push({
 for (const p of cfg.podrucja) {
   const dod = (prije) => p.dodatno.filter((x) => (x[4] === 'prije') === prije).map((x) => malaKartica(x[0], x[1], x[2], x[3])).join('');
   stranice.push({ slug: p.slug, title: naslovZaGoogle(p.title), opis: p.opis, sadrzaj:
-    '<section class="blok' + (p.grupa === 'elektrane' ? ' tema-sunce' : '') + '"><div class="omot">\n<nav class="staza" aria-label="Staza"><a href="/">Početna</a> <span>›</span> <span>' + p.kratko + '</span></nav>\n' +
-    '<h1 class="naslov-teme n-naslov-podrucja">' + crtez(p.crtez) + p.naslov + '</h1>\n<p class="podnaslov">' + p.uvod + '</p>\n<div class="n-mreza n-mreza-2">' +
+    '<section class="blok"><div class="omot">\n<nav class="staza" aria-label="Staza"><a href="/">Početna</a> <span>›</span> <span>' + p.kratko + '</span></nav>\n' +
+    '<h1 class="naslov-teme"><span class="n-plocica">' + crtez(p.crtez) + '</span>' + p.naslov + '</h1>\n<p class="podnaslov">' + p.uvod + '</p>\n<div class="n-mreza n-mreza-2">' +
     dod(true) + cfg[p.grupa].map((t) => malaKartica(putanja(t.slug), t.kratko, t.sazetak, t.ikona)).join('') + dod(false) + '</div>\n' +
     '<h2 class="povezano-naslov">Druga područja</h2>\n<p class="n-druga">' + cfg.podrucja.filter((x) => x !== p).map((x) => '<a class="cip" href="' + putanja(x.slug) + '">' + x.kratko + '</a>').join(' ') + ' <a class="cip" href="/#problemi">Problemi i upute</a></p>\n</div></section>' });
 }
@@ -248,9 +254,9 @@ for (const t of cfg.teme) {
 // Sunčane elektrane (kao teme: okvir "Što napraviti odmah", staza vodi na blok na početnoj)
 for (const t of cfg.elektrane) {
   const sadrzaj =
-    '<section class="blok tema-sunce"><div class="omot">\n' +
+    '<section class="blok"><div class="omot">\n' +
     '<nav class="staza" aria-label="Staza"><a href="/">Početna</a> <span>›</span> <a href="/suncane-elektrane/">Sunčane elektrane</a> <span>›</span> <span>' + t.kratko + '</span></nav>\n' +
-    '<h1 class="naslov-teme"><span class="ikona-krug">' + ikonaSvg(t.ikona) + '</span>' + t.naslov + '</h1>\n' +
+    '<h1 class="naslov-teme"><span class="n-plocica">' + crtez(cfg.podrucja.find((x) => x.grupa === 'elektrane').crtez) + '</span>' + t.naslov + '</h1>\n' +
     '<div class="sadrzaj stranica-teme">\n<p class="datum">' + ikonaSvg('i-cal') + ' Zadnja provjera propisa: ' + (t.provjera || '{{PROVJERA}}') + '</p>\n' + izmjenaRed(t.slug) + (t.upozorenje ? '<div class="kutija upozorenje"><h2 class="nv4">' + ikonaSvg('i-warn') + ' ' + t.upozorenje[0] + '</h2><p>' + izvoriUTekstu(t.upozorenje[1]) + '</p></div>\n' : '') + odmahBlok(t) + citaj('sadrzaj', t.slug + '.html') + '\n' + prijavaRed(t.slug) + '</div>\n' +
     '<h2 class="povezano-naslov">Povezano</h2>\n' + popisTema(t.srodno) + '\n</div></section>';
   stranice.push({ slug: t.slug, title: naslovZaGoogle(t.title), opis: t.opis, sadrzaj, skripte: t.skripte });
@@ -263,7 +269,7 @@ for (const grupa of ['razumijte', 'savjeti', 'alati']) {
     const sadrzaj =
       '<section class="blok"><div class="omot">\n' +
       '<nav class="staza" aria-label="Staza"><a href="/">Početna</a> <span>›</span> <a href="/' + { razumijte: 'racun-i-cijene', savjeti: 'savjeti', alati: 'alati' }[grupa] + '/">' + nazivGrupe[grupa] + '</a> <span>›</span> <span>' + t.kratko + '</span></nav>\n' +
-      '<h1 class="naslov-teme"><span class="ikona-krug">' + ikonaSvg(t.ikona) + '</span>' + t.naslov + '</h1>\n' +
+      '<h1 class="naslov-teme"><span class="n-plocica">' + crtez(cfg.podrucja.find((x) => x.grupa === grupa).crtez) + '</span>' + t.naslov + '</h1>\n' +
       '<div class="sadrzaj stranica-teme">\n<p class="datum">' + ikonaSvg('i-cal') + ' Zadnja provjera propisa i cijena: ' + (t.provjera || '{{PROVJERA}}') + '</p>\n' + izmjenaRed(t.slug) + (t.odluka ? nesluzbeno(t.odluka) : '') + (t.odmah ? odmahBlok(t) : '') + citaj('sadrzaj', t.slug + '.html') + '\n' + prijavaRed(t.slug) + '</div>\n' +
       '<h2 class="povezano-naslov">Povezano</h2>\n' + popisTema(t.srodno) + '\n</div></section>';
     stranice.push({ slug: t.slug, title: naslovZaGoogle(t.title), opis: t.opis, sadrzaj, skripte: t.skripte || (grupa === 'alati' ? ['/alati.js'] : []) });
@@ -275,7 +281,9 @@ for (const o of cfg.ostale) {
   const sad = citaj('sadrzaj', o.datoteka + '.html')
     .replace('{{IZMJENE}}', () => dnevnikBlok())
     .replace('{{NESLUZBENO}}', () => (o.odluka ? nesluzbeno(o.odluka) : ''))
-    .replace('{{IZMJENA}}', () => izmjenaRed(o.slug));
+    .replace('{{IZMJENA}}', () => izmjenaRed(o.slug))
+    .replace(/<h1 class="naslov-stranice">/, (m) => '<nav class="staza" aria-label="Staza"><a href="/">Početna</a> <span>›</span> ' + (o.slug === 'sastavi-prigovor' ? '<a href="/alati/">Alati</a> <span>›</span> ' : '') +
+      '<span>' + ({ 'sastavi-prigovor': 'Napiši prigovor ili zahtjev', kontakt: 'Kontakt', izvori: 'Izvori', 'o-autoru': 'Kako nastaje sadržaj', 'za-poduzetnike': 'Za poduzetnike' }[o.slug] || o.kratko || o.title) + '</span></nav>\n' + m);
   stranice.push({ slug: o.slug, title: naslovZaGoogle(o.title), opis: o.opis, ispis: o.ispis, sadrzaj: sad, skripte: o.skripte });
 }
 
